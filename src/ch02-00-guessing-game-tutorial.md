@@ -795,7 +795,7 @@ das Muster jedes Zweigs. Das `match`-Konstrukt und die Muster sind mächtige
 Funktionalitäten in Rust, mit denen du eine Vielzahl von Situationen ausdrücken
 kannst, auf die dein Code stoßen könnte, und die sicherstellen, dass du sie
 alle behandelst. Diese Funktionalitäten werden ausführlich in Kapitel 6 bzw.
-Kapitel 18 behandelt.
+Kapitel 19 behandelt.
 
 Gehen wir ein Beispiel dafür durch, was mit dem hier verwendeten
 `match`-Ausdruck geschehen würde. Angenommen, der Benutzer hat 50 geschätzt und
@@ -818,13 +818,12 @@ versuchen:
 
 ```console
 $ cargo build
-   Compiling libc v0.2.86
-   Compiling getrandom v0.2.2
+   Compiling libc v0.2.186
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
    Compiling cfg-if v1.0.0
-   Compiling ppv-lite86 v0.2.10
-   Compiling rand_core v0.6.2
-   Compiling rand_chacha v0.3.0
-   Compiling rand v0.8.5
+   Compiling chacha20 v0.10.1
+   Compiling rand v0.10.1
    Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
 error[E0308]: mismatched types
   --> src/main.rs:22:21
@@ -1066,7 +1065,7 @@ Bitte gib deine Schätzung ein.
 quit
 
 thread 'main' panicked at src/main.rs:28:47:
-Please type a number!: ParseIntError { kind: InvalidDigit }
+Bitte gib eine Zahl ein!: ParseIntError { kind: InvalidDigit }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
