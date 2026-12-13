@@ -87,7 +87,7 @@ Informationen zu dieser Datei hinzufügen, werden wir weitere Abschnitte
 hinzufügen.
 
 Die nächsten drei Zeilen legen die Konfigurationsinformationen fest, die Cargo
-benötigt, um dein Programm zu kompilieren: Den Namen, die Version und die zu 
+benötigt, um dein Programm zu kompilieren: den Namen, die Version und die zu
 verwendende Rust-Edition. Über den Schlüssel `edition` sprechen wir in [Anhang
 E][appendix-e].
 
