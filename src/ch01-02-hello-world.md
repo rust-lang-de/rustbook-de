@@ -46,7 +46,7 @@ Bei Windows CMD gib dies ein:
 
 ### Grundlagen eines Rust-Programms
 
-Als nächstes erstelle eine neue Quelldatei und nenne sie _main.rs_.
+Als Nächstes erstelle eine neue Quelldatei und nenne sie _main.rs_.
 Rust-Dateien enden immer mit der Erweiterung _.rs_. Wenn du mehr als ein Wort
 in deinem Dateinamen verwendest, verwende einen Unterstrich, um sie zu trennen.
 Verwende zum Beispiel _hello_world.rs_ statt _helloworld.rs_.
@@ -131,7 +131,7 @@ Diese Zeile erledigt die ganze Arbeit in diesem kleinen Programm: Sie gibt Text
 auf dem Bildschirm aus. Hier gibt es drei wichtige Details zu beachten.
 
 Erstens ruft `println!` ein Rust-Makro auf. Wenn es stattdessen eine Funktion
-aufrufte, würde diese als `println` (ohne `!`) angegeben werden. Rust-Makros
+aufriefe, würde diese als `println` (ohne `!`) angegeben werden. Rust-Makros
 sind eine Möglichkeit, Code zu schreiben, der Code zur Erweiterung der
 Rust-Syntax generiert. Wir werden sie in [Kapitel 20][ch20-macros] näher
 erläutern. Im Moment musst du nur wissen, dass die Verwendung eines `!`
