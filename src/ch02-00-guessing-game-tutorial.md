@@ -242,7 +242,7 @@ Standardbibliothek bereitgestellter String-Typ, der ein wachstumsfähiges,
 UTF-8-kodiertes Stück Text ist.
 
 Die Syntax `::` in der Zeile `String::new` zeigt an, dass `new` eine assoziierte
-Funktion (associated function) vom Typ `String` ist. Eine _assoziierte Funktion_
+Funktion (associated function) des Typs `String` ist. Eine _assoziierte Funktion_
 ist eine Funktion, die auf einem Typ, in diesem Fall `String`, implementiert
 ist. Diese Funktion `new` erzeugt einen neuen, leeren String. Du wirst eine
 Funktion `new` bei vielen Typen finden, weil es ein gebräuchlicher Name für eine
@@ -345,7 +345,7 @@ bewirkt.
 Wie bereits erwähnt, schreibt `read_line` die Benutzereingabe in die übergebene
 String-Variable, gibt aber darüber hinaus auch einen `Result`-Wert zurück.
 [`Result`][result] ist eine [_Aufzählung_][enums] (enumeration, oder kurz enum),
-die einen Datentyp darstellt, der einem von mehreren möglichen Zuständen
+die einen Datentyp darstellt, der einen von mehreren möglichen Zuständen
 annehmen kann. Wir nennen jeden möglichen Zustand eine _Variante_.
 
 In Kapitel 6 werden [Aufzählungen][enums] ausführlicher behandelt. Der Zweck
@@ -394,7 +394,7 @@ Rust warnt, dass du den von `read_line` zurückgegebenen `Result`-Wert nicht
 verwendet hast, was darauf hinweist, dass das Programm einen möglichen Fehler
 nicht behandelt hat.
 
-Der richtige Weg, die Warnung zu unterdrücken, ist eine Fehlerbehandlung zu
+Der richtige Weg, die Warnung zu unterdrücken, ist, eine Fehlerbehandlung zu
 schreiben, aber da wir dieses Programm einfach nur abbrechen wollen, wenn ein
 Problem auftritt, können wir `expect` verwenden. In [Kapitel 9][recover]
 erfährst du, wie man sich von Fehlern erholt.
@@ -602,7 +602,7 @@ Spezifikationen entsprechen, in _Cargo.toml_ herausfindet. Cargo schreibt diese
 Versionen dann in die Datei _Cargo.lock_. Andernfalls wird Cargo standardmäßig
 nur nach Versionen größer als 0.10.1 und kleiner als 0.11.0 suchen. Wenn die
 Crate `rand` zwei neue Versionen 0.10.2 und 0.999.0 veröffentlicht hat, würdest
-du folgendes sehen, wenn du `cargo update` ausführst:
+du Folgendes sehen, wenn du `cargo update` ausführst:
 
 ```console
 $ cargo update
@@ -637,7 +637,7 @@ Projekte zu schreiben, die aus einer Reihe von Paketen zusammengestellt werden.
 ### Generieren einer Zufallszahl
 
 Beginnen wir mit `rand`, um eine Zahl zum Raten zu erzeugen. Der nächste
-Schritt ist _src/main.rs_ zu ändern, wie in Listing 2-3 gezeigt.
+Schritt ist, _src/main.rs_ zu ändern, wie in Listing 2-3 gezeigt.
 
 <span class="filename">Dateiname: src/main.rs</span>
 
@@ -693,7 +693,7 @@ generiert eine Zufallszahl in diesem Bereich. Ein Bereichsausdruck hat die Form
 > anderen Funktionen der Crate `rand` interessiert bist, führe zum Beispiel
 > `cargo doc --open` aus und klicke auf `rand` in der Seitenleiste links.
 
-Die zweite neue Zeile gibt die Geheimzahl aus. Das ist hilfreich während wir
+Die zweite neue Zeile gibt die Geheimzahl aus. Das ist hilfreich, während wir
 das Programm entwickeln, um es testen zu können, aber wir werden es aus der
 finalen Version entfernen. Es ist kein echtes Spiel, wenn das Programm die
 Antwort ausgibt, sobald es startet!
@@ -783,7 +783,7 @@ werden kann, angewendet werden. Sie braucht eine Referenz auf das, was du
 vergleichen willst: Hier wird `guess` mit `secret_number` verglichen. Dann gibt
 sie eine Variante der `Ordering`-Aufzählung zurück, die wir mit der
 `use`-Anweisung in den Gültigkeitsbereich gebracht haben. Wir verwenden einen
-[`match`][match]-Ausdruck, um zu entscheiden, was als nächstes zu tun ist,
+[`match`][match]-Ausdruck, um zu entscheiden, was als Nächstes zu tun ist,
 basierend darauf, welche `Ordering`-Variante vom Aufruf von `cmp` mit den
 Werten in `guess` und `secret_number` zurückgegeben wurde.
 
@@ -944,7 +944,7 @@ Vergleich mit `secret_number`, dass Rust daraus ableiten wird, dass
 zwischen zwei Werten desselben Typs durchgeführt!
 
 Die Methode `parse` funktioniert nur bei Zeichen, die logisch in Zahlen
-umgewandelt werden können und kann daher leicht Fehler verursachen. Wenn der
+umgewandelt werden können, und kann daher leicht Fehler verursachen. Wenn der
 String zum Beispiel `A👍%` enthielte, gäbe es keine Möglichkeit, diesen in eine
 Zahl umzuwandeln. Da dies fehlschlagen könnte, gibt die Methode `parse` einen
 `Result`-Typ zurück, ähnlich wie die Methode `read_line` (weiter oben in
@@ -1039,7 +1039,7 @@ Möglichkeit, diesem unersättlichen Monster zu entkommen, wie in der
 `parse`-Diskussion in [„Vergleichen der Schätzung mit der
 Geheimzahl“](#vergleichen-der-schätzung-mit-der-geheimzahl) erwähnt: Wenn der
 Benutzer eine Antwort ohne Zahl eingibt, bricht das Programm ab. Wir können das
-ausnutzen, um dem Benutzer zu erlauben das Programm zu beenden, wie hier
+ausnutzen, um dem Benutzer zu erlauben, das Programm zu beenden, wie hier
 gezeigt:
 
 ```console
