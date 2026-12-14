@@ -1,7 +1,7 @@
 ## Funktionen
 
 Funktionen sind im Rust-Code weit verbreitet. Du hast bereits eine der
-wichtigsten Funktionen in der Sprache gesehen: Die Funktion `main`, die der
+wichtigsten Funktionen in der Sprache gesehen: die Funktion `main`, die der
 Einstiegspunkt vieler Programme ist. Du hast auch das Schlüsselwort `fn`
 gesehen, mit dem du neue Funktionen deklarieren kannst.
 
@@ -219,8 +219,8 @@ Sprachen wie C und Ruby geschieht, wo die Zuweisung den Wert der Zuweisung
 zurückgibt. In diesen Sprachen kannst du `x = y = 6` schreiben und sowohl `x`
 als auch `y` haben den Wert `6`; das ist in Rust nicht der Fall.
 
-Ausdrücke werten zu einem Wert aus und machen den größten Teil des restlichen
-Codes aus, den du in Rust schreiben wirst. Betrachte eine mathematische
+Ausdrücke werden zu einem Wert ausgewertet und machen den größten Teil des
+restlichen Codes aus, den du in Rust schreiben wirst. Betrachte eine mathematische
 Operation, z.B. `5 + 6`, die ein Ausdruck ist, der zum Wert `11` ausgewertet
 wird. Ausdrücke können Teil von Anweisungen sein: In Listing 3-1 ist die `6`
 in der Anweisung `let y = 6;` ein Ausdruck, der den Wert `6` ergibt. Der Aufruf
@@ -255,8 +255,8 @@ Teil der `let`-Anweisung an `y` gebunden. Beachte, dass die Zeile `x + 1` am
 Ende kein Semikolon hat, was sich von den meisten Zeilen, die du bisher gesehen
 hast, unterscheidet. Ausdrücke enthalten keine abschließenden Semikolons. Wenn
 du ein Semikolon an das Ende eines Ausdrucks anfügst, machst du daraus eine
-Anweisung, und sie gibt keinen Wert zurück.  Behalte dies im Hinterkopf, wenn
-du als nächstes die Rückgabewerte von Funktionen und Ausdrücken untersuchst.
+Anweisung, und sie gibt keinen Wert zurück. Behalte dies im Hinterkopf, wenn
+du als Nächstes die Rückgabewerte von Funktionen und Ausdrücken untersuchst.
 
 ### Funktionen mit Rückgabewerten
 
@@ -286,7 +286,7 @@ fn main() {
 Es gibt keine Funktionsaufrufe, Makros oder gar `let`-Anweisungen in der
 Funktion `five` &ndash; nur die Zahl `5` selbst. Das ist eine vollkommen
 gültige Funktion in Rust. Beachte, dass der Rückgabetyp der Funktion ebenfalls
-angegeben ist, mit `-> i32`. Versuche diesen Code auszuführen; die Ausgabe
+angegeben ist, mit `-> i32`. Versuche, diesen Code auszuführen; die Ausgabe
 sollte wie folgt aussehen:
 
 ```console

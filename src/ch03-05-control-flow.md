@@ -117,8 +117,8 @@ error: could not compile `branches` (bin "branches") due to 1 previous error
 
 Der Fehler gibt an, dass Rust ein `bool` erwartet, aber eine ganze Zahl erhalten
 hat. Im Gegensatz zu Sprachen wie Ruby und JavaScript wird Rust nicht
-automatisch versuchen, nicht-boolsche Typen zu Boolean zu konvertieren. Du musst
-explizit sein und immer `if` mit einer Booleschen Bedingung versehen. Wenn wir
+automatisch versuchen, nicht-boolesche Typen zu Boolean zu konvertieren. Du musst
+explizit sein und immer `if` mit einer booleschen Bedingung versehen. Wenn wir
 beispielsweise wollen, dass der `if`-Codeblock nur ausgeführt wird, wenn eine
 Zahl ungleich `0` ist, können wir den `if`-Ausdruck wie folgt ändern:
 
@@ -269,8 +269,8 @@ müsste.
 
 Es ist oft hilfreich, einen Codeblock mehr als einmal auszuführen. Für diese
 Aufgabe stellt Rust mehrere _Schleifen_ (loops) zur Verfügung, die den Code
-innerhalb des Schleifenrumpfs bis zum Ende durchläuft und dann sofort wieder am
-Anfang beginnt. Um mit Schleifen zu experimentieren, machen wir ein neues
+innerhalb des Schleifenrumpfs bis zum Ende durchlaufen und dann sofort wieder am
+Anfang beginnen. Um mit Schleifen zu experimentieren, machen wir ein neues
 Projekt namens _loops_.
 
 Rust hat drei Arten von Schleifen: `loop`, `while` und `for`. Probieren wir
@@ -462,7 +462,7 @@ auszuführen, solange eine Bedingung wahr ist</span>
 
 Dieses Konstrukt eliminiert eine Menge von Verschachtelungen, die notwendig
 wären, wenn du `loop`, `if`, `else` und `break` verwenden würdest, und es ist
-klarer. Solange eine Bedingung zu `true` auswertet, läuft der Code ab;
+klarer. Solange eine Bedingung zu `true` ausgewertet wird, läuft der Code ab;
 andernfalls wird die Schleife verlassen.
 
 #### Durchlaufen einer Kollektion mit `for`
@@ -490,7 +490,7 @@ fn main() {
 Kollektion unter Verwendung einer `while`-Schleife</span>
 
 Hier zählt der Code die Elemente im Array aufwärts. Er beginnt bei Index `0`
-und wiederholt bis er den letzten Index im Array erreicht (d.h. wenn
+und wiederholt sich, bis er den letzten Index im Array erreicht (d.h. wenn
 `index < 5` nicht mehr `true` ist). Wenn du diesen Code ausführst, wird jedes
 Element im Array ausgegeben:
 
@@ -548,7 +548,7 @@ Iteration mit der Länge des Arrays verglichen werden muss.
 
 Wenn du die `for`-Schleife verwendest, brauchst du nicht daran zu denken,
 irgendeinen anderen Code zu ändern, wenn du die Anzahl der Werte im Array
-änderst, wie bei der Methode in Listing 3-4 verwendet.
+änderst, wie bei der in Listing 3-4 verwendeten Methode.
 
 Die Sicherheit und Prägnanz der `for`-Schleifen machen sie zum am häufigsten
 verwendeten Schleifenkonstrukt in Rust. Sogar in Situationen, in denen du einen
@@ -579,7 +579,7 @@ Dieser Code ist ein bisschen schöner, nicht wahr?
 ## Zusammenfassung
 
 Du hast es geschafft! Das war ein beachtliches Kapitel: Du lerntest etwas über
-Variablen, Skalare und zusammengesetzte Datentypen, Funktionen, Kommentare,
+Variablen, skalare und zusammengesetzte Datentypen, Funktionen, Kommentare,
 `if`-Ausdrücke und Schleifen! Um mit den in diesem Kapitel besprochenen
 Konzepten zu üben, versuche, Programme zu bauen, um Folgendes zu tun:
 

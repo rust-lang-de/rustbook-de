@@ -16,7 +16,7 @@ Projekt namens _variables_ in deinem _projects_-Verzeichnis an, indem du
 `cargo new variables` aufrufst.
 
 Öffne dann in deinem neuen Verzeichnis _variables_ die Datei _src/main.rs_ und
-ersetze dessen Code durch folgenden Code, der sich noch nicht kompilieren lässt:
+ersetze deren Code durch folgenden Code, der sich noch nicht kompilieren lässt:
 
 <span class="filename">Dateiname: src/main.rs</span>
 
@@ -143,7 +143,7 @@ const THREE_HOURS_IN_SECONDS: u32 = 60 * 60 * 3;
 Der Name der Konstante lautet `THREE_HOURS_IN_SECONDS` und ihr Wert wird auf
 das Ergebnis der Multiplikation von 60 (die Anzahl der Sekunden in einer
 Minute) mal 60 (die Anzahl der Minuten in einer Stunde) mal 3 (die Anzahl der
-Stunden, die wir in diesem Programm zählen wollen). Die Namenskonvention von
+Stunden, die wir in diesem Programm zählen wollen) gesetzt. Die Namenskonvention von
 Rust für Konstanten ist die Verwendung von Großbuchstaben mit Unterstrichen
 zwischen den Wörtern. Der Compiler ist in der Lage, eine begrenzte Anzahl von
 Operationen zur Kompilierzeit auszuwerten, was uns die Möglichkeit gibt, diesen
@@ -174,7 +174,7 @@ Rust-Entwickler sagen, dass die erste Variable von der zweiten _verschattet_
 Compiler sieht, wenn du den Namen der Variable verwendest. Die zweite Variable
 verschattet die erste und nimmt alle Verwendungen des Variablennamens auf sich,
 bis sie entweder selbst verschattet wird oder der Gültigkeitsbereich endet. Wir
-können eine Variable verschatten, indem wir denselben Variablenamen verwenden
+können eine Variable verschatten, indem wir denselben Variablennamen verwenden
 und das Schlüsselwort `let` wie folgt wiederholen:
 
 <span class="filename">Dateiname: src/main.rs</span>
