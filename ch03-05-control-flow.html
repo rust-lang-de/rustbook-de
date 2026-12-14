@@ -208,7 +208,7 @@ angibst und die Bedingung <code>false</code> ist, überspringt das Programm einf
 Bedingung war wahr
 </code></pre>
 <p>Lass uns versuchen, den Wert von <code>number</code> in einen Wert zu ändern, der die
-Bedingung <code>falsch</code> macht, um zu sehen, was passiert:</p>
+Bedingung <code>false</code> macht, um zu sehen, was passiert:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span>    let number = 7;
 <span class="boring">
@@ -321,7 +321,7 @@ Listing 3-2.</p>
      Running `target/debug/branches`
 Der Wert der Zahl ist: 5
 </code></pre>
-<p>Denke daran, dass Codeblöcke bis zum letzten Ausdruck in ihnen ausgewertet
+<p>Denke daran, dass Codeblöcke zum Wert ihres letzten Ausdrucks ausgewertet
 werden, und auch Zahlen an sich sind Ausdrücke. In diesem Fall hängt der Wert
 des gesamten <code>if</code>-Ausdrucks davon ab, welcher Codeblock ausgeführt wird. Dies
 bedeutet, dass die Werte, die potentielle Ergebnisse eines <code>if</code>-Zweigs sein
@@ -559,7 +559,7 @@ einen sechsten Wert aus dem Array zu holen.</p>
 <p>Aber dieser Ansatz ist fehleranfällig; wir könnten das Programm zum Abbrechen
 bringen, wenn der Indexwert oder die Testbedingung falsch ist. Wenn du zum
 Beispiel die Definition des Arrays <code>a</code> so änderst, dass es vier Elemente hat,
-aber vergisst, die Bedingung <code>while index &lt; 4</code> zu aktualisieren, würde der Code
+aber vergisst, die Bedingung auf <code>while index &lt; 4</code> zu aktualisieren, würde der Code
 abbrechen. Er ist zudem langsam, weil der Compiler Laufzeitcode erzeugt, der die
 Bedingungsprüfung, ob der Index innerhalb der Arraygrenzen liegt, bei jeder
 Schleifeniteration durchführt.</p>

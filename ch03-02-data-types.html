@@ -298,14 +298,14 @@ als Fehler angesehen.</p>
 Methodenfamilien verwenden, die die Standardbibliothek für primitive
 numerische Typen bereitstellt:</p>
 <ul>
-<li>Umbrechen (wrap) aller Fälle mit den Methoden <code>wrapping_*</code>, z.B.
-<code>wrapping_add</code></li>
+<li>Umbrechen (wrap) in allen Kompilierungsmodi mit den Methoden <code>wrapping_*</code>,
+z.B. <code>wrapping_add</code>.</li>
 <li>Zurückgeben des Wertes <code>None</code>, wenn es einen Überlauf mit einer Methode
 <code>checked_*</code> gibt.</li>
 <li>Zurückgeben des Wertes und eines booleschen Wertes, der angibt, ob ein
 Überlauf mit einer Methode <code>overflowing_*</code> stattgefunden hat.</li>
-<li>Gewährleisten der Minimal- oder Maximalwerte des Wertes mit den Methoden
-<code>saturating_*</code>.</li>
+<li>Begrenzen (saturate) des Ergebnisses auf den Minimal- oder Maximalwert des
+Typs mit den Methoden <code>saturating_*</code>.</li>
 </ul>
 </blockquote>
 <h4 id="fließkomma-typen"><a class="header" href="#fließkomma-typen">Fließkomma-Typen</a></h4>
@@ -325,9 +325,9 @@ ermöglicht. Alle Fließkomma-Typen sind vorzeichenbehaftet.</p>
 <h4 id="numerische-operationen"><a class="header" href="#numerische-operationen">Numerische Operationen</a></h4>
 <p>Rust unterstützt grundlegende mathematische Operationen, die man bei allen
 Zahlentypen erwartet: Addition, Subtraktion, Multiplikation, Division und
-Restberechnung. Die Ganzzahldivision rundet auf die nächste Ganzzahl ab. Der
-folgende Code zeigt, wie du die einzelnen Typen in einer <code>let</code>-Anweisung
-verwenden würdest:</p>
+Restberechnung. Die Ganzzahldivision rundet in Richtung null auf die nächste
+Ganzzahl. Der folgende Code zeigt, wie du jede numerische Operation in einer
+<code>let</code>-Anweisung verwenden würdest:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
     // Addition
@@ -490,8 +490,8 @@ auf den Wert <code>3</code> gesetzt werden. Dies ist dasselbe wie das Schreiben 
 <code>let a = [3, 3, 3, 3, 3];</code>, aber in einer prägnanteren Weise.</p>
 <h4 id="zugriff-auf-array-elemente"><a class="header" href="#zugriff-auf-array-elemente">Zugriff auf Array-Elemente</a></h4>
 <p>Ein Array ist ein einzelner Speicherbereich mit einer bekannten, festen Größe,
-der auf den Stack gelegt wird. Du kannst auf Elemente eines Arrays mit Hilfe
-der Indizierung wie folgt zugreifen:</p>
+der auf dem Stack abgelegt werden kann. Du kannst auf Elemente eines Arrays mit
+Hilfe der Indizierung wie folgt zugreifen:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
     let a = [1, 2, 3, 4, 5];

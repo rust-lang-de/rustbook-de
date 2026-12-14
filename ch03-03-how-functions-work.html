@@ -188,8 +188,8 @@ Namen gefolgt von einem Klammernpaar eingeben. Da <code>another_function</code> 
 definiert ist, kann sie von innerhalb der Funktion <code>main</code> aufgerufen werden.
 Beachte, dass wir <code>another_function</code> <em>nach</em> der Funktion <code>main</code> im Quellcode
 definiert haben; wir hätten sie auch vorher definieren können. Rust interessiert
-es nicht, wo du deine Funktionen definierst, nur dass sie irgendwo definiert
-sind.</p>
+es nicht, wo du deine Funktionen definierst, nur dass sie irgendwo in einem
+Gültigkeitsbereich definiert sind, der für den Aufrufer sichtbar ist.</p>
 <p>Lass uns ein neues Binärprojekt namens „functions“ anfangen, um Funktionen
 weiter zu erforschen. Platziere das Beispiel <code>another_function</code> in
 <em>src/main.rs</em> und lass es laufen. Du solltest die folgende Ausgabe sehen:</p>
