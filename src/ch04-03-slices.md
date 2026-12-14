@@ -217,7 +217,7 @@ Abbildung 4-7 stellt dies dar.
 <img alt="Drei Tabellen: Eine Tabelle, die die Stack-Daten von s darstellt, die
 auf das Byte bei Index 0 in einer Tabelle der String-Daten &quot;Hallo
 Welt&quot; auf dem Heap zeigt. Die dritte Tabelle repräsentiert die Stack-Daten
-des Slices Welt, der den Längenwert 4 hat und auf Byte 6 der Heap-Datentabelle
+des Slices world, der den Längenwert 4 hat und auf Byte 6 der Heap-Datentabelle
 zeigt." src="img/trpl04-07.svg" class="center" style="width: 50%;" />
 
 <span class="caption">Abbildung 4-7: Ein String Slice, der auf einen Teil eines
@@ -308,8 +308,8 @@ bleiben. Erinnere dich an den Fehler im Programm in Listing 4-8, als wir den
 Index bis zum Ende des ersten Wortes erhielten, dann aber den String löschten,
 sodass unser Index ungültig wurde. Dieser Code war logisch falsch, zeigte aber
 keine unmittelbaren Fehler. Die Probleme würden sich später zeigen, wenn wir
-weiterhin versuchen würden, den ersten Wortindex mit einem leeren String zu
-verwenden. Slices machen diesen Fehler unmöglich und lassen uns viel früher
+weiterhin versuchen würden, den Index des ersten Wortes mit einem leeren String
+zu verwenden. Slices machen diesen Fehler unmöglich und lassen uns viel früher
 wissen, dass wir ein Problem mit unserem Code haben. Die Slice-Variante von
 `first_word` führt zu einem Compilerfehler:
 
@@ -366,8 +366,8 @@ anlegen können. Da `clear` den `String` abschneiden muss, muss es eine
 veränderbare Referenz erhalten. Das `println!` nach dem Aufruf von `clear`
 verwendet die Referenz in `word`, sodass die unveränderbare Referenz zu diesem
 Zeitpunkt noch aktiv sein muss. Rust verbietet, dass die veränderbare Referenz
-in `clear` und die unveränderbare Referenz in `word` nicht gleichzeitig
-existieren, und die Kompilierung schlägt fehl. Rust hat nicht nur die Benutzung
+in `clear` und die unveränderbare Referenz in `word` gleichzeitig existieren,
+und die Kompilierung schlägt fehl. Rust hat nicht nur die Benutzung
 unserer API vereinfacht, sondern auch eine ganze Klasse von Fehlern zur
 Kompilierzeit beseitigt!
 

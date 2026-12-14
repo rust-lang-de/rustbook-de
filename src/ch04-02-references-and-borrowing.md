@@ -7,8 +7,8 @@ Aufruf von `calculate_length` weiter verwenden können, weil der `String` in
 den `String`-Wert angeben. Eine Referenz ist wie ein Zeiger, d.h. eine
 Adresse, der wir folgen können, um auf Daten zugreifen zu können, die an dieser
 Adresse gespeichert sind und einer anderen Variablen gehören. Im Gegensatz zu
-einem Zeiger ist bei einer Referenz garantiert, dass sie auf einen gültigen
-Wert eines bestimmten Typs zeigt.
+einem Zeiger ist bei einer Referenz garantiert, dass sie während ihrer gesamten
+Lebensdauer auf einen gültigen Wert eines bestimmten Typs zeigt.
 
 Im Folgenden siehst du, wie du eine Funktion `calculate_length` definieren und
 verwenden kannst, die eine Referenz auf ein Objekt als Parameter hat, anstatt

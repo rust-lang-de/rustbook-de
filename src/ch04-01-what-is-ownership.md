@@ -76,11 +76,10 @@ sich auf eine sehr verbreitete Datenstruktur konzentrieren: Strings.
 > effizientesten, alle Bestellungen an einem Tisch aufzunehmen, bevor man zum
 > nächsten Tisch weitergeht. Eine Bestellung von Tisch A, dann eine Bestellung
 > von Tisch B, dann wieder eine von A und dann wieder eine von B aufzunehmen,
-> wäre ein viel langsamerer Vorgang. Umgekehrt kann ein Prozessor seine Arbeit
+> wäre ein viel langsamerer Vorgang. Ebenso kann ein Prozessor seine Arbeit
 > normalerweise besser erledigen, wenn er mit Daten arbeitet, die nahe
 > beieinander liegen (wie sie auf dem Stack liegen) und nicht weiter
-> voneinander entfernt (wie sie im Heap liegen können). Das Allokieren einer
-> großen Menge an Platz im Heap kann ebenfalls Zeit in Anspruch nehmen.
+> voneinander entfernt (wie sie im Heap liegen können).
 >
 > Wenn dein Code eine Funktion aufruft, werden die an die Funktion übergebenen
 > Werte (einschließlich potentieller Zeiger auf Daten im Heap) und die lokalen
@@ -233,7 +232,8 @@ Programmiersprachen ziemlich einheitlich.
 Der zweite Teil ist jedoch anders. In Sprachen mit einer _automatischen
 Speicherbereinigung_ (garbage collector, GC) behält der GC den Überblick und
 räumt Speicherplatz, der nicht mehr verwendet wird, auf; wir brauchen nicht
-darüber nachzudenken. Ohne einen GC liegt es in unserer Verantwortung, zu
+darüber nachzudenken. In den meisten Sprachen
+ohne GC liegt es in unserer Verantwortung, zu
 erkennen, wann Speicherplatz nicht mehr benutzt wird, und Code aufzurufen, der
 ihn explizit zurückgibt, so wie wir es beim Anfordern auch getan haben. Dies
 korrekt zu tun, war in der Vergangenheit ein schwieriges Programmierproblem.
@@ -265,7 +265,7 @@ schließenden geschweiften Klammer auf.
 
 > Hinweis: In C++ wird dieses Muster, Ressourcen am Ende der Lebensdauer eines
 > Elements freizugeben, manchmal Resource Acquisition Is Initialization (RAII)
-> genannt. Die Funktion drop in Rust wird dir vertraut vorkommen, wenn du schon
+> genannt. Die Funktion `drop` in Rust wird dir vertraut vorkommen, wenn du schon
 > RAII-Muster verwendet hast.
 
 Dieses Muster hat einen tiefgreifenden Einfluss auf die Art und Weise, wie
@@ -356,7 +356,8 @@ Heap für diese Variable aufräumt, wenn eine Variable den Gültigkeitsbereich
 verlässt. Abbildung 4-2 zeigt jedoch, dass beide Datenzeiger auf dieselbe
 Stelle zeigen. Das ist ein Problem: Wenn `s2` und `s1` den Gültigkeitsbereich
 verlassen, werden beide versuchen, den gleichen Speicher freizugeben. Dies wird
-als _doppelter Freigabefehler_ (double free error) bezeichnet und ist einer der
+als _Fehler durch doppelte Freigabe_ (double
+free error) bezeichnet und ist einer der
 Speichersicherheitsfehler, die wir zuvor erwähnt haben. Das zweimalige
 Freigeben des Speichers kann zu einer Speicherverfälschung führen, was
 potenziell zu Sicherheitslücken führen kann.
@@ -445,12 +446,12 @@ Betrachte zum Beispiel diesen Code:
 ```
 
 Wir deklarieren zunächst eine Variable `s` und binden sie an einen `String` mit
-dem Wert `„Hallo“`. Danach erstellen wir einen neuen `String` mit dem Wert
+dem Wert `"Hallo"`. Danach erstellen wir einen neuen `String` mit dem Wert
 `"Ahoi"` und weisen ihn der Variable `s` zu. Zu diesem Zeitpunkt referenziert
 nichts mehr auf den ursprünglichen Wert im Heap. Abbildung 4-5 zeigt die
 aktuellen Daten im Speicher:
 
-<img alt="Eine Tabelle stellt den String-Wert auf dem Heap dar und zeigt auf den
+<img alt="Eine Tabelle stellt den String-Wert auf dem Stack dar und zeigt auf den
 zweiten Teil der String-Daten (Ahoi) auf dem Heap, wobei die ursprünglichen
 String-Daten (Hallo) durchgestrichen sind, weil auf sie nicht mehr zugegriffen
 werden kann." src="img/trpl04-05.svg" class="center" style="width: 50%;" />
@@ -516,7 +517,7 @@ Rust hat eine spezielle Annotation, das Trait `Copy`, die wir an Typen hängen
 können, die auf dem Stack wie ganze Zahlen gespeichert sind (wir werden in
 [Kapitel 10][traits] mehr über Traits sprechen). Wenn ein Typ das Trait `Copy`
 implementiert, werden Variablen, die dieses Trait verwenden, nicht verschoben,
-sondern trivialerweise kopiert, sodass sie auch nach der Zuweisung an eine
+sondern einfach kopiert, sodass sie auch nach der Zuweisung an eine
 andere Variable noch gültig sind.
 
 Rust lässt uns einen Typ nicht mit dem Trait `Copy` annotieren, wenn der Typ
@@ -528,9 +529,9 @@ hinzufügen kannst, siehe [„Ableitbare Traits“][derivable-traits] in Anhang 
 
 Welche Typen unterstützen also `Copy`? Du kannst die Dokumentation für einen
 gegebenen Typ überprüfen, um sicherzugehen, aber als allgemeine Regel gilt:
-Jede Gruppierung von einfachen skalaren Werten unterstützt `Copy`, und nichts,
-was eine Allokation erfordert oder irgendeine Form von Ressource ist, kann
-`Copy` implementieren. Hier sind einige Typen, die `Copy` unterstützen:
+Jede Gruppierung von einfachen skalaren Werten kann `Copy` implementieren, und
+nichts, was eine Allokation erfordert oder irgendeine Form von Ressource ist,
+kann `Copy` implementieren. Hier sind einige Typen, die `Copy` unterstützen:
 
 - Alle ganzzahligen Typen, z.B. `u32`.
 - Der boolesche Typ `bool` mit den Werten `true` und `false`.
@@ -559,12 +560,13 @@ fn main() {
 
     let x = 5;                      // x kommt in den Gültigkeitsbereich
 
-    makes_copy(x);                  // x würde in die Funktion verschoben werden,
-                                    // aber i32 erlaubt Copy, also ist es in
-                                    // Ordnung, danach immer noch x zu verwenden.
+    makes_copy(x);                  // Da i32 das Trait Copy implementiert,
+                                    // wird x NICHT in die Funktion verschoben,
+                                    // also ist es in Ordnung, x danach weiter
+                                    // zu verwenden.
 
-} // Hier verlassen s und x den Gültigkeitsbereich.
-  // Aber weil der Wert von s verschoben wurde, passiert nichts Besonderes.
+} // Hier verlässt zuerst x den Gültigkeitsbereich, dann s.
+  // Da der Wert von s verschoben wurde, passiert nichts Besonderes.
 
 fn takes_ownership(some_string: String) { // some_string kommt in den
                                           // Gültigkeitsbereich
@@ -634,8 +636,8 @@ fn takes_and_gives_back(a_string: String) -> String { // a_string kommt in den
 Rückgabewerten</span>
 
 Das Eigentum an einer Variable folgt jedes Mal dem gleichen Muster: Das Zuweisen
-eines Wertes an eine andere Variable verschiebt diese. Wenn eine Variable, die
-Daten im Heap enthält, den Gültigkeitsbereich verlässt, wird der Wert durch
+eines Wertes an eine andere Variable verschiebt diesen. Wenn eine Variable,
+die Daten im Heap enthält, den Gültigkeitsbereich verlässt, wird der Wert durch
 `drop` aufgeräumt, es sei denn, das Eigentum wurde auf eine andere Variable
 verschoben.
 
@@ -670,8 +672,8 @@ fn calculate_length(s: String) -> (String, usize) {
 <span class="caption">Listing 4-5: Rückgeben des Eigentums an Parametern</span>
 
 Aber das ist zu viel Zeremonie und zu viel Arbeit für ein Konzept, das
-gebräuchlich sein sollte. Zum Glück gibt es in Rust eine Funktion, mit der man
-einen Wert verwenden kann, ohne das Eigentum zu übertragen: _Referenzen_
+gebräuchlich sein sollte. Zum Glück gibt es in Rust eine Funktionalität, mit der
+man einen Wert verwenden kann, ohne das Eigentum zu übertragen: _Referenzen_.
 
 [ch8]: ch08-02-strings.html
 [data-types]: ch03-02-data-types.html
