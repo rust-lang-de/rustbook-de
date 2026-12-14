@@ -71,7 +71,7 @@ Wert ein Leerzeichen ist, wandeln wir unseren `String` mit der Methode
 # fn main() {}
 ```
 
-Als nächstes erstellen wir einen Iterator über das Byte-Array, indem wir die
+Als Nächstes erstellen wir einen Iterator über das Byte-Array, indem wir die
 Methode `iter` verwenden:
 
 ```rust
@@ -92,7 +92,7 @@ Methode `iter` verwenden:
 
 Auf Iteratoren werden wir in [Kapitel 13][ch13-2] näher eingehen. Fürs Erste
 solltest du wissen, dass `iter` eine Methode ist, die jedes Element in einer
-Kollektion zurückgibt und dass `enumerate` das Ergebnis von `iter` umhüllt und
+Kollektion zurückgibt, und dass `enumerate` das Ergebnis von `iter` umhüllt und
 stattdessen jedes Element als Teil eines Tupels zurückgibt. Das erste Element
 des Tupels, das von `enumerate` zurückgegeben wird, ist der Index, und das
 zweite Element ist eine Referenz auf das Element. Das ist etwas bequemer, als
@@ -187,7 +187,7 @@ mehr Werte, die aus Daten in einem bestimmten Zustand berechnet wurden, aber
 überhaupt nicht an diesen Zustand gebunden sind. Wir haben drei unverbundene
 Variablen, die synchron gehalten werden müssen.
 
-Glücklicherweise hat Rust eine Lösung für dieses Problem: String Slices
+Glücklicherweise hat Rust eine Lösung für dieses Problem: String Slices.
 
 ### String Slices
 
@@ -505,8 +505,8 @@ let slice = &a[1..3];
 assert_eq!(slice, &[2, 3]);
 ```
 
-Dieser Slice hat den Typ `&[i32]`. Es funktioniert auf die gleiche Weise wie bei
-String Slices, indem es eine Referenz auf das erste Element und eine Länge
+Dieser Slice hat den Typ `&[i32]`. Er funktioniert auf die gleiche Weise wie
+String Slices, indem er eine Referenz auf das erste Element und eine Länge
 speichert. Du wirst diese Art von Slices für alle möglichen anderen Kollektionen
 verwenden. Wir werden diese Kollektionen im Detail besprechen, wenn wir in
 Kapitel 8 über Vektoren sprechen.
@@ -516,9 +516,9 @@ Kapitel 8 über Vektoren sprechen.
 Die Konzepte von Eigentümerschaft, Borrowing und Slices gewährleisten
 Speichersicherheit zur Kompilierzeit in Rust-Programmen. Die Sprache Rust gibt
 dir Kontrolle über die Speicherverwendung auf die gleiche Weise wie andere
-Systemprogrammiersprachen, aber dadurch, dass der Eigentümer der Daten diese
-automatisch aufräumt, wenn der Eigentümer den Gültigkeitsbereich verlässt,
-bedeutet dies, dass du keinen zusätzlichen Code schreiben und debuggen musst, um
+Systemprogrammiersprachen. Da der Eigentümer die Daten
+automatisch aufräumt, wenn er den Gültigkeitsbereich verlässt,
+musst du keinen zusätzlichen Code schreiben und debuggen, um
 diese Kontrolle zu erhalten.
 
 Die Eigentümerschaft wirkt sich auf die Funktionsweise vieler anderer Teile von

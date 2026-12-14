@@ -93,7 +93,7 @@ sich auf eine sehr verbreitete Datenstruktur konzentrieren: Strings.
 > Probleme, die durch Eigentümerschaft gelöst werden. Wenn du Eigentümerschaft
 > einmal verstanden hast, brauchst du nicht mehr so oft über Stack und Heap 
 > nachzudenken. Aber zu wissen, dass der Hauptzweck der Eigentümerschaft die
-> Verwaltung der Heap-Daten ist, kann helfen zu erklären, warum es so
+> Verwaltung der Heap-Daten ist, kann helfen, zu erklären, warum es so
 > funktioniert, wie es funktioniert.
 
 ### Eigentumsregeln
@@ -148,16 +148,17 @@ Mit anderen Worten, es gibt hier zwei wichtige Zeitpunkte:
 - Wenn `s` _in den Gültigkeitsbereich kommt_, ist es gültig.
 - Es bleibt gültig, bis es _den Gültigkeitsbereich verlässt_.
 
-An diesem Punkt ist die Beziehung zwischen Gültigkeitsbereichen und wann
-Variablen gültig sind ähnlich zu anderen Programmiersprachen. Nun werden wir
-auf diesem Verständnis aufbauen, indem wir den Typ `String` einführen.
+An diesem Punkt ist die Beziehung zwischen Gültigkeitsbereichen und der Frage,
+wann Variablen gültig sind, ähnlich wie in anderen Programmiersprachen. Nun
+werden wir auf diesem Verständnis aufbauen, indem wir den Typ `String`
+einführen.
 
 ### Der Typ `String`
 
 Um die Eigentumsregeln zu veranschaulichen, benötigen wir einen Datentyp, der
 komplexer ist als die, die wir im Abschnitt [„Datentypen“][data-types] in
 Kapitel 3 behandelt haben. Die zuvor behandelten Typen haben eine bekannte
-Größe, können auf dem Stack gelegt und vom Stack entfernt werden, wenn ihr
+Größe, können auf den Stack gelegt und vom Stack entfernt werden, wenn ihr
 Gültigkeitsbereich beendet ist, und können schnell und trivial kopiert werden,
 um eine neue, unabhängige Instanz zu erzeugen, wenn ein anderer Teil des Codes
 denselben Wert in einem anderen Gültigkeitsbereich verwenden muss. Wir wollen
@@ -186,7 +187,7 @@ erzeugen, indem du die Funktion `from` wie folgt verwendest:
 let s = String::from("Hallo");
 ```
 
-Der doppelte Doppelpunkt (`::`) Operator erlaubt uns, diese spezielle Funktion
+Der Operator `::` (doppelter Doppelpunkt) erlaubt uns, diese spezielle Funktion
 `from` mit dem Namensraum des `String`-Typs zu benennen, anstatt einen Namen
 wie `string_from` zu verwenden. Wir werden diese Syntax im Abschnitt
 [„Methoden“][methods] in Kapitel 5 näher betrachten, und wenn wir in Kapitel 7
@@ -256,7 +257,7 @@ Variante unseres Gültigkeitsbereich-Beispiels aus Listing 4-1, bei der ein
 ```
 
 Es gibt eine natürliche Stelle, an der wir den Speicher, den unser `String`
-benötigt, an den Speicher-Allokator zurückgeben können: Wenn `s` den
+benötigt, an den Speicher-Allokator zurückgeben können: wenn `s` den
 Gültigkeitsbereich verlässt. Wenn eine Variable den Gültigkeitsbereich verlässt,
 ruft Rust für uns eine spezielle Funktion auf: Diese Funktion heißt
 [`drop`][drop-doc] und an dieser Stelle kann der Autor von `String` Code
@@ -307,8 +308,8 @@ das, was passiert.
 
 Betrachte Abbildung 4-1, um zu sehen, was mit dem `String` unter der Haube
 geschieht. Ein `String` besteht aus drei Teilen, die auf der linken Seite
-dargestellt sind: Einem Zeiger auf den Speicherbereich, der den Inhalt des
-Strings enthält, die Länge und die Kapazität. Dieser Datenblock wird auf dem
+dargestellt sind: einem Zeiger auf den Speicherbereich, der den Inhalt des
+Strings enthält, der Länge und der Kapazität. Dieser Datenblock wird auf dem
 Stack gespeichert. Auf der rechten Seite ist der Speicherbereich im Heap, der
 den Inhalt enthält.
 
@@ -374,7 +375,7 @@ let s2 = s1;
 println!("{s1} Welt!");
 ```
 
-Du erhältst eine Fehlermeldung wie diese, wodurch Rust dich daran hindert, die
+Du erhältst eine Fehlermeldung wie diese, weil Rust dich daran hindert, die
 ungültige Referenz zu verwenden:
 
 ```console
@@ -459,7 +460,8 @@ werden kann." src="img/trpl04-05.svg" class="center" style="width: 50%;" />
 ursprüngliche Wert vollständig ersetzt worden ist.</span>
 
 Der ursprüngliche String verlässt damit den Gültigkeitsbereich. Rust führt die
-Funktion `drop` aus und ihr Speicher wird sofort freigegeben. Wenn wir den Wert
+Funktion `drop` aus und der Speicher des Strings
+wird sofort freigegeben. Wenn wir den Wert
 am Ende ausgeben, lautet er „Ahoi Welt!“.
 
 #### Variablen und Daten im Zusammenspiel mit Clone
@@ -521,7 +523,7 @@ andere Variable noch gültig sind.
 
 Rust lässt uns einen Typ nicht mit dem Trait `Copy` annotieren, wenn der Typ
 oder einer seiner Teile das Trait `Drop` implementiert. Wenn der Typ eine
-Sonderbehandlung benötigt, wenn der Wert den Gültigkeitsbereich verlässt und wir
+Sonderbehandlung benötigt, wenn der Wert den Gültigkeitsbereich verlässt, und wir
 die Annotation `Copy` zu diesem Typ hinzufügen, erhalten wir einen
 Compilerfehler. Um zu erfahren, wie du die `Copy`-Annotation zu deinem Typ
 hinzufügen kannst, siehe [„Ableitbare Traits“][derivable-traits] in Anhang C.

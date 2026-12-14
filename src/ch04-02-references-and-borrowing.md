@@ -32,7 +32,7 @@ fn calculate_length(s: &String) -> usize {
 
 Beachte, dass der gesamte Tupelcode aus der Variablendeklaration und dem
 Rückgabewert der Funktion verschwunden ist. Beachte des Weiteren, dass wir `&s1`
-an `calculate_length` übergeben und in seiner Definition `&String` statt
+an `calculate_length` übergeben und in ihrer Definition `&String` statt
 `String` steht. Das `&`-Zeichen steht für eine Referenz, und sie ermöglicht es
 dir, dich auf einen Wert zu beziehen, ohne dessen Eigentum zu übernehmen.
 Abbildung 4-6 zeigt die Speicherdarstellung.
@@ -165,7 +165,7 @@ fn change(some_string: &mut String) {
 }
 ```
 
-Zuerst ändern wir `s`, um `mut` zu sein. Dann erstellen wir eine
+Zuerst machen wir `s` mit `mut` veränderbar. Dann erstellen wir eine
 veränderbare Referenz mit `&mut s`, wo wir die Funktion `change`
 aufrufen, und aktualisieren die Funktionssignatur, um eine veränderbare
 Referenz mit `some_string: &mut String` entgegenzunehmen. Dies macht deutlich,
@@ -212,12 +212,12 @@ als einmal zur gleichen Zeit als veränderbar ausleihen können. Die erste
 veränderbare Borrow ist in `r1` und muss beibehalten werden, bis sie in
 `println!` verwendet wird, aber zwischen dem Erstellen dieser veränderbaren
 Referenz und ihrer Verwendung haben wir versucht, eine andere veränderbare
-Referenz in `r2` zu erstellen, der die gleichen Daten wie `r1` ausleiht.
+Referenz in `r2` zu erstellen, die die gleichen Daten wie `r1` ausleiht.
 
 Die Beschränkung, die mehrere veränderbare Referenzen auf dieselben Daten zur
 gleichen Zeit verhindert, erlaubt Veränderung, aber in einer sehr kontrollierten
 Weise. Das ist etwas, womit Rust-Neulinge zu kämpfen haben, denn in den meisten
-Sprachen kann man verändern wann immer man will. Diese Beschränkung hat den
+Sprachen kann man verändern, wann immer man will. Diese Beschränkung hat den
 Vorteil, dass Rust Data Races zur Kompilierzeit verhindern kann. Eine _Data
 Race_ ist ähnlich einer Race Condition (Wettlaufsituation) und tritt auf, wenn
 diese drei Verhaltensweisen vorliegen:
@@ -323,14 +323,14 @@ wie du dachtest.
 
 In Sprachen mit Zeigern ist es leicht, fälschlicherweise einen _hängenden
 Zeiger_ (dangling pointer) zu erzeugen, also einen Zeiger, der auf eine Stelle
-im Speicher verweist, die vielleicht an jemand anderem vergeben wurde, weil der
+im Speicher verweist, die vielleicht an jemand anderen vergeben wurde, weil der
 Speicher freigegeben wurde, während noch ein Zeiger auf diesen Speicher
 bestehen bleibt. In Rust hingegen garantiert der Compiler, dass Referenzen
 niemals hängende Referenzen sein können: Wenn du eine Referenz auf Daten hast,
 stellt der Compiler sicher, dass die Daten nicht den Gültigkeitsbereich
 verlassen, bevor die Referenz auf die Daten dies tut.
 
-Versuchen wir, eine hängende Referenz zu erstellen, um zu sehen wie Rust das mit
+Versuchen wir, eine hängende Referenz zu erstellen, um zu sehen, wie Rust das mit
 einem Compilerfehler verhindert:
 
 <span class="filename">Dateiname: src/main.rs</span>
@@ -374,7 +374,7 @@ error: could not compile `ownership` (bin "ownership") due to 1 previous error
 ```
 
 Diese Fehlermeldung bezieht sich auf eine Funktionalität, die wir noch nicht
-behandelt haben: Die Lebensdauer. Wir werden die Lebensdauer in Kapitel 10 im
+behandelt haben: die Lebensdauer. Wir werden die Lebensdauer in Kapitel 10 im
 Detail besprechen. Abgesehen von den Hinweisen zur Lebensdauer enthält die
 Meldung den entscheidenden Hinweis, warum dieser Code nicht funktioniert:
 
@@ -403,7 +403,7 @@ fn dangle() -> &String { // dangle gibt eine Referenz
   // Sein Speicherplatz wird aufgeräumt. Gefahr!
 ```
 
-Da `s` innerhalb `dangle` erzeugt wird, wird `s` wieder freigegeben, wenn der
+Da `s` innerhalb von `dangle` erzeugt wird, wird `s` wieder freigegeben, wenn der
 Code von `dangle` zu Ende ist. Aber wir haben versucht, eine Referenz darauf
 zurückzugeben. Das heißt, diese Referenz würde auf einen ungültigen `String`
 verweisen. Das ist nicht gut! Rust lässt uns das nicht tun.
