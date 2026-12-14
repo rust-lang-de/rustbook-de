@@ -33,8 +33,8 @@ Namen gefolgt von einem Klammernpaar eingeben. Da `another_function` im Programm
 definiert ist, kann sie von innerhalb der Funktion `main` aufgerufen werden.
 Beachte, dass wir `another_function` _nach_ der Funktion `main` im Quellcode
 definiert haben; wir hätten sie auch vorher definieren können. Rust interessiert
-es nicht, wo du deine Funktionen definierst, nur dass sie irgendwo definiert
-sind.
+es nicht, wo du deine Funktionen definierst, nur dass sie irgendwo in einem
+Gültigkeitsbereich definiert sind, der für den Aufrufer sichtbar ist.
 
 Lass uns ein neues Binärprojekt namens „functions“ anfangen, um Funktionen
 weiter zu erforschen. Platziere das Beispiel `another_function` in

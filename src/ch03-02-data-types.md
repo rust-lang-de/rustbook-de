@@ -143,14 +143,14 @@ Typen sind standardmäßig `i32`. Die primäre Situation, in der du `isize` oder
 > Methodenfamilien verwenden, die die Standardbibliothek für primitive
 > numerische Typen bereitstellt:
 > 
-> - Umbrechen (wrap) aller Fälle mit den Methoden `wrapping_*`, z.B.
->   `wrapping_add`
+> - Umbrechen (wrap) in allen Kompilierungsmodi mit den Methoden `wrapping_*`,
+>   z.B. `wrapping_add`.
 > - Zurückgeben des Wertes `None`, wenn es einen Überlauf mit einer Methode
 >   `checked_*` gibt.
 > - Zurückgeben des Wertes und eines booleschen Wertes, der angibt, ob ein
 >   Überlauf mit einer Methode `overflowing_*` stattgefunden hat.
-> - Gewährleisten der Minimal- oder Maximalwerte des Wertes mit den Methoden
->   `saturating_*`.
+> - Begrenzen (saturate) des Ergebnisses auf den Minimal- oder Maximalwert des
+>   Typs mit den Methoden `saturating_*`.
 
 #### Fließkomma-Typen
 
@@ -178,9 +178,9 @@ Fließkommazahlen werden nach dem IEEE-754-Standard dargestellt.
 
 Rust unterstützt grundlegende mathematische Operationen, die man bei allen
 Zahlentypen erwartet: Addition, Subtraktion, Multiplikation, Division und
-Restberechnung. Die Ganzzahldivision rundet auf die nächste Ganzzahl ab. Der
-folgende Code zeigt, wie du die einzelnen Typen in einer `let`-Anweisung
-verwenden würdest:
+Restberechnung. Die Ganzzahldivision rundet in Richtung null auf die nächste
+Ganzzahl. Der folgende Code zeigt, wie du jede numerische Operation in einer
+`let`-Anweisung verwenden würdest:
 
 <span class="filename">Dateiname: src/main.rs</span>
 
@@ -399,8 +399,8 @@ auf den Wert `3` gesetzt werden. Dies ist dasselbe wie das Schreiben von
 #### Zugriff auf Array-Elemente
 
 Ein Array ist ein einzelner Speicherbereich mit einer bekannten, festen Größe,
-der auf den Stack gelegt wird. Du kannst auf Elemente eines Arrays mit Hilfe
-der Indizierung wie folgt zugreifen:
+der auf dem Stack abgelegt werden kann. Du kannst auf Elemente eines Arrays mit
+Hilfe der Indizierung wie folgt zugreifen:
 
 <span class="filename">Dateiname: src/main.rs</span>
 
