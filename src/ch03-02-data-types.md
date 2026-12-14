@@ -46,7 +46,7 @@ Für andere Datentypen wirst du andere Typ-Annotationen sehen.
 ### Skalare Typen
 
 Ein _skalarer_ Typ stellt einen einzelnen Wert dar. Rust hat vier primäre
-skalare Typen: Ganze Zahlen, Fließkommazahlen, boolesche Werte (Wahrheitswerte)
+skalare Typen: ganze Zahlen, Fließkommazahlen, boolesche Werte (Wahrheitswerte)
 und Zeichen. Du erkennst diese vielleicht aus anderen Programmiersprachen. Lass
 uns darüber sprechen, wie sie in Rust funktionieren.
 
@@ -90,8 +90,8 @@ Varianten können Zahlen von 0 bis 2<sup>n</sup> - 1 speichern, also kann ein
 `u8` Zahlen von 0 bis 2<sup>8</sup> - 1 speichern, was 0 bis 255 entspricht.
 
 Zusätzlich hängen die Typen `isize` und `usize` von der Architektur des
-Computers ab, auf dem dein Programm läuft: 64 Bit wenn du dich auf einer
-64-Bit-Architektur befindest und 32 Bit auf einer 32-Bit-Architektur.
+Computers ab, auf dem dein Programm läuft: 64 Bit, wenn du dich auf einer
+64-Bit-Architektur befindest, und 32 Bit auf einer 32-Bit-Architektur.
 
 Du kannst ganzzahlige Literale in jeder der in Tabelle 3-2 gezeigten Formen
 schreiben. Beachte, dass Zahlenliterale, die mehrere numerische Typen sein
@@ -132,11 +132,11 @@ Typen sind standardmäßig `i32`. Die primäre Situation, in der du `isize` oder
 > kompilierst, fügt Rust _keine_ Prüfungen auf Ganzzahlüberläufe, die das
 > Programm abbrechen, ein. Wenn ein Überlauf auftritt, führt Rust stattdessen
 > einen _Zweier-Komplement-Umbruch_ durch. Kurz gesagt, Werte, die größer als
-> der Maximalwert den der Typ enthalten kann sind, werden umgebrochen zum
-> kleinsten Wert den der Typ enthalten kann. Im Falle eines `u8` wird der Wert
+> der Maximalwert, den der Typ enthalten kann, sind, werden umgebrochen zum
+> kleinsten Wert, den der Typ enthalten kann. Im Falle eines `u8` wird der Wert
 > 256 zu 0, der Wert 257 zu 1 und so weiter. Das Programm wird nicht abbrechen,
 > aber die Variable wird wahrscheinlich einen anderen Wert annehmen, als du
-> erwartest. Sich auf das Verhalten von Ganzzahlüberläufen zu verlassen wird
+> erwartest. Sich auf das Verhalten von Ganzzahlüberläufen zu verlassen, wird
 > als Fehler angesehen.
 > 
 > Um die Möglichkeit eines Überlaufs explizit zu behandeln, kannst du diese
@@ -374,7 +374,7 @@ let months = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
 ```
 
 Der Typ eines Arrays wird in eckigen Klammern mit dem Typ der einzelnen
-Elemente angegeben, ein Semikolon und dann die Anzahl der Elemente im Array,
+Elemente, einem Semikolon und dann der Anzahl der Elemente im Array angegeben,
 etwa so:
 
 ```rust
@@ -419,7 +419,7 @@ wird den Wert `2` vom Index `[1]` im Array erhalten.
 
 #### Ungültiger Array-Element-Zugriff
 
-Sehen wir uns an was passiert, wenn du versuchst, auf ein Element eines Arrays
+Sehen wir uns an, was passiert, wenn du versuchst, auf ein Element eines Arrays
 zuzugreifen, das sich hinter dem Ende des Arrays befindet. Angenommen, du
 führst diesen Code aus, ähnlich zum Ratespiel in Kapitel 2, um einen
 Array-Index vom Benutzer zu erhalten:
