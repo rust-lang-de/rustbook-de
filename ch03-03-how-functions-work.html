@@ -163,7 +163,7 @@
                     <main>
                         <h2 id="funktionen"><a class="header" href="#funktionen">Funktionen</a></h2>
 <p>Funktionen sind im Rust-Code weit verbreitet. Du hast bereits eine der
-wichtigsten Funktionen in der Sprache gesehen: Die Funktion <code>main</code>, die der
+wichtigsten Funktionen in der Sprache gesehen: die Funktion <code>main</code>, die der
 Einstiegspunkt vieler Programme ist. Du hast auch das Schlüsselwort <code>fn</code>
 gesehen, mit dem du neue Funktionen deklarieren kannst.</p>
 <p>Rust-Code verwendet die <em>Snake Case</em>-Konvention für Funktions- und
@@ -330,8 +330,8 @@ woran <code>x</code> gebunden werden kann. Dies unterscheidet sich von dem, was 
 Sprachen wie C und Ruby geschieht, wo die Zuweisung den Wert der Zuweisung
 zurückgibt. In diesen Sprachen kannst du <code>x = y = 6</code> schreiben und sowohl <code>x</code>
 als auch <code>y</code> haben den Wert <code>6</code>; das ist in Rust nicht der Fall.</p>
-<p>Ausdrücke werten zu einem Wert aus und machen den größten Teil des restlichen
-Codes aus, den du in Rust schreiben wirst. Betrachte eine mathematische
+<p>Ausdrücke werden zu einem Wert ausgewertet und machen den größten Teil des
+restlichen Codes aus, den du in Rust schreiben wirst. Betrachte eine mathematische
 Operation, z.B. <code>5 + 6</code>, die ein Ausdruck ist, der zum Wert <code>11</code> ausgewertet
 wird. Ausdrücke können Teil von Anweisungen sein: In Listing 3-1 ist die <code>6</code>
 in der Anweisung <code>let y = 6;</code> ein Ausdruck, der den Wert <code>6</code> ergibt. Der Aufruf
@@ -357,8 +357,8 @@ Teil der <code>let</code>-Anweisung an <code>y</code> gebunden. Beachte, dass di
 Ende kein Semikolon hat, was sich von den meisten Zeilen, die du bisher gesehen
 hast, unterscheidet. Ausdrücke enthalten keine abschließenden Semikolons. Wenn
 du ein Semikolon an das Ende eines Ausdrucks anfügst, machst du daraus eine
-Anweisung, und sie gibt keinen Wert zurück.  Behalte dies im Hinterkopf, wenn
-du als nächstes die Rückgabewerte von Funktionen und Ausdrücken untersuchst.</p>
+Anweisung, und sie gibt keinen Wert zurück. Behalte dies im Hinterkopf, wenn
+du als Nächstes die Rückgabewerte von Funktionen und Ausdrücken untersuchst.</p>
 <h3 id="funktionen-mit-rückgabewerten"><a class="header" href="#funktionen-mit-rückgabewerten">Funktionen mit Rückgabewerten</a></h3>
 <p>Funktionen können Werte an den Code zurückgeben, der sie aufruft. Wir benennen
 keine Rückgabewerte, aber wir müssen ihren Typ nach einem Pfeil (<code>-&gt;</code>)
@@ -381,7 +381,7 @@ fn main() {
 <p>Es gibt keine Funktionsaufrufe, Makros oder gar <code>let</code>-Anweisungen in der
 Funktion <code>five</code> – nur die Zahl <code>5</code> selbst. Das ist eine vollkommen
 gültige Funktion in Rust. Beachte, dass der Rückgabetyp der Funktion ebenfalls
-angegeben ist, mit <code>-&gt; i32</code>. Versuche diesen Code auszuführen; die Ausgabe
+angegeben ist, mit <code>-&gt; i32</code>. Versuche, diesen Code auszuführen; die Ausgabe
 sollte wie folgt aussehen:</p>
 <pre><code class="language-console">$ cargo run
    Compiling functions v0.1.0 (file:///projects/functions)

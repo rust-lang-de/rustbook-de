@@ -2035,7 +2035,7 @@ sobald ein Wert gebunden ist. Um dies zu veranschaulichen, lege ein neues
 Projekt namens <em>variables</em> in deinem <em>projects</em>-Verzeichnis an, indem du
 <code>cargo new variables</code> aufrufst.</p>
 <p>Öffne dann in deinem neuen Verzeichnis <em>variables</em> die Datei <em>src/main.rs</em> und
-ersetze dessen Code durch folgenden Code, der sich noch nicht kompilieren lässt:</p>
+ersetze deren Code durch folgenden Code, der sich noch nicht kompilieren lässt:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust does_not_compile edition2024">fn main() {
     let x = 5;
@@ -2135,7 +2135,7 @@ berechnet werden könnte.</p>
 <p>Der Name der Konstante lautet <code>THREE_HOURS_IN_SECONDS</code> und ihr Wert wird auf
 das Ergebnis der Multiplikation von 60 (die Anzahl der Sekunden in einer
 Minute) mal 60 (die Anzahl der Minuten in einer Stunde) mal 3 (die Anzahl der
-Stunden, die wir in diesem Programm zählen wollen). Die Namenskonvention von
+Stunden, die wir in diesem Programm zählen wollen) gesetzt. Die Namenskonvention von
 Rust für Konstanten ist die Verwendung von Großbuchstaben mit Unterstrichen
 zwischen den Wörtern. Der Compiler ist in der Lage, eine begrenzte Anzahl von
 Operationen zur Kompilierzeit auszuwerten, was uns die Möglichkeit gibt, diesen
@@ -2162,7 +2162,7 @@ Rust-Entwickler sagen, dass die erste Variable von der zweiten <em>verschattet</
 Compiler sieht, wenn du den Namen der Variable verwendest. Die zweite Variable
 verschattet die erste und nimmt alle Verwendungen des Variablennamens auf sich,
 bis sie entweder selbst verschattet wird oder der Gültigkeitsbereich endet. Wir
-können eine Variable verschatten, indem wir denselben Variablenamen verwenden
+können eine Variable verschatten, indem wir denselben Variablennamen verwenden
 und das Schlüsselwort <code>let</code> wie folgt wiederholen:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -2281,7 +2281,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
 <p>Für andere Datentypen wirst du andere Typ-Annotationen sehen.</p>
 <h3 id="skalare-typen"><a class="header" href="#skalare-typen">Skalare Typen</a></h3>
 <p>Ein <em>skalarer</em> Typ stellt einen einzelnen Wert dar. Rust hat vier primäre
-skalare Typen: Ganze Zahlen, Fließkommazahlen, boolesche Werte (Wahrheitswerte)
+skalare Typen: ganze Zahlen, Fließkommazahlen, boolesche Werte (Wahrheitswerte)
 und Zeichen. Du erkennst diese vielleicht aus anderen Programmiersprachen. Lass
 uns darüber sprechen, wie sie in Rust funktionieren.</p>
 <h4 id="ganzzahl-typen"><a class="header" href="#ganzzahl-typen">Ganzzahl-Typen</a></h4>
@@ -2325,8 +2325,8 @@ bis 2<sup>7</sup> - 1 speichern, was -128 bis 127 entspricht. Vorzeichenlose
 Varianten können Zahlen von 0 bis 2<sup>n</sup> - 1 speichern, also kann ein
 <code>u8</code> Zahlen von 0 bis 2<sup>8</sup> - 1 speichern, was 0 bis 255 entspricht.</p>
 <p>Zusätzlich hängen die Typen <code>isize</code> und <code>usize</code> von der Architektur des
-Computers ab, auf dem dein Programm läuft: 64 Bit wenn du dich auf einer
-64-Bit-Architektur befindest und 32 Bit auf einer 32-Bit-Architektur.</p>
+Computers ab, auf dem dein Programm läuft: 64 Bit, wenn du dich auf einer
+64-Bit-Architektur befindest, und 32 Bit auf einer 32-Bit-Architektur.</p>
 <p>Du kannst ganzzahlige Literale in jeder der in Tabelle 3-2 gezeigten Formen
 schreiben. Beachte, dass Zahlenliterale, die mehrere numerische Typen sein
 können, ein Typ-Suffix wie <code>57u8</code> zur Bezeichnung des Typs erlauben.
@@ -2368,11 +2368,11 @@ Kapitel 9 näher betrachten.</p>
 kompilierst, fügt Rust <em>keine</em> Prüfungen auf Ganzzahlüberläufe, die das
 Programm abbrechen, ein. Wenn ein Überlauf auftritt, führt Rust stattdessen
 einen <em>Zweier-Komplement-Umbruch</em> durch. Kurz gesagt, Werte, die größer als
-der Maximalwert den der Typ enthalten kann sind, werden umgebrochen zum
-kleinsten Wert den der Typ enthalten kann. Im Falle eines <code>u8</code> wird der Wert
+der Maximalwert, den der Typ enthalten kann, sind, werden umgebrochen zum
+kleinsten Wert, den der Typ enthalten kann. Im Falle eines <code>u8</code> wird der Wert
 256 zu 0, der Wert 257 zu 1 und so weiter. Das Programm wird nicht abbrechen,
 aber die Variable wird wahrscheinlich einen anderen Wert annehmen, als du
-erwartest. Sich auf das Verhalten von Ganzzahlüberläufen zu verlassen wird
+erwartest. Sich auf das Verhalten von Ganzzahlüberläufen zu verlassen, wird
 als Fehler angesehen.</p>
 <p>Um die Möglichkeit eines Überlaufs explizit zu behandeln, kannst du diese
 Methodenfamilien verwenden, die die Standardbibliothek für primitive
@@ -2550,7 +2550,7 @@ verwenden, weil du weißt, dass es immer 12 Elemente enthalten wird:</p>
               "August", "September", "Oktober", "November", "Dezember"];
 <span class="boring">}</span></code></pre>
 <p>Der Typ eines Arrays wird in eckigen Klammern mit dem Typ der einzelnen
-Elemente angegeben, ein Semikolon und dann die Anzahl der Elemente im Array,
+Elemente, einem Semikolon und dann der Anzahl der Elemente im Array angegeben,
 etwa so:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -2583,7 +2583,7 @@ Hilfe der Indizierung wie folgt zugreifen:</p>
 das der Wert am Index <code>[0]</code> im Array ist. Die Variable mit dem Namen <code>second</code>
 wird den Wert <code>2</code> vom Index <code>[1]</code> im Array erhalten.</p>
 <h4 id="ungültiger-array-element-zugriff"><a class="header" href="#ungültiger-array-element-zugriff">Ungültiger Array-Element-Zugriff</a></h4>
-<p>Sehen wir uns an was passiert, wenn du versuchst, auf ein Element eines Arrays
+<p>Sehen wir uns an, was passiert, wenn du versuchst, auf ein Element eines Arrays
 zuzugreifen, das sich hinter dem Ende des Arrays befindet. Angenommen, du
 führst diesen Code aus, ähnlich zum Ratespiel in Kapitel 2, um einen
 Array-Index vom Benutzer zu erhalten:</p>
@@ -2641,7 +2641,7 @@ Speicherzugriffe zulässt.</p>
 <h1 id="funktionen-1"><a href="#funktionen-1" class="header">Funktionen</a></h1>
 <h2 id="funktionen"><a class="header" href="#funktionen">Funktionen</a></h2>
 <p>Funktionen sind im Rust-Code weit verbreitet. Du hast bereits eine der
-wichtigsten Funktionen in der Sprache gesehen: Die Funktion <code>main</code>, die der
+wichtigsten Funktionen in der Sprache gesehen: die Funktion <code>main</code>, die der
 Einstiegspunkt vieler Programme ist. Du hast auch das Schlüsselwort <code>fn</code>
 gesehen, mit dem du neue Funktionen deklarieren kannst.</p>
 <p>Rust-Code verwendet die <em>Snake Case</em>-Konvention für Funktions- und
@@ -2808,8 +2808,8 @@ woran <code>x</code> gebunden werden kann. Dies unterscheidet sich von dem, was 
 Sprachen wie C und Ruby geschieht, wo die Zuweisung den Wert der Zuweisung
 zurückgibt. In diesen Sprachen kannst du <code>x = y = 6</code> schreiben und sowohl <code>x</code>
 als auch <code>y</code> haben den Wert <code>6</code>; das ist in Rust nicht der Fall.</p>
-<p>Ausdrücke werten zu einem Wert aus und machen den größten Teil des restlichen
-Codes aus, den du in Rust schreiben wirst. Betrachte eine mathematische
+<p>Ausdrücke werden zu einem Wert ausgewertet und machen den größten Teil des
+restlichen Codes aus, den du in Rust schreiben wirst. Betrachte eine mathematische
 Operation, z.B. <code>5 + 6</code>, die ein Ausdruck ist, der zum Wert <code>11</code> ausgewertet
 wird. Ausdrücke können Teil von Anweisungen sein: In Listing 3-1 ist die <code>6</code>
 in der Anweisung <code>let y = 6;</code> ein Ausdruck, der den Wert <code>6</code> ergibt. Der Aufruf
@@ -2835,8 +2835,8 @@ Teil der <code>let</code>-Anweisung an <code>y</code> gebunden. Beachte, dass di
 Ende kein Semikolon hat, was sich von den meisten Zeilen, die du bisher gesehen
 hast, unterscheidet. Ausdrücke enthalten keine abschließenden Semikolons. Wenn
 du ein Semikolon an das Ende eines Ausdrucks anfügst, machst du daraus eine
-Anweisung, und sie gibt keinen Wert zurück.  Behalte dies im Hinterkopf, wenn
-du als nächstes die Rückgabewerte von Funktionen und Ausdrücken untersuchst.</p>
+Anweisung, und sie gibt keinen Wert zurück. Behalte dies im Hinterkopf, wenn
+du als Nächstes die Rückgabewerte von Funktionen und Ausdrücken untersuchst.</p>
 <h3 id="funktionen-mit-rückgabewerten"><a class="header" href="#funktionen-mit-rückgabewerten">Funktionen mit Rückgabewerten</a></h3>
 <p>Funktionen können Werte an den Code zurückgeben, der sie aufruft. Wir benennen
 keine Rückgabewerte, aber wir müssen ihren Typ nach einem Pfeil (<code>-&gt;</code>)
@@ -2859,7 +2859,7 @@ fn main() {
 <p>Es gibt keine Funktionsaufrufe, Makros oder gar <code>let</code>-Anweisungen in der
 Funktion <code>five</code> – nur die Zahl <code>5</code> selbst. Das ist eine vollkommen
 gültige Funktion in Rust. Beachte, dass der Rückgabetyp der Funktion ebenfalls
-angegeben ist, mit <code>-&gt; i32</code>. Versuche diesen Code auszuführen; die Ausgabe
+angegeben ist, mit <code>-&gt; i32</code>. Versuche, diesen Code auszuführen; die Ausgabe
 sollte wie folgt aussehen:</p>
 <pre><code class="language-console">$ cargo run
    Compiling functions v0.1.0 (file:///projects/functions)
@@ -2944,7 +2944,7 @@ Kommentar reicht dann bis zum Ende der Zeile. Für Kommentare, die über eine
 einzelne Zeile hinausgehen, musst du bei jedem Zeilenanfang <code>//</code> angeben:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
-</span>// Hier passiert etwas kompliziertes, so komplex, dass wir
+</span>// Hier passiert etwas Kompliziertes, so komplex, dass wir
 // mehrere Kommentarzeilen brauchen! Puh! Hoffentlich erklärt
 // dieser Kommentar, was hier passiert.
 <span class="boring">}</span></code></pre>
@@ -3055,8 +3055,8 @@ error: could not compile `branches` (bin "branches") due to 1 previous error
 </code></pre>
 <p>Der Fehler gibt an, dass Rust ein <code>bool</code> erwartet, aber eine ganze Zahl erhalten
 hat. Im Gegensatz zu Sprachen wie Ruby und JavaScript wird Rust nicht
-automatisch versuchen, nicht-boolsche Typen zu Boolean zu konvertieren. Du musst
-explizit sein und immer <code>if</code> mit einer Booleschen Bedingung versehen. Wenn wir
+automatisch versuchen, nicht-boolesche Typen zu Boolean zu konvertieren. Du musst
+explizit sein und immer <code>if</code> mit einer booleschen Bedingung versehen. Wenn wir
 beispielsweise wollen, dass der <code>if</code>-Codeblock nur ausgeführt wird, wenn eine
 Zahl ungleich <code>0</code> ist, können wir den <code>if</code>-Ausdruck wie folgt ändern:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
@@ -3169,8 +3169,8 @@ müsste.</p>
 <h3 id="wiederholung-mit-schleifen"><a class="header" href="#wiederholung-mit-schleifen">Wiederholung mit Schleifen</a></h3>
 <p>Es ist oft hilfreich, einen Codeblock mehr als einmal auszuführen. Für diese
 Aufgabe stellt Rust mehrere <em>Schleifen</em> (loops) zur Verfügung, die den Code
-innerhalb des Schleifenrumpfs bis zum Ende durchläuft und dann sofort wieder am
-Anfang beginnt. Um mit Schleifen zu experimentieren, machen wir ein neues
+innerhalb des Schleifenrumpfs bis zum Ende durchlaufen und dann sofort wieder am
+Anfang beginnen. Um mit Schleifen zu experimentieren, machen wir ein neues
 Projekt namens <em>loops</em>.</p>
 <p>Rust hat drei Arten von Schleifen: <code>loop</code>, <code>while</code> und <code>for</code>. Probieren wir
 jede einzelne aus.</p>
@@ -3324,7 +3324,7 @@ nach dem Ende der Schleife eine weitere Nachricht ausgibt und sich beendet.</p>
 auszuführen, solange eine Bedingung wahr ist</span></p>
 <p>Dieses Konstrukt eliminiert eine Menge von Verschachtelungen, die notwendig
 wären, wenn du <code>loop</code>, <code>if</code>, <code>else</code> und <code>break</code> verwenden würdest, und es ist
-klarer. Solange eine Bedingung zu <code>true</code> auswertet, läuft der Code ab;
+klarer. Solange eine Bedingung zu <code>true</code> ausgewertet wird, läuft der Code ab;
 andernfalls wird die Schleife verlassen.</p>
 <h4 id="durchlaufen-einer-kollektion-mit-for"><a class="header" href="#durchlaufen-einer-kollektion-mit-for">Durchlaufen einer Kollektion mit <code>for</code></a></h4>
 <p>Du kannst das <code>while</code>-Konstrukt verwenden, um die Elemente einer Kollektion,
@@ -3344,7 +3344,7 @@ gibt zum Beispiel jedes Element im Array <code>a</code> aus.</p>
 <p><span class="caption">Listing 3-4: Wiederholen anhand aller Elemente einer
 Kollektion unter Verwendung einer <code>while</code>-Schleife</span></p>
 <p>Hier zählt der Code die Elemente im Array aufwärts. Er beginnt bei Index <code>0</code>
-und wiederholt bis er den letzten Index im Array erreicht (d.h. wenn
+und wiederholt sich, bis er den letzten Index im Array erreicht (d.h. wenn
 <code>index &lt; 5</code> nicht mehr <code>true</code> ist). Wenn du diesen Code ausführst, wird jedes
 Element im Array ausgegeben:</p>
 <pre><code class="language-console">$ cargo run
@@ -3389,7 +3389,7 @@ Maschinencode kann ebenfalls effizienter sein, da der Index nicht bei jeder
 Iteration mit der Länge des Arrays verglichen werden muss.</p>
 <p>Wenn du die <code>for</code>-Schleife verwendest, brauchst du nicht daran zu denken,
 irgendeinen anderen Code zu ändern, wenn du die Anzahl der Werte im Array
-änderst, wie bei der Methode in Listing 3-4 verwendet.</p>
+änderst, wie bei der in Listing 3-4 verwendeten Methode.</p>
 <p>Die Sicherheit und Prägnanz der <code>for</code>-Schleifen machen sie zum am häufigsten
 verwendeten Schleifenkonstrukt in Rust. Sogar in Situationen, in denen du einen
 Code bestimmt oft laufen lassen willst, wie im Countdown-Beispiel, das in
@@ -3411,7 +3411,7 @@ verwenden würde:</p>
 <p>Dieser Code ist ein bisschen schöner, nicht wahr?</p>
 <h2 id="zusammenfassung-2"><a class="header" href="#zusammenfassung-2">Zusammenfassung</a></h2>
 <p>Du hast es geschafft! Das war ein beachtliches Kapitel: Du lerntest etwas über
-Variablen, Skalare und zusammengesetzte Datentypen, Funktionen, Kommentare,
+Variablen, skalare und zusammengesetzte Datentypen, Funktionen, Kommentare,
 <code>if</code>-Ausdrücke und Schleifen! Um mit den in diesem Kapitel besprochenen
 Konzepten zu üben, versuche, Programme zu bauen, um Folgendes zu tun:</p>
 <ul>

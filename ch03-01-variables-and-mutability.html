@@ -176,7 +176,7 @@ sobald ein Wert gebunden ist. Um dies zu veranschaulichen, lege ein neues
 Projekt namens <em>variables</em> in deinem <em>projects</em>-Verzeichnis an, indem du
 <code>cargo new variables</code> aufrufst.</p>
 <p>Öffne dann in deinem neuen Verzeichnis <em>variables</em> die Datei <em>src/main.rs</em> und
-ersetze dessen Code durch folgenden Code, der sich noch nicht kompilieren lässt:</p>
+ersetze deren Code durch folgenden Code, der sich noch nicht kompilieren lässt:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust does_not_compile edition2024">fn main() {
     let x = 5;
@@ -276,7 +276,7 @@ berechnet werden könnte.</p>
 <p>Der Name der Konstante lautet <code>THREE_HOURS_IN_SECONDS</code> und ihr Wert wird auf
 das Ergebnis der Multiplikation von 60 (die Anzahl der Sekunden in einer
 Minute) mal 60 (die Anzahl der Minuten in einer Stunde) mal 3 (die Anzahl der
-Stunden, die wir in diesem Programm zählen wollen). Die Namenskonvention von
+Stunden, die wir in diesem Programm zählen wollen) gesetzt. Die Namenskonvention von
 Rust für Konstanten ist die Verwendung von Großbuchstaben mit Unterstrichen
 zwischen den Wörtern. Der Compiler ist in der Lage, eine begrenzte Anzahl von
 Operationen zur Kompilierzeit auszuwerten, was uns die Möglichkeit gibt, diesen
@@ -303,7 +303,7 @@ Rust-Entwickler sagen, dass die erste Variable von der zweiten <em>verschattet</
 Compiler sieht, wenn du den Namen der Variable verwendest. Die zweite Variable
 verschattet die erste und nimmt alle Verwendungen des Variablennamens auf sich,
 bis sie entweder selbst verschattet wird oder der Gültigkeitsbereich endet. Wir
-können eine Variable verschatten, indem wir denselben Variablenamen verwenden
+können eine Variable verschatten, indem wir denselben Variablennamen verwenden
 und das Schlüsselwort <code>let</code> wie folgt wiederholen:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {

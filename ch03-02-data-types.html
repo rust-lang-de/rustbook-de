@@ -201,7 +201,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
 <p>Für andere Datentypen wirst du andere Typ-Annotationen sehen.</p>
 <h3 id="skalare-typen"><a class="header" href="#skalare-typen">Skalare Typen</a></h3>
 <p>Ein <em>skalarer</em> Typ stellt einen einzelnen Wert dar. Rust hat vier primäre
-skalare Typen: Ganze Zahlen, Fließkommazahlen, boolesche Werte (Wahrheitswerte)
+skalare Typen: ganze Zahlen, Fließkommazahlen, boolesche Werte (Wahrheitswerte)
 und Zeichen. Du erkennst diese vielleicht aus anderen Programmiersprachen. Lass
 uns darüber sprechen, wie sie in Rust funktionieren.</p>
 <h4 id="ganzzahl-typen"><a class="header" href="#ganzzahl-typen">Ganzzahl-Typen</a></h4>
@@ -245,8 +245,8 @@ bis 2<sup>7</sup> - 1 speichern, was -128 bis 127 entspricht. Vorzeichenlose
 Varianten können Zahlen von 0 bis 2<sup>n</sup> - 1 speichern, also kann ein
 <code>u8</code> Zahlen von 0 bis 2<sup>8</sup> - 1 speichern, was 0 bis 255 entspricht.</p>
 <p>Zusätzlich hängen die Typen <code>isize</code> und <code>usize</code> von der Architektur des
-Computers ab, auf dem dein Programm läuft: 64 Bit wenn du dich auf einer
-64-Bit-Architektur befindest und 32 Bit auf einer 32-Bit-Architektur.</p>
+Computers ab, auf dem dein Programm läuft: 64 Bit, wenn du dich auf einer
+64-Bit-Architektur befindest, und 32 Bit auf einer 32-Bit-Architektur.</p>
 <p>Du kannst ganzzahlige Literale in jeder der in Tabelle 3-2 gezeigten Formen
 schreiben. Beachte, dass Zahlenliterale, die mehrere numerische Typen sein
 können, ein Typ-Suffix wie <code>57u8</code> zur Bezeichnung des Typs erlauben.
@@ -288,11 +288,11 @@ Kapitel 9 näher betrachten.</p>
 kompilierst, fügt Rust <em>keine</em> Prüfungen auf Ganzzahlüberläufe, die das
 Programm abbrechen, ein. Wenn ein Überlauf auftritt, führt Rust stattdessen
 einen <em>Zweier-Komplement-Umbruch</em> durch. Kurz gesagt, Werte, die größer als
-der Maximalwert den der Typ enthalten kann sind, werden umgebrochen zum
-kleinsten Wert den der Typ enthalten kann. Im Falle eines <code>u8</code> wird der Wert
+der Maximalwert, den der Typ enthalten kann, sind, werden umgebrochen zum
+kleinsten Wert, den der Typ enthalten kann. Im Falle eines <code>u8</code> wird der Wert
 256 zu 0, der Wert 257 zu 1 und so weiter. Das Programm wird nicht abbrechen,
 aber die Variable wird wahrscheinlich einen anderen Wert annehmen, als du
-erwartest. Sich auf das Verhalten von Ganzzahlüberläufen zu verlassen wird
+erwartest. Sich auf das Verhalten von Ganzzahlüberläufen zu verlassen, wird
 als Fehler angesehen.</p>
 <p>Um die Möglichkeit eines Überlaufs explizit zu behandeln, kannst du diese
 Methodenfamilien verwenden, die die Standardbibliothek für primitive
@@ -470,7 +470,7 @@ verwenden, weil du weißt, dass es immer 12 Elemente enthalten wird:</p>
               "August", "September", "Oktober", "November", "Dezember"];
 <span class="boring">}</span></code></pre>
 <p>Der Typ eines Arrays wird in eckigen Klammern mit dem Typ der einzelnen
-Elemente angegeben, ein Semikolon und dann die Anzahl der Elemente im Array,
+Elemente, einem Semikolon und dann der Anzahl der Elemente im Array angegeben,
 etwa so:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -503,7 +503,7 @@ Hilfe der Indizierung wie folgt zugreifen:</p>
 das der Wert am Index <code>[0]</code> im Array ist. Die Variable mit dem Namen <code>second</code>
 wird den Wert <code>2</code> vom Index <code>[1]</code> im Array erhalten.</p>
 <h4 id="ungültiger-array-element-zugriff"><a class="header" href="#ungültiger-array-element-zugriff">Ungültiger Array-Element-Zugriff</a></h4>
-<p>Sehen wir uns an was passiert, wenn du versuchst, auf ein Element eines Arrays
+<p>Sehen wir uns an, was passiert, wenn du versuchst, auf ein Element eines Arrays
 zuzugreifen, das sich hinter dem Ende des Arrays befindet. Angenommen, du
 führst diesen Code aus, ähnlich zum Ratespiel in Kapitel 2, um einen
 Array-Index vom Benutzer zu erhalten:</p>
