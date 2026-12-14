@@ -59,7 +59,7 @@ Bedingung war wahr
 ```
 
 Lass uns versuchen, den Wert von `number` in einen Wert zu ändern, der die
-Bedingung `falsch` macht, um zu sehen, was passiert:
+Bedingung `false` macht, um zu sehen, was passiert:
 
 ```rust
 # fn main() {
@@ -215,7 +215,7 @@ $ cargo run
 Der Wert der Zahl ist: 5
 ```
 
-Denke daran, dass Codeblöcke bis zum letzten Ausdruck in ihnen ausgewertet
+Denke daran, dass Codeblöcke zum Wert ihres letzten Ausdrucks ausgewertet
 werden, und auch Zahlen an sich sind Ausdrücke. In diesem Fall hängt der Wert
 des gesamten `if`-Ausdrucks davon ab, welcher Codeblock ausgeführt wird. Dies
 bedeutet, dass die Werte, die potentielle Ergebnisse eines `if`-Zweigs sein
@@ -513,7 +513,7 @@ einen sechsten Wert aus dem Array zu holen.
 Aber dieser Ansatz ist fehleranfällig; wir könnten das Programm zum Abbrechen
 bringen, wenn der Indexwert oder die Testbedingung falsch ist. Wenn du zum
 Beispiel die Definition des Arrays `a` so änderst, dass es vier Elemente hat,
-aber vergisst, die Bedingung `while index < 4` zu aktualisieren, würde der Code
+aber vergisst, die Bedingung auf `while index < 4` zu aktualisieren, würde der Code
 abbrechen. Er ist zudem langsam, weil der Compiler Laufzeitcode erzeugt, der die
 Bedingungsprüfung, ob der Index innerhalb der Arraygrenzen liegt, bei jeder
 Schleifeniteration durchführt.
