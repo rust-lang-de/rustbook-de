@@ -1109,7 +1109,7 @@ Instanz eines <code>String</code> zurückgibt. <a href="https://doc.rust-lang.or
 Standardbibliothek bereitgestellter String-Typ, der ein wachstumsfähiges,
 UTF-8-kodiertes Stück Text ist.</p>
 <p>Die Syntax <code>::</code> in der Zeile <code>String::new</code> zeigt an, dass <code>new</code> eine assoziierte
-Funktion (associated function) vom Typ <code>String</code> ist. Eine <em>assoziierte Funktion</em>
+Funktion (associated function) des Typs <code>String</code> ist. Eine <em>assoziierte Funktion</em>
 ist eine Funktion, die auf einem Typ, in diesem Fall <code>String</code>, implementiert
 ist. Diese Funktion <code>new</code> erzeugt einen neuen, leeren String. Du wirst eine
 Funktion <code>new</code> bei vielen Typen finden, weil es ein gebräuchlicher Name für eine
@@ -1191,7 +1191,7 @@ bewirkt.</p>
 <p>Wie bereits erwähnt, schreibt <code>read_line</code> die Benutzereingabe in die übergebene
 String-Variable, gibt aber darüber hinaus auch einen <code>Result</code>-Wert zurück.
 <a href="https://doc.rust-lang.org/std/result/enum.Result.html"><code>Result</code></a> ist eine <a href="#aufzählungen-und-pattern-matching"><em>Aufzählung</em></a> (enumeration, oder kurz enum),
-die einen Datentyp darstellt, der einem von mehreren möglichen Zuständen
+die einen Datentyp darstellt, der einen von mehreren möglichen Zuständen
 annehmen kann. Wir nennen jeden möglichen Zustand eine <em>Variante</em>.</p>
 <p>In Kapitel 6 werden <a href="#aufzählungen-und-pattern-matching">Aufzählungen</a> ausführlicher behandelt. Der Zweck
 dieser <code>Result</code>-Typen ist es, Informationen zur Fehlerbehandlung zu kodieren.</p>
@@ -1232,7 +1232,7 @@ warning: `guessing_game` (bin "guessing_game") generated 1 warning
 <p>Rust warnt, dass du den von <code>read_line</code> zurückgegebenen <code>Result</code>-Wert nicht
 verwendet hast, was darauf hinweist, dass das Programm einen möglichen Fehler
 nicht behandelt hat.</p>
-<p>Der richtige Weg, die Warnung zu unterdrücken, ist eine Fehlerbehandlung zu
+<p>Der richtige Weg, die Warnung zu unterdrücken, ist, eine Fehlerbehandlung zu
 schreiben, aber da wir dieses Programm einfach nur abbrechen wollen, wenn ein
 Problem auftritt, können wir <code>expect</code> verwenden. In <a href="#behebbare-fehler-mit-result-1">Kapitel 9</a>
 erfährst du, wie man sich von Fehlern erholt.</p>
@@ -1399,7 +1399,7 @@ Spezifikationen entsprechen, in <em>Cargo.toml</em> herausfindet. Cargo schreibt
 Versionen dann in die Datei <em>Cargo.lock</em>. Andernfalls wird Cargo standardmäßig
 nur nach Versionen größer als 0.10.1 und kleiner als 0.11.0 suchen. Wenn die
 Crate <code>rand</code> zwei neue Versionen 0.10.2 und 0.999.0 veröffentlicht hat, würdest
-du folgendes sehen, wenn du <code>cargo update</code> ausführst:</p>
+du Folgendes sehen, wenn du <code>cargo update</code> ausführst:</p>
 <pre><code class="language-console">$ cargo update
     Updating crates.io index
      Locking 1 package to latest Rust 1.96.0 compatible version
@@ -1425,7 +1425,7 @@ wiederzuverwenden, sodass die Rust-Entwickler in der Lage sind, kleinere
 Projekte zu schreiben, die aus einer Reihe von Paketen zusammengestellt werden.</p>
 <h3 id="generieren-einer-zufallszahl"><a class="header" href="#generieren-einer-zufallszahl">Generieren einer Zufallszahl</a></h3>
 <p>Beginnen wir mit <code>rand</code>, um eine Zahl zum Raten zu erzeugen. Der nächste
-Schritt ist <em>src/main.rs</em> zu ändern, wie in Listing 2-3 gezeigt.</p>
+Schritt ist, <em>src/main.rs</em> zu ändern, wie in Listing 2-3 gezeigt.</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre><code class="language-rust ignore">use std::io;
 
@@ -1474,7 +1474,7 @@ Dokumentation lokal zusammenstellt und in deinem Browser öffnet. Wenn du an
 anderen Funktionen der Crate <code>rand</code> interessiert bist, führe zum Beispiel
 <code>cargo doc --open</code> aus und klicke auf <code>rand</code> in der Seitenleiste links.</p>
 </blockquote>
-<p>Die zweite neue Zeile gibt die Geheimzahl aus. Das ist hilfreich während wir
+<p>Die zweite neue Zeile gibt die Geheimzahl aus. Das ist hilfreich, während wir
 das Programm entwickeln, um es testen zu können, aber wir werden es aus der
 finalen Version entfernen. Es ist kein echtes Spiel, wenn das Programm die
 Antwort ausgibt, sobald es startet!</p>
@@ -1551,7 +1551,7 @@ werden kann, angewendet werden. Sie braucht eine Referenz auf das, was du
 vergleichen willst: Hier wird <code>guess</code> mit <code>secret_number</code> verglichen. Dann gibt
 sie eine Variante der <code>Ordering</code>-Aufzählung zurück, die wir mit der
 <code>use</code>-Anweisung in den Gültigkeitsbereich gebracht haben. Wir verwenden einen
-<a href="#das-kontrollflusskonstrukt-match-1"><code>match</code></a>-Ausdruck, um zu entscheiden, was als nächstes zu tun ist,
+<a href="#das-kontrollflusskonstrukt-match-1"><code>match</code></a>-Ausdruck, um zu entscheiden, was als Nächstes zu tun ist,
 basierend darauf, welche <code>Ordering</code>-Variante vom Aufruf von <code>cmp</code> mit den
 Werten in <code>guess</code> und <code>secret_number</code> zurückgegeben wurde.</p>
 <p>Ein <code>match</code>-Ausdruck besteht aus <em>Zweigen</em> (arms). Ein Zweig besteht aus einem
@@ -1687,7 +1687,7 @@ Vergleich mit <code>secret_number</code>, dass Rust daraus ableiten wird, dass
 <code>secret_number</code> ebenfalls ein <code>u32</code> sein sollte. Nun wird also der Vergleich
 zwischen zwei Werten desselben Typs durchgeführt!</p>
 <p>Die Methode <code>parse</code> funktioniert nur bei Zeichen, die logisch in Zahlen
-umgewandelt werden können und kann daher leicht Fehler verursachen. Wenn der
+umgewandelt werden können, und kann daher leicht Fehler verursachen. Wenn der
 String zum Beispiel <code>A👍%</code> enthielte, gäbe es keine Möglichkeit, diesen in eine
 Zahl umzuwandeln. Da dies fehlschlagen könnte, gibt die Methode <code>parse</code> einen
 <code>Result</code>-Typ zurück, ähnlich wie die Methode <code>read_line</code> (weiter oben in
@@ -1769,7 +1769,7 @@ Möglichkeit, diesem unersättlichen Monster zu entkommen, wie in der
 <code>parse</code>-Diskussion in <a href="#vergleichen-der-schätzung-mit-der-geheimzahl">„Vergleichen der Schätzung mit der
 Geheimzahl“</a> erwähnt: Wenn der
 Benutzer eine Antwort ohne Zahl eingibt, bricht das Programm ab. Wir können das
-ausnutzen, um dem Benutzer zu erlauben das Programm zu beenden, wie hier
+ausnutzen, um dem Benutzer zu erlauben, das Programm zu beenden, wie hier
 gezeigt:</p>
 <pre><code class="language-console">$ cargo run
    Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
