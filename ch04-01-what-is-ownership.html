@@ -245,7 +245,7 @@ Daten im Heap, damit dir der Speicherplatz nicht ausgeht, sind alles
 Probleme, die durch Eigentümerschaft gelöst werden. Wenn du Eigentümerschaft
 einmal verstanden hast, brauchst du nicht mehr so oft über Stack und Heap
 nachzudenken. Aber zu wissen, dass der Hauptzweck der Eigentümerschaft die
-Verwaltung der Heap-Daten ist, kann helfen zu erklären, warum es so
+Verwaltung der Heap-Daten ist, kann helfen, zu erklären, warum es so
 funktioniert, wie es funktioniert.</p>
 </blockquote>
 <h3 id="eigentumsregeln"><a class="header" href="#eigentumsregeln">Eigentumsregeln</a></h3>
@@ -294,14 +294,15 @@ gültig ist</span></p>
 <li>Wenn <code>s</code> <em>in den Gültigkeitsbereich kommt</em>, ist es gültig.</li>
 <li>Es bleibt gültig, bis es <em>den Gültigkeitsbereich verlässt</em>.</li>
 </ul>
-<p>An diesem Punkt ist die Beziehung zwischen Gültigkeitsbereichen und wann
-Variablen gültig sind ähnlich zu anderen Programmiersprachen. Nun werden wir
-auf diesem Verständnis aufbauen, indem wir den Typ <code>String</code> einführen.</p>
+<p>An diesem Punkt ist die Beziehung zwischen Gültigkeitsbereichen und der Frage,
+wann Variablen gültig sind, ähnlich wie in anderen Programmiersprachen. Nun
+werden wir auf diesem Verständnis aufbauen, indem wir den Typ <code>String</code>
+einführen.</p>
 <h3 id="der-typ-string"><a class="header" href="#der-typ-string">Der Typ <code>String</code></a></h3>
 <p>Um die Eigentumsregeln zu veranschaulichen, benötigen wir einen Datentyp, der
 komplexer ist als die, die wir im Abschnitt <a href="ch03-02-data-types.html">„Datentypen“</a> in
 Kapitel 3 behandelt haben. Die zuvor behandelten Typen haben eine bekannte
-Größe, können auf dem Stack gelegt und vom Stack entfernt werden, wenn ihr
+Größe, können auf den Stack gelegt und vom Stack entfernt werden, wenn ihr
 Gültigkeitsbereich beendet ist, und können schnell und trivial kopiert werden,
 um eine neue, unabhängige Instanz zu erzeugen, wenn ein anderer Teil des Codes
 denselben Wert in einem anderen Gültigkeitsbereich verwenden muss. Wir wollen
@@ -327,7 +328,7 @@ erzeugen, indem du die Funktion <code>from</code> wie folgt verwendest:</p>
 </span><span class="boring">fn main() {
 </span>let s = String::from("Hallo");
 <span class="boring">}</span></code></pre>
-<p>Der doppelte Doppelpunkt (<code>::</code>) Operator erlaubt uns, diese spezielle Funktion
+<p>Der Operator <code>::</code> (doppelter Doppelpunkt) erlaubt uns, diese spezielle Funktion
 <code>from</code> mit dem Namensraum des <code>String</code>-Typs zu benennen, anstatt einen Namen
 wie <code>string_from</code> zu verwenden. Wir werden diese Syntax im Abschnitt
 <a href="ch05-03-method-syntax.html">„Methoden“</a> in Kapitel 5 näher betrachten, und wenn wir in Kapitel 7
@@ -390,7 +391,7 @@ Variante unseres Gültigkeitsbereich-Beispiels aus Listing 4-1, bei der ein
                                    // und s ist nicht mehr gültig
 <span class="boring">}</span></code></pre>
 <p>Es gibt eine natürliche Stelle, an der wir den Speicher, den unser <code>String</code>
-benötigt, an den Speicher-Allokator zurückgeben können: Wenn <code>s</code> den
+benötigt, an den Speicher-Allokator zurückgeben können: wenn <code>s</code> den
 Gültigkeitsbereich verlässt. Wenn eine Variable den Gültigkeitsbereich verlässt,
 ruft Rust für uns eine spezielle Funktion auf: Diese Funktion heißt
 <a href="https://doc.rust-lang.org/std/ops/trait.Drop.html#tymethod.drop"><code>drop</code></a> und an dieser Stelle kann der Autor von <code>String</code> Code
@@ -434,8 +435,8 @@ des Wertes in <code>s1</code> erstellen und sie an <code>s2</code> binden. Aber 
 das, was passiert.</p>
 <p>Betrachte Abbildung 4-1, um zu sehen, was mit dem <code>String</code> unter der Haube
 geschieht. Ein <code>String</code> besteht aus drei Teilen, die auf der linken Seite
-dargestellt sind: Einem Zeiger auf den Speicherbereich, der den Inhalt des
-Strings enthält, die Länge und die Kapazität. Dieser Datenblock wird auf dem
+dargestellt sind: einem Zeiger auf den Speicherbereich, der den Inhalt des
+Strings enthält, der Länge und der Kapazität. Dieser Datenblock wird auf dem
 Stack gespeichert. Auf der rechten Seite ist der Speicherbereich im Heap, der
 den Inhalt enthält.</p>
 <p><img alt="Zwei Tabellen: Die erste Tabelle enthält die Darstellung von s1 auf
@@ -486,7 +487,7 @@ let s2 = s1;
 
 println!("{s1} Welt!");
 <span class="boring">}</span></code></pre>
-<p>Du erhältst eine Fehlermeldung wie diese, wodurch Rust dich daran hindert, die
+<p>Du erhältst eine Fehlermeldung wie diese, weil Rust dich daran hindert, die
 ungültige Referenz zu verwenden:</p>
 <pre><code class="language-console">   Compiling playground v0.0.1 (/playground)
 error[E0382]: borrow of moved value: `s1`
@@ -554,7 +555,8 @@ werden kann." src="img/trpl04-05.svg" class="center" style="width: 50%;" /></p>
 <p><span class="caption">Abbildung 4-5: Darstellung im Speicher, nachdem der
 ursprüngliche Wert vollständig ersetzt worden ist.</span></p>
 <p>Der ursprüngliche String verlässt damit den Gültigkeitsbereich. Rust führt die
-Funktion <code>drop</code> aus und ihr Speicher wird sofort freigegeben. Wenn wir den Wert
+Funktion <code>drop</code> aus und der Speicher des Strings
+wird sofort freigegeben. Wenn wir den Wert
 am Ende ausgeben, lautet er „Ahoi Welt!“.</p>
 <h4 id="variablen-und-daten-im-zusammenspiel-mit-clone"><a class="header" href="#variablen-und-daten-im-zusammenspiel-mit-clone">Variablen und Daten im Zusammenspiel mit Clone</a></h4>
 <p>Wenn wir die Daten von <code>String</code> im Heap <em>tief</em> kopieren wollen, nicht nur die
@@ -605,7 +607,7 @@ sondern einfach kopiert, sodass sie auch nach der Zuweisung an eine
 andere Variable noch gültig sind.</p>
 <p>Rust lässt uns einen Typ nicht mit dem Trait <code>Copy</code> annotieren, wenn der Typ
 oder einer seiner Teile das Trait <code>Drop</code> implementiert. Wenn der Typ eine
-Sonderbehandlung benötigt, wenn der Wert den Gültigkeitsbereich verlässt und wir
+Sonderbehandlung benötigt, wenn der Wert den Gültigkeitsbereich verlässt, und wir
 die Annotation <code>Copy</code> zu diesem Typ hinzufügen, erhalten wir einen
 Compilerfehler. Um zu erfahren, wie du die <code>Copy</code>-Annotation zu deinem Typ
 hinzufügen kannst, siehe <a href="appendix-03-derivable-traits.html">„Ableitbare Traits“</a> in Anhang C.</p>

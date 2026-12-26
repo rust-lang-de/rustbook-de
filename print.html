@@ -3428,7 +3428,7 @@ Eigentümerschaft (ownership).</p>
 <p>Eigentümerschaft (ownership) ist das wichtigste Alleinstellungsmerkmal von Rust
 und hat tiefgreifende Auswirkungen auf den Rest der Sprache. Sie ermöglicht es
 Rust, Speichersicherheitsgarantien ohne Einsatz einer automatischen
-Speicherbereinigung (garbage collector) zu geben, deshalb ist es wichtig zu
+Speicherbereinigung (garbage collector) zu geben, deshalb ist es wichtig, zu
 verstehen, wie Eigentümerschaft in Rust funktioniert. In diesem Kapitel werden
 wir uns neben der Eigentümerschaft weitere diesbezügliche Funktionalitäten
 ansehen: Borrowing, Slices und wie Rust Daten im Speicher anordnet.</p>
@@ -3518,7 +3518,7 @@ Daten im Heap, damit dir der Speicherplatz nicht ausgeht, sind alles
 Probleme, die durch Eigentümerschaft gelöst werden. Wenn du Eigentümerschaft
 einmal verstanden hast, brauchst du nicht mehr so oft über Stack und Heap
 nachzudenken. Aber zu wissen, dass der Hauptzweck der Eigentümerschaft die
-Verwaltung der Heap-Daten ist, kann helfen zu erklären, warum es so
+Verwaltung der Heap-Daten ist, kann helfen, zu erklären, warum es so
 funktioniert, wie es funktioniert.</p>
 </blockquote>
 <h3 id="eigentumsregeln"><a class="header" href="#eigentumsregeln">Eigentumsregeln</a></h3>
@@ -3567,14 +3567,15 @@ gültig ist</span></p>
 <li>Wenn <code>s</code> <em>in den Gültigkeitsbereich kommt</em>, ist es gültig.</li>
 <li>Es bleibt gültig, bis es <em>den Gültigkeitsbereich verlässt</em>.</li>
 </ul>
-<p>An diesem Punkt ist die Beziehung zwischen Gültigkeitsbereichen und wann
-Variablen gültig sind ähnlich zu anderen Programmiersprachen. Nun werden wir
-auf diesem Verständnis aufbauen, indem wir den Typ <code>String</code> einführen.</p>
+<p>An diesem Punkt ist die Beziehung zwischen Gültigkeitsbereichen und der Frage,
+wann Variablen gültig sind, ähnlich wie in anderen Programmiersprachen. Nun
+werden wir auf diesem Verständnis aufbauen, indem wir den Typ <code>String</code>
+einführen.</p>
 <h3 id="der-typ-string"><a class="header" href="#der-typ-string">Der Typ <code>String</code></a></h3>
 <p>Um die Eigentumsregeln zu veranschaulichen, benötigen wir einen Datentyp, der
 komplexer ist als die, die wir im Abschnitt <a href="#datentypen-1">„Datentypen“</a> in
 Kapitel 3 behandelt haben. Die zuvor behandelten Typen haben eine bekannte
-Größe, können auf dem Stack gelegt und vom Stack entfernt werden, wenn ihr
+Größe, können auf den Stack gelegt und vom Stack entfernt werden, wenn ihr
 Gültigkeitsbereich beendet ist, und können schnell und trivial kopiert werden,
 um eine neue, unabhängige Instanz zu erzeugen, wenn ein anderer Teil des Codes
 denselben Wert in einem anderen Gültigkeitsbereich verwenden muss. Wir wollen
@@ -3600,7 +3601,7 @@ erzeugen, indem du die Funktion <code>from</code> wie folgt verwendest:</p>
 </span><span class="boring">fn main() {
 </span>let s = String::from("Hallo");
 <span class="boring">}</span></code></pre>
-<p>Der doppelte Doppelpunkt (<code>::</code>) Operator erlaubt uns, diese spezielle Funktion
+<p>Der Operator <code>::</code> (doppelter Doppelpunkt) erlaubt uns, diese spezielle Funktion
 <code>from</code> mit dem Namensraum des <code>String</code>-Typs zu benennen, anstatt einen Namen
 wie <code>string_from</code> zu verwenden. Wir werden diese Syntax im Abschnitt
 <a href="#methoden-1">„Methoden“</a> in Kapitel 5 näher betrachten, und wenn wir in Kapitel 7
@@ -3663,7 +3664,7 @@ Variante unseres Gültigkeitsbereich-Beispiels aus Listing 4-1, bei der ein
                                    // und s ist nicht mehr gültig
 <span class="boring">}</span></code></pre>
 <p>Es gibt eine natürliche Stelle, an der wir den Speicher, den unser <code>String</code>
-benötigt, an den Speicher-Allokator zurückgeben können: Wenn <code>s</code> den
+benötigt, an den Speicher-Allokator zurückgeben können: wenn <code>s</code> den
 Gültigkeitsbereich verlässt. Wenn eine Variable den Gültigkeitsbereich verlässt,
 ruft Rust für uns eine spezielle Funktion auf: Diese Funktion heißt
 <a href="https://doc.rust-lang.org/std/ops/trait.Drop.html#tymethod.drop"><code>drop</code></a> und an dieser Stelle kann der Autor von <code>String</code> Code
@@ -3707,8 +3708,8 @@ des Wertes in <code>s1</code> erstellen und sie an <code>s2</code> binden. Aber 
 das, was passiert.</p>
 <p>Betrachte Abbildung 4-1, um zu sehen, was mit dem <code>String</code> unter der Haube
 geschieht. Ein <code>String</code> besteht aus drei Teilen, die auf der linken Seite
-dargestellt sind: Einem Zeiger auf den Speicherbereich, der den Inhalt des
-Strings enthält, die Länge und die Kapazität. Dieser Datenblock wird auf dem
+dargestellt sind: einem Zeiger auf den Speicherbereich, der den Inhalt des
+Strings enthält, der Länge und der Kapazität. Dieser Datenblock wird auf dem
 Stack gespeichert. Auf der rechten Seite ist der Speicherbereich im Heap, der
 den Inhalt enthält.</p>
 <p><img alt="Zwei Tabellen: Die erste Tabelle enthält die Darstellung von s1 auf
@@ -3759,7 +3760,7 @@ let s2 = s1;
 
 println!("{s1} Welt!");
 <span class="boring">}</span></code></pre>
-<p>Du erhältst eine Fehlermeldung wie diese, wodurch Rust dich daran hindert, die
+<p>Du erhältst eine Fehlermeldung wie diese, weil Rust dich daran hindert, die
 ungültige Referenz zu verwenden:</p>
 <pre><code class="language-console">   Compiling playground v0.0.1 (/playground)
 error[E0382]: borrow of moved value: `s1`
@@ -3827,7 +3828,8 @@ werden kann." src="img/trpl04-05.svg" class="center" style="width: 50%;" /></p>
 <p><span class="caption">Abbildung 4-5: Darstellung im Speicher, nachdem der
 ursprüngliche Wert vollständig ersetzt worden ist.</span></p>
 <p>Der ursprüngliche String verlässt damit den Gültigkeitsbereich. Rust führt die
-Funktion <code>drop</code> aus und ihr Speicher wird sofort freigegeben. Wenn wir den Wert
+Funktion <code>drop</code> aus und der Speicher des Strings
+wird sofort freigegeben. Wenn wir den Wert
 am Ende ausgeben, lautet er „Ahoi Welt!“.</p>
 <h4 id="variablen-und-daten-im-zusammenspiel-mit-clone"><a class="header" href="#variablen-und-daten-im-zusammenspiel-mit-clone">Variablen und Daten im Zusammenspiel mit Clone</a></h4>
 <p>Wenn wir die Daten von <code>String</code> im Heap <em>tief</em> kopieren wollen, nicht nur die
@@ -3878,7 +3880,7 @@ sondern einfach kopiert, sodass sie auch nach der Zuweisung an eine
 andere Variable noch gültig sind.</p>
 <p>Rust lässt uns einen Typ nicht mit dem Trait <code>Copy</code> annotieren, wenn der Typ
 oder einer seiner Teile das Trait <code>Drop</code> implementiert. Wenn der Typ eine
-Sonderbehandlung benötigt, wenn der Wert den Gültigkeitsbereich verlässt und wir
+Sonderbehandlung benötigt, wenn der Wert den Gültigkeitsbereich verlässt, und wir
 die Annotation <code>Copy</code> zu diesem Typ hinzufügen, erhalten wir einen
 Compilerfehler. Um zu erfahren, wie du die <code>Copy</code>-Annotation zu deinem Typ
 hinzufügen kannst, siehe <a href="#c---ableitbare-traits">„Ableitbare Traits“</a> in Anhang C.</p>
@@ -4035,7 +4037,7 @@ fn calculate_length(s: &amp;String) -&gt; usize {
 }</code></pre>
 <p>Beachte, dass der gesamte Tupelcode aus der Variablendeklaration und dem
 Rückgabewert der Funktion verschwunden ist. Beachte des Weiteren, dass wir <code>&amp;s1</code>
-an <code>calculate_length</code> übergeben und in seiner Definition <code>&amp;String</code> statt
+an <code>calculate_length</code> übergeben und in ihrer Definition <code>&amp;String</code> statt
 <code>String</code> steht. Das <code>&amp;</code>-Zeichen steht für eine Referenz, und sie ermöglicht es
 dir, dich auf einen Wert zu beziehen, ohne dessen Eigentum zu übernehmen.
 Abbildung 4-6 zeigt die Speicherdarstellung.</p>
@@ -4139,7 +4141,7 @@ stattdessen eine <em>veränderbare Referenz</em> ein:</p>
 fn change(some_string: &amp;mut String) {
     some_string.push_str(" Welt");
 }</code></pre>
-<p>Zuerst ändern wir <code>s</code>, um <code>mut</code> zu sein. Dann erstellen wir eine
+<p>Zuerst machen wir <code>s</code> mit <code>mut</code> veränderbar. Dann erstellen wir eine
 veränderbare Referenz mit <code>&amp;mut s</code>, wo wir die Funktion <code>change</code>
 aufrufen, und aktualisieren die Funktionssignatur, um eine veränderbare
 Referenz mit <code>some_string: &amp;mut String</code> entgegenzunehmen. Dies macht deutlich,
@@ -4180,11 +4182,11 @@ als einmal zur gleichen Zeit als veränderbar ausleihen können. Die erste
 veränderbare Borrow ist in <code>r1</code> und muss beibehalten werden, bis sie in
 <code>println!</code> verwendet wird, aber zwischen dem Erstellen dieser veränderbaren
 Referenz und ihrer Verwendung haben wir versucht, eine andere veränderbare
-Referenz in <code>r2</code> zu erstellen, der die gleichen Daten wie <code>r1</code> ausleiht.</p>
+Referenz in <code>r2</code> zu erstellen, die die gleichen Daten wie <code>r1</code> ausleiht.</p>
 <p>Die Beschränkung, die mehrere veränderbare Referenzen auf dieselben Daten zur
 gleichen Zeit verhindert, erlaubt Veränderung, aber in einer sehr kontrollierten
 Weise. Das ist etwas, womit Rust-Neulinge zu kämpfen haben, denn in den meisten
-Sprachen kann man verändern wann immer man will. Diese Beschränkung hat den
+Sprachen kann man verändern, wann immer man will. Diese Beschränkung hat den
 Vorteil, dass Rust Data Races zur Kompilierzeit verhindern kann. Eine <em>Data
 Race</em> ist ähnlich einer Race Condition (Wettlaufsituation) und tritt auf, wenn
 diese drei Verhaltensweisen vorliegen:</p>
@@ -4278,13 +4280,13 @@ wie du dachtest.</p>
 <h3 id="hängende-referenzen"><a class="header" href="#hängende-referenzen">Hängende Referenzen</a></h3>
 <p>In Sprachen mit Zeigern ist es leicht, fälschlicherweise einen <em>hängenden
 Zeiger</em> (dangling pointer) zu erzeugen, also einen Zeiger, der auf eine Stelle
-im Speicher verweist, die vielleicht an jemand anderem vergeben wurde, weil der
+im Speicher verweist, die vielleicht an jemand anderen vergeben wurde, weil der
 Speicher freigegeben wurde, während noch ein Zeiger auf diesen Speicher
 bestehen bleibt. In Rust hingegen garantiert der Compiler, dass Referenzen
 niemals hängende Referenzen sein können: Wenn du eine Referenz auf Daten hast,
 stellt der Compiler sicher, dass die Daten nicht den Gültigkeitsbereich
 verlassen, bevor die Referenz auf die Daten dies tut.</p>
-<p>Versuchen wir, eine hängende Referenz zu erstellen, um zu sehen wie Rust das mit
+<p>Versuchen wir, eine hängende Referenz zu erstellen, um zu sehen, wie Rust das mit
 einem Compilerfehler verhindert:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust does_not_compile edition2024">fn main() {
@@ -4320,7 +4322,7 @@ For more information about this error, try `rustc --explain E0106`.
 error: could not compile `ownership` (bin "ownership") due to 1 previous error
 </code></pre>
 <p>Diese Fehlermeldung bezieht sich auf eine Funktionalität, die wir noch nicht
-behandelt haben: Die Lebensdauer. Wir werden die Lebensdauer in Kapitel 10 im
+behandelt haben: die Lebensdauer. Wir werden die Lebensdauer in Kapitel 10 im
 Detail besprechen. Abgesehen von den Hinweisen zur Lebensdauer enthält die
 Meldung den entscheidenden Hinweis, warum dieser Code nicht funktioniert:</p>
 <pre><code class="language-text">this function's return type contains a borrowed value, but there is no value
@@ -4341,7 +4343,7 @@ for it to be borrowed from
     &amp;s // wir geben eine Referenz auf den String s zurück
 } // Hier verlässt s den Gültigkeitsbereich und wird verworfen.
   // Sein Speicherplatz wird aufgeräumt. Gefahr!</code></pre>
-<p>Da <code>s</code> innerhalb <code>dangle</code> erzeugt wird, wird <code>s</code> wieder freigegeben, wenn der
+<p>Da <code>s</code> innerhalb von <code>dangle</code> erzeugt wird, wird <code>s</code> wieder freigegeben, wenn der
 Code von <code>dangle</code> zu Ende ist. Aber wir haben versucht, eine Referenz darauf
 zurückzugeben. Das heißt, diese Referenz würde auf einen ungültigen <code>String</code>
 verweisen. Das ist nicht gut! Rust lässt uns das nicht tun.</p>
@@ -4424,7 +4426,7 @@ Wert ein Leerzeichen ist, wandeln wir unseren <code>String</code> mit der Method
 </span><span class="boring">}
 </span><span class="boring">
 </span><span class="boring">fn main() {}</span></code></pre>
-<p>Als nächstes erstellen wir einen Iterator über das Byte-Array, indem wir die
+<p>Als Nächstes erstellen wir einen Iterator über das Byte-Array, indem wir die
 Methode <code>iter</code> verwenden:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn first_word(s: &amp;String) -&gt; usize {
 </span><span class="boring">    let bytes = s.as_bytes();
@@ -4441,7 +4443,7 @@ Methode <code>iter</code> verwenden:</p>
 </span><span class="boring">fn main() {}</span></code></pre>
 <p>Auf Iteratoren werden wir in <a href="#eine-reihe-von-elementen-mit-iteratoren-verarbeiten-1">Kapitel 13</a> näher eingehen. Fürs Erste
 solltest du wissen, dass <code>iter</code> eine Methode ist, die jedes Element in einer
-Kollektion zurückgibt und dass <code>enumerate</code> das Ergebnis von <code>iter</code> umhüllt und
+Kollektion zurückgibt, und dass <code>enumerate</code> das Ergebnis von <code>iter</code> umhüllt und
 stattdessen jedes Element als Teil eines Tupels zurückgibt. Das erste Element
 des Tupels, das von <code>enumerate</code> zurückgegeben wird, ist der Index, und das
 zweite Element ist eine Referenz auf das Element. Das ist etwas bequemer, als
@@ -4518,7 +4520,7 @@ Signatur müsste dann so aussehen:</p>
 mehr Werte, die aus Daten in einem bestimmten Zustand berechnet wurden, aber
 überhaupt nicht an diesen Zustand gebunden sind. Wir haben drei unverbundene
 Variablen, die synchron gehalten werden müssen.</p>
-<p>Glücklicherweise hat Rust eine Lösung für dieses Problem: String Slices</p>
+<p>Glücklicherweise hat Rust eine Lösung für dieses Problem: String Slices.</p>
 <h3 id="string-slices"><a class="header" href="#string-slices">String Slices</a></h3>
 <p>Ein <em>String Slice</em> ist eine Referenz auf einen Teil eines <code>String</code>, und er sieht
 so aus:</p>
@@ -4785,8 +4787,8 @@ let slice = &amp;a[1..3];
 
 assert_eq!(slice, &amp;[2, 3]);
 <span class="boring">}</span></code></pre>
-<p>Dieser Slice hat den Typ <code>&amp;[i32]</code>. Es funktioniert auf die gleiche Weise wie bei
-String Slices, indem es eine Referenz auf das erste Element und eine Länge
+<p>Dieser Slice hat den Typ <code>&amp;[i32]</code>. Er funktioniert auf die gleiche Weise wie
+String Slices, indem er eine Referenz auf das erste Element und eine Länge
 speichert. Du wirst diese Art von Slices für alle möglichen anderen Kollektionen
 verwenden. Wir werden diese Kollektionen im Detail besprechen, wenn wir in
 Kapitel 8 über Vektoren sprechen.</p>
@@ -4794,9 +4796,9 @@ Kapitel 8 über Vektoren sprechen.</p>
 <p>Die Konzepte von Eigentümerschaft, Borrowing und Slices gewährleisten
 Speichersicherheit zur Kompilierzeit in Rust-Programmen. Die Sprache Rust gibt
 dir Kontrolle über die Speicherverwendung auf die gleiche Weise wie andere
-Systemprogrammiersprachen, aber dadurch, dass der Eigentümer der Daten diese
-automatisch aufräumt, wenn der Eigentümer den Gültigkeitsbereich verlässt,
-bedeutet dies, dass du keinen zusätzlichen Code schreiben und debuggen musst, um
+Systemprogrammiersprachen. Da der Eigentümer die Daten
+automatisch aufräumt, wenn er den Gültigkeitsbereich verlässt,
+musst du keinen zusätzlichen Code schreiben und debuggen, um
 diese Kontrolle zu erhalten.</p>
 <p>Die Eigentümerschaft wirkt sich auf die Funktionsweise vieler anderer Teile von
 Rust aus, deshalb werden wir im weiteren Verlauf des Buches weiter über diese

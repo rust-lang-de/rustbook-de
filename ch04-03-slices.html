@@ -218,7 +218,7 @@ Wert ein Leerzeichen ist, wandeln wir unseren <code>String</code> mit der Method
 </span><span class="boring">}
 </span><span class="boring">
 </span><span class="boring">fn main() {}</span></code></pre>
-<p>Als nächstes erstellen wir einen Iterator über das Byte-Array, indem wir die
+<p>Als Nächstes erstellen wir einen Iterator über das Byte-Array, indem wir die
 Methode <code>iter</code> verwenden:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn first_word(s: &amp;String) -&gt; usize {
 </span><span class="boring">    let bytes = s.as_bytes();
@@ -235,7 +235,7 @@ Methode <code>iter</code> verwenden:</p>
 </span><span class="boring">fn main() {}</span></code></pre>
 <p>Auf Iteratoren werden wir in <a href="ch13-02-iterators.html">Kapitel 13</a> näher eingehen. Fürs Erste
 solltest du wissen, dass <code>iter</code> eine Methode ist, die jedes Element in einer
-Kollektion zurückgibt und dass <code>enumerate</code> das Ergebnis von <code>iter</code> umhüllt und
+Kollektion zurückgibt, und dass <code>enumerate</code> das Ergebnis von <code>iter</code> umhüllt und
 stattdessen jedes Element als Teil eines Tupels zurückgibt. Das erste Element
 des Tupels, das von <code>enumerate</code> zurückgegeben wird, ist der Index, und das
 zweite Element ist eine Referenz auf das Element. Das ist etwas bequemer, als
@@ -312,7 +312,7 @@ Signatur müsste dann so aussehen:</p>
 mehr Werte, die aus Daten in einem bestimmten Zustand berechnet wurden, aber
 überhaupt nicht an diesen Zustand gebunden sind. Wir haben drei unverbundene
 Variablen, die synchron gehalten werden müssen.</p>
-<p>Glücklicherweise hat Rust eine Lösung für dieses Problem: String Slices</p>
+<p>Glücklicherweise hat Rust eine Lösung für dieses Problem: String Slices.</p>
 <h3 id="string-slices"><a class="header" href="#string-slices">String Slices</a></h3>
 <p>Ein <em>String Slice</em> ist eine Referenz auf einen Teil eines <code>String</code>, und er sieht
 so aus:</p>
@@ -579,8 +579,8 @@ let slice = &amp;a[1..3];
 
 assert_eq!(slice, &amp;[2, 3]);
 <span class="boring">}</span></code></pre>
-<p>Dieser Slice hat den Typ <code>&amp;[i32]</code>. Es funktioniert auf die gleiche Weise wie bei
-String Slices, indem es eine Referenz auf das erste Element und eine Länge
+<p>Dieser Slice hat den Typ <code>&amp;[i32]</code>. Er funktioniert auf die gleiche Weise wie
+String Slices, indem er eine Referenz auf das erste Element und eine Länge
 speichert. Du wirst diese Art von Slices für alle möglichen anderen Kollektionen
 verwenden. Wir werden diese Kollektionen im Detail besprechen, wenn wir in
 Kapitel 8 über Vektoren sprechen.</p>
@@ -588,9 +588,9 @@ Kapitel 8 über Vektoren sprechen.</p>
 <p>Die Konzepte von Eigentümerschaft, Borrowing und Slices gewährleisten
 Speichersicherheit zur Kompilierzeit in Rust-Programmen. Die Sprache Rust gibt
 dir Kontrolle über die Speicherverwendung auf die gleiche Weise wie andere
-Systemprogrammiersprachen, aber dadurch, dass der Eigentümer der Daten diese
-automatisch aufräumt, wenn der Eigentümer den Gültigkeitsbereich verlässt,
-bedeutet dies, dass du keinen zusätzlichen Code schreiben und debuggen musst, um
+Systemprogrammiersprachen. Da der Eigentümer die Daten
+automatisch aufräumt, wenn er den Gültigkeitsbereich verlässt,
+musst du keinen zusätzlichen Code schreiben und debuggen, um
 diese Kontrolle zu erhalten.</p>
 <p>Die Eigentümerschaft wirkt sich auf die Funktionsweise vieler anderer Teile von
 Rust aus, deshalb werden wir im weiteren Verlauf des Buches weiter über diese
