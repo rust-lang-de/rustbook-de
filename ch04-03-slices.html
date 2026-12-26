@@ -337,7 +337,7 @@ Längenwert <code>4</code> enthält.</p>
 <p><img alt="Drei Tabellen: Eine Tabelle, die die Stack-Daten von s darstellt, die
 auf das Byte bei Index 0 in einer Tabelle der String-Daten &quot;Hallo
 Welt&quot; auf dem Heap zeigt. Die dritte Tabelle repräsentiert die Stack-Daten
-des Slices Welt, der den Längenwert 4 hat und auf Byte 6 der Heap-Datentabelle
+des Slices world, der den Längenwert 4 hat und auf Byte 6 der Heap-Datentabelle
 zeigt." src="img/trpl04-07.svg" class="center" style="width: 50%;" /></p>
 <p><span class="caption">Abbildung 4-7: Ein String Slice, der auf einen Teil eines
 <code>String</code> referenziert</span></p>
@@ -413,8 +413,8 @@ bleiben. Erinnere dich an den Fehler im Programm in Listing 4-8, als wir den
 Index bis zum Ende des ersten Wortes erhielten, dann aber den String löschten,
 sodass unser Index ungültig wurde. Dieser Code war logisch falsch, zeigte aber
 keine unmittelbaren Fehler. Die Probleme würden sich später zeigen, wenn wir
-weiterhin versuchen würden, den ersten Wortindex mit einem leeren String zu
-verwenden. Slices machen diesen Fehler unmöglich und lassen uns viel früher
+weiterhin versuchen würden, den Index des ersten Wortes mit einem leeren String
+zu verwenden. Slices machen diesen Fehler unmöglich und lassen uns viel früher
 wissen, dass wir ein Problem mit unserem Code haben. Die Slice-Variante von
 <code>first_word</code> führt zu einem Compilerfehler:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
@@ -463,8 +463,8 @@ anlegen können. Da <code>clear</code> den <code>String</code> abschneiden muss,
 veränderbare Referenz erhalten. Das <code>println!</code> nach dem Aufruf von <code>clear</code>
 verwendet die Referenz in <code>word</code>, sodass die unveränderbare Referenz zu diesem
 Zeitpunkt noch aktiv sein muss. Rust verbietet, dass die veränderbare Referenz
-in <code>clear</code> und die unveränderbare Referenz in <code>word</code> nicht gleichzeitig
-existieren, und die Kompilierung schlägt fehl. Rust hat nicht nur die Benutzung
+in <code>clear</code> und die unveränderbare Referenz in <code>word</code> gleichzeitig existieren,
+und die Kompilierung schlägt fehl. Rust hat nicht nur die Benutzung
 unserer API vereinfacht, sondern auch eine ganze Klasse von Fehlern zur
 Kompilierzeit beseitigt!</p>
 <h4 id="string-literale-als-slices"><a class="header" href="#string-literale-als-slices">String-Literale als Slices</a></h4>

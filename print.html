@@ -3504,11 +3504,10 @@ Restaurant, der an vielen Tischen Bestellungen aufnimmt. Es ist am
 effizientesten, alle Bestellungen an einem Tisch aufzunehmen, bevor man zum
 nächsten Tisch weitergeht. Eine Bestellung von Tisch A, dann eine Bestellung
 von Tisch B, dann wieder eine von A und dann wieder eine von B aufzunehmen,
-wäre ein viel langsamerer Vorgang. Umgekehrt kann ein Prozessor seine Arbeit
+wäre ein viel langsamerer Vorgang. Ebenso kann ein Prozessor seine Arbeit
 normalerweise besser erledigen, wenn er mit Daten arbeitet, die nahe
 beieinander liegen (wie sie auf dem Stack liegen) und nicht weiter
-voneinander entfernt (wie sie im Heap liegen können). Das Allokieren einer
-großen Menge an Platz im Heap kann ebenfalls Zeit in Anspruch nehmen.</p>
+voneinander entfernt (wie sie im Heap liegen können).</p>
 <p>Wenn dein Code eine Funktion aufruft, werden die an die Funktion übergebenen
 Werte (einschließlich potentieller Zeiger auf Daten im Heap) und die lokalen
 Variablen der Funktion auf den Stack gelegt. Wenn die Funktion beendet ist,
@@ -3642,7 +3641,8 @@ Programmiersprachen ziemlich einheitlich.</p>
 <p>Der zweite Teil ist jedoch anders. In Sprachen mit einer <em>automatischen
 Speicherbereinigung</em> (garbage collector, GC) behält der GC den Überblick und
 räumt Speicherplatz, der nicht mehr verwendet wird, auf; wir brauchen nicht
-darüber nachzudenken. Ohne einen GC liegt es in unserer Verantwortung, zu
+darüber nachzudenken. In den meisten Sprachen
+ohne GC liegt es in unserer Verantwortung, zu
 erkennen, wann Speicherplatz nicht mehr benutzt wird, und Code aufzurufen, der
 ihn explizit zurückgibt, so wie wir es beim Anfordern auch getan haben. Dies
 korrekt zu tun, war in der Vergangenheit ein schwieriges Programmierproblem.
@@ -3672,7 +3672,7 @@ schließenden geschweiften Klammer auf.</p>
 <blockquote>
 <p>Hinweis: In C++ wird dieses Muster, Ressourcen am Ende der Lebensdauer eines
 Elements freizugeben, manchmal Resource Acquisition Is Initialization (RAII)
-genannt. Die Funktion drop in Rust wird dir vertraut vorkommen, wenn du schon
+genannt. Die Funktion <code>drop</code> in Rust wird dir vertraut vorkommen, wenn du schon
 RAII-Muster verwendet hast.</p>
 </blockquote>
 <p>Dieses Muster hat einen tiefgreifenden Einfluss auf die Art und Weise, wie
@@ -3743,7 +3743,8 @@ Heap für diese Variable aufräumt, wenn eine Variable den Gültigkeitsbereich
 verlässt. Abbildung 4-2 zeigt jedoch, dass beide Datenzeiger auf dieselbe
 Stelle zeigen. Das ist ein Problem: Wenn <code>s2</code> und <code>s1</code> den Gültigkeitsbereich
 verlassen, werden beide versuchen, den gleichen Speicher freizugeben. Dies wird
-als <em>doppelter Freigabefehler</em> (double free error) bezeichnet und ist einer der
+als <em>Fehler durch doppelte Freigabe</em> (double
+free error) bezeichnet und ist einer der
 Speichersicherheitsfehler, die wir zuvor erwähnt haben. Das zweimalige
 Freigeben des Speichers kann zu einer Speicherverfälschung führen, was
 potenziell zu Sicherheitslücken führen kann.</p>
@@ -3815,11 +3816,11 @@ Betrachte zum Beispiel diesen Code:</p>
     println!("{s} Welt!");
 <span class="boring">}</span></code></pre>
 <p>Wir deklarieren zunächst eine Variable <code>s</code> und binden sie an einen <code>String</code> mit
-dem Wert <code>„Hallo“</code>. Danach erstellen wir einen neuen <code>String</code> mit dem Wert
+dem Wert <code>"Hallo"</code>. Danach erstellen wir einen neuen <code>String</code> mit dem Wert
 <code>"Ahoi"</code> und weisen ihn der Variable <code>s</code> zu. Zu diesem Zeitpunkt referenziert
 nichts mehr auf den ursprünglichen Wert im Heap. Abbildung 4-5 zeigt die
 aktuellen Daten im Speicher:</p>
-<p><img alt="Eine Tabelle stellt den String-Wert auf dem Heap dar und zeigt auf den
+<p><img alt="Eine Tabelle stellt den String-Wert auf dem Stack dar und zeigt auf den
 zweiten Teil der String-Daten (Ahoi) auf dem Heap, wobei die ursprünglichen
 String-Daten (Hallo) durchgestrichen sind, weil auf sie nicht mehr zugegriffen
 werden kann." src="img/trpl04-05.svg" class="center" style="width: 50%;" /></p>
@@ -3873,7 +3874,7 @@ weglassen.</p>
 können, die auf dem Stack wie ganze Zahlen gespeichert sind (wir werden in
 <a href="#gemeinsames-verhalten-definieren-mit-traits-1">Kapitel 10</a> mehr über Traits sprechen). Wenn ein Typ das Trait <code>Copy</code>
 implementiert, werden Variablen, die dieses Trait verwenden, nicht verschoben,
-sondern trivialerweise kopiert, sodass sie auch nach der Zuweisung an eine
+sondern einfach kopiert, sodass sie auch nach der Zuweisung an eine
 andere Variable noch gültig sind.</p>
 <p>Rust lässt uns einen Typ nicht mit dem Trait <code>Copy</code> annotieren, wenn der Typ
 oder einer seiner Teile das Trait <code>Drop</code> implementiert. Wenn der Typ eine
@@ -3883,9 +3884,9 @@ Compilerfehler. Um zu erfahren, wie du die <code>Copy</code>-Annotation zu deine
 hinzufügen kannst, siehe <a href="#c---ableitbare-traits">„Ableitbare Traits“</a> in Anhang C.</p>
 <p>Welche Typen unterstützen also <code>Copy</code>? Du kannst die Dokumentation für einen
 gegebenen Typ überprüfen, um sicherzugehen, aber als allgemeine Regel gilt:
-Jede Gruppierung von einfachen skalaren Werten unterstützt <code>Copy</code>, und nichts,
-was eine Allokation erfordert oder irgendeine Form von Ressource ist, kann
-<code>Copy</code> implementieren. Hier sind einige Typen, die <code>Copy</code> unterstützen:</p>
+Jede Gruppierung von einfachen skalaren Werten kann <code>Copy</code> implementieren, und
+nichts, was eine Allokation erfordert oder irgendeine Form von Ressource ist,
+kann <code>Copy</code> implementieren. Hier sind einige Typen, die <code>Copy</code> unterstützen:</p>
 <ul>
 <li>Alle ganzzahligen Typen, z.B. <code>u32</code>.</li>
 <li>Der boolesche Typ <code>bool</code> mit den Werten <code>true</code> und <code>false</code>.</li>
@@ -3910,12 +3911,13 @@ hervorgeht, wo Variablen in den Gültigkeitsbereich fallen und wo nicht.</p>
 
     let x = 5;                      // x kommt in den Gültigkeitsbereich
 
-    makes_copy(x);                  // x würde in die Funktion verschoben werden,
-                                    // aber i32 erlaubt Copy, also ist es in
-                                    // Ordnung, danach immer noch x zu verwenden.
+    makes_copy(x);                  // Da i32 das Trait Copy implementiert,
+                                    // wird x NICHT in die Funktion verschoben,
+                                    // also ist es in Ordnung, x danach weiter
+                                    // zu verwenden.
 
-} // Hier verlassen s und x den Gültigkeitsbereich.
-  // Aber weil der Wert von s verschoben wurde, passiert nichts Besonderes.
+} // Hier verlässt zuerst x den Gültigkeitsbereich, dann s.
+  // Da der Wert von s verschoben wurde, passiert nichts Besonderes.
 
 fn takes_ownership(some_string: String) { // some_string kommt in den
                                           // Gültigkeitsbereich
@@ -3974,8 +3976,8 @@ fn takes_and_gives_back(a_string: String) -&gt; String { // a_string kommt in de
 <p><span class="caption">Listing 4-4: Übertragen des Eigentums an
 Rückgabewerten</span></p>
 <p>Das Eigentum an einer Variable folgt jedes Mal dem gleichen Muster: Das Zuweisen
-eines Wertes an eine andere Variable verschiebt diese. Wenn eine Variable, die
-Daten im Heap enthält, den Gültigkeitsbereich verlässt, wird der Wert durch
+eines Wertes an eine andere Variable verschiebt diesen. Wenn eine Variable,
+die Daten im Heap enthält, den Gültigkeitsbereich verlässt, wird der Wert durch
 <code>drop</code> aufgeräumt, es sei denn, das Eigentum wurde auf eine andere Variable
 verschoben.</p>
 <p>Dies funktioniert zwar, allerdings ist es etwas mühsam, das Eigentum zu
@@ -4002,8 +4004,8 @@ fn calculate_length(s: String) -&gt; (String, usize) {
 }</code></pre>
 <p><span class="caption">Listing 4-5: Rückgeben des Eigentums an Parametern</span></p>
 <p>Aber das ist zu viel Zeremonie und zu viel Arbeit für ein Konzept, das
-gebräuchlich sein sollte. Zum Glück gibt es in Rust eine Funktion, mit der man
-einen Wert verwenden kann, ohne das Eigentum zu übertragen: <em>Referenzen</em></p>
+gebräuchlich sein sollte. Zum Glück gibt es in Rust eine Funktionalität, mit der
+man einen Wert verwenden kann, ohne das Eigentum zu übertragen: <em>Referenzen</em>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="referenzen-und-borrowing-1"><a href="#referenzen-und-borrowing-1" class="header">Referenzen und Borrowing</a></h1>
 <h2 id="referenzen-und-borrowing"><a class="header" href="#referenzen-und-borrowing">Referenzen und Borrowing</a></h2>
@@ -4014,8 +4016,8 @@ Aufruf von <code>calculate_length</code> weiter verwenden können, weil der <cod
 den <code>String</code>-Wert angeben. Eine Referenz ist wie ein Zeiger, d.h. eine
 Adresse, der wir folgen können, um auf Daten zugreifen zu können, die an dieser
 Adresse gespeichert sind und einer anderen Variablen gehören. Im Gegensatz zu
-einem Zeiger ist bei einer Referenz garantiert, dass sie auf einen gültigen
-Wert eines bestimmten Typs zeigt.</p>
+einem Zeiger ist bei einer Referenz garantiert, dass sie während ihrer gesamten
+Lebensdauer auf einen gültigen Wert eines bestimmten Typs zeigt.</p>
 <p>Im Folgenden siehst du, wie du eine Funktion <code>calculate_length</code> definieren und
 verwenden kannst, die eine Referenz auf ein Objekt als Parameter hat, anstatt
 das Eigentum am Wert zu übernehmen:</p>
@@ -4541,7 +4543,7 @@ Längenwert <code>4</code> enthält.</p>
 <p><img alt="Drei Tabellen: Eine Tabelle, die die Stack-Daten von s darstellt, die
 auf das Byte bei Index 0 in einer Tabelle der String-Daten &quot;Hallo
 Welt&quot; auf dem Heap zeigt. Die dritte Tabelle repräsentiert die Stack-Daten
-des Slices Welt, der den Längenwert 4 hat und auf Byte 6 der Heap-Datentabelle
+des Slices world, der den Längenwert 4 hat und auf Byte 6 der Heap-Datentabelle
 zeigt." src="img/trpl04-07.svg" class="center" style="width: 50%;" /></p>
 <p><span class="caption">Abbildung 4-7: Ein String Slice, der auf einen Teil eines
 <code>String</code> referenziert</span></p>
@@ -4617,8 +4619,8 @@ bleiben. Erinnere dich an den Fehler im Programm in Listing 4-8, als wir den
 Index bis zum Ende des ersten Wortes erhielten, dann aber den String löschten,
 sodass unser Index ungültig wurde. Dieser Code war logisch falsch, zeigte aber
 keine unmittelbaren Fehler. Die Probleme würden sich später zeigen, wenn wir
-weiterhin versuchen würden, den ersten Wortindex mit einem leeren String zu
-verwenden. Slices machen diesen Fehler unmöglich und lassen uns viel früher
+weiterhin versuchen würden, den Index des ersten Wortes mit einem leeren String
+zu verwenden. Slices machen diesen Fehler unmöglich und lassen uns viel früher
 wissen, dass wir ein Problem mit unserem Code haben. Die Slice-Variante von
 <code>first_word</code> führt zu einem Compilerfehler:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
@@ -4667,8 +4669,8 @@ anlegen können. Da <code>clear</code> den <code>String</code> abschneiden muss,
 veränderbare Referenz erhalten. Das <code>println!</code> nach dem Aufruf von <code>clear</code>
 verwendet die Referenz in <code>word</code>, sodass die unveränderbare Referenz zu diesem
 Zeitpunkt noch aktiv sein muss. Rust verbietet, dass die veränderbare Referenz
-in <code>clear</code> und die unveränderbare Referenz in <code>word</code> nicht gleichzeitig
-existieren, und die Kompilierung schlägt fehl. Rust hat nicht nur die Benutzung
+in <code>clear</code> und die unveränderbare Referenz in <code>word</code> gleichzeitig existieren,
+und die Kompilierung schlägt fehl. Rust hat nicht nur die Benutzung
 unserer API vereinfacht, sondern auch eine ganze Klasse von Fehlern zur
 Kompilierzeit beseitigt!</p>
 <h4 id="string-literale-als-slices"><a class="header" href="#string-literale-als-slices">String-Literale als Slices</a></h4>
