@@ -228,7 +228,7 @@ fn main() {
 ```
 
 <span class="caption">Listing 5-6: Erstellen einer neuen `User`-Instanz unter
-Verwendung aller Werte von `user1` bis auf einen.</span>
+Verwendung aller Werte von `user1` bis auf einen</span>
 
 Durch Verwenden der Strukturaktualisierungssyntax können wir dasselbe Ergebnis
 mit weniger Code erreichen, wie Listing 5-7 zeigt. Die Syntax `..` gibt an,
@@ -320,7 +320,7 @@ Struktur ist ein eigenständiger Typ, auch wenn die Felder innerhalb der
 Struktur die gleichen Typen haben könnten. Zum Beispiel kann eine Funktion, die
 einen Parameter vom Typ `Color` hat, keinen `Point` als Argument nehmen, obwohl
 beide Typen aus drei `i32`-Werten bestehen. Ansonsten ähneln
-Tupel-Struktur-Instanzen den Tupeln insofern, als dass sie in ihre einzelnen
+Tupel-Struktur-Instanzen den Tupeln darin, dass sie in ihre einzelnen
 Teile zerlegt werden können, und du kannst ein `.` gefolgt vom Index verwenden,
 um auf einen einzelnen Wert zuzugreifen. Im Unterschied zu Tupeln musst du bei
 Tupel-Strukturen den Typ der Struktur angeben, wenn du sie destrukturierst. Wir
@@ -358,7 +358,7 @@ für diesen Typ implementieren, bei dem jede Instanz von `AlwaysEqual` immer
 gleich jeder Instanz eines beliebigen anderen Typs ist &ndash; vielleicht, um
 für Tests ein bekanntes Ergebnis zu haben. Dafür bräuchten wir keine Daten! In
 Kapitel 10 wirst du sehen, wie man Traits definiert und sie für beliebige Typen
-implementiert, einschließlich unit-artiker Strukturen.
+implementiert, einschließlich Einheitstyp-ähnlicher Strukturen.
 
 ### Eigentümerschaft von Strukturdaten
 

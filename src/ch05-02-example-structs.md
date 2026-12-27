@@ -68,7 +68,7 @@ geschriebene Funktion hat zwei Parameter und es geht in unserem Programm
 nirgendwo klar hervor, dass die Parameter zusammenhängen. Es wäre besser lesbar
 und überschaubarer, Breite und Höhe zusammenzufassen. Eine Möglichkeit dazu
 haben wir bereits im Abschnitt [„Der Tupel-Typ“][the-tuple-type] in Kapitel 3
-vorgestellt: Der Einsatz von Tupeln.
+vorgestellt: der Einsatz von Tupeln.
 
 ### Refactoring mit Tupeln
 
@@ -309,8 +309,8 @@ zurückgibt.
 > `stderr` und `stdout` im Abschnitt [„Fehler zur Standardfehlerausgabe
 > umleiten“ in Kapitel 12][err] erfahren.
  
-Hier ist ein Beispiel, bei dem wir am Wert interessiert sind, der dem Feld
-`width` zugewiesen wird, als auch am Wert der gesamten Struktur in `rect1`:
+Hier ist ein Beispiel, bei dem wir sowohl am Wert interessiert sind, der dem
+Feld `width` zugewiesen wird, als auch am Wert der gesamten Struktur in `rect1`:
 
 ```rust
 #[derive(Debug)]
@@ -362,7 +362,7 @@ unseren benutzerdefinierten Typen nützliches Verhalten verleihen können. Diese
 Traits und ihr Verhalten sind in [Anhang C][app-c] aufgeführt. In Kapitel 10
 werden wir behandeln, wie man diese Traits mit benutzerdefiniertem Verhalten
 implementiert und wie man eigene Traits erstellt. Es gibt auch viele andere
-Attribute als `derive`; für weitere Informationen, siehe den [Abschnitt
+Attribute als `derive`; für weitere Informationen siehe den [Abschnitt
 „Attribute“ in der Rust-Referenz][attributes].
 
 Unsere Funktion `area` ist sehr spezifisch: Sie berechnet nur die Fläche von

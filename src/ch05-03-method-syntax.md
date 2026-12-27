@@ -124,7 +124,7 @@ Klammer setzen, weiß Rust, dass wir die Methode `width` meinen. Wenn wir keine
 Klammern verwenden, weiß Rust, dass wir das Feld `width` meinen.
 
 Oft, aber nicht immer, wird eine Methode mit demselben Namen wie ein Feld so
-definiert, dass sie nur den Wert des Feldes zurückgeben und nichts anderes tun.
+definiert, dass sie nur den Wert des Feldes zurückgibt und nichts anderes tut.
 Methoden wie diese werden _getters_ genannt, und Rust implementiert sie nicht
 automatisch für Strukturfelder, wie es einige andere Sprachen tun. Getter sind
 nützlich, weil man das Feld als privat, die Methode aber als öffentlich
@@ -144,8 +144,8 @@ wir in [Kapitel 7][public] behandeln.
 >
 > Rust hat kein Äquivalent zum Operator `->`. Stattdessen hat Rust eine
 > Funktionalität namens _automatische Referenzierung und Dereferenzierung_
-> (automatic referencing and dereferencing). Der Aufruf von Methoden ist einer
-> der wenigen Orte in Rust, der dieses Verhalten aufweist.
+> (automatic referencing and dereferencing). Der Aufruf von Methoden
+> ist eine der wenigen Stellen in Rust, die dieses Verhalten aufweisen.
 >
 > Und so funktioniert es: Wenn du eine Methode mit `object.something()`
 > aufrufst, fügt Rust automatisch `&`, `&mut` oder `*` hinzu, sodass `object`
@@ -185,8 +185,8 @@ wir in [Kapitel 7][public] behandeln.
 
 Lass uns den Umgang mit Methoden üben, indem wir eine zweite Methode zur
 Struktur `Rectangle` implementieren. Diesmal soll eine zweite Instanz von
-`Rectangle` entgegengenommen und `true` zurückgeben werden, wenn das zweite
-`Rectangle` vollständig in `self` (dem ersten `Rectangle`) hineinpasst;
+`Rectangle` entgegengenommen und `true` zurückgegeben werden, wenn das zweite
+`Rectangle` vollständig in `self` (das erste `Rectangle`) hineinpasst;
 andernfalls soll `false` zurückgegeben werden. Das heißt, sobald wir die
 Methode `can_hold` definiert haben, wollen wir in der Lage sein, das in
 Listing 5-14 gezeigte Programm zu schreiben.
@@ -292,7 +292,7 @@ _assoziierte Funktionen_ genannt, weil sie mit dem Typ assoziiert sind, der
 nach dem `impl` benannt ist. Wir können assoziierte Funktionen definieren, die
 nicht `self` als ihren ersten Parameter haben (und somit keine Methoden sind),
 weil sie keine Instanz des Typs benötigen, um damit zu arbeiten. Wir haben
-bereits eine solche Funktion verwendet: Die Funktion `String::from`, die für
+bereits eine solche Funktion verwendet: die Funktion `String::from`, die für
 den Typ `String` definiert ist.
 
 Assoziierte Funktionen, die keine Methoden sind, werden oft als Konstruktoren
