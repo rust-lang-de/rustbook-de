@@ -35,9 +35,9 @@ Nun führe dieses Programm mit `cargo run` aus:
 
 ```console
 $ cargo run
-   Compiling structs v0.1.0 (file:///projects/structs)
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
-     Running `target/debug/structs`
+     Running `target/debug/rectangles`
 Die Fläche des Rechtecks ist 1500 Quadratpixel.
 ```
 
@@ -68,7 +68,7 @@ geschriebene Funktion hat zwei Parameter und es geht in unserem Programm
 nirgendwo klar hervor, dass die Parameter zusammenhängen. Es wäre besser lesbar
 und überschaubarer, Breite und Höhe zusammenzufassen. Eine Möglichkeit dazu
 haben wir bereits im Abschnitt [„Der Tupel-Typ“][the-tuple-type] in Kapitel 3
-vorgestellt: Der Einsatz von Tupeln.
+vorgestellt: der Einsatz von Tupeln.
 
 ### Refactoring mit Tupeln
 
@@ -197,9 +197,11 @@ Wenn wir diesen Code kompilieren, erhalten wir folgende Fehlermeldung:
 error[E0277]: `Rectangle` doesn't implement `std::fmt::Display`
 ```
 
-Das Makro `println!` kann viele Arten von Formatierung. Die geschweiften
-Klammern weisen `println!` an, die Formatierung `Display` zu verwenden, bei der
-die Ausgabe direkt für den Endbenutzer bestimmt ist. Die primitiven Typen, die
+Das Makro `println!` beherrscht viele Arten
+der Formatierung. Standardmäßig weisen die
+geschweiften Klammern `println!` an, die Formatierung `Display` zu verwenden,
+bei der die Ausgabe direkt für den Endbenutzer bestimmt ist. Die primitiven
+Typen, die
 wir bisher gesehen haben, implementieren standardmäßig `Display`, weil es nur
 eine sinnvolle Art gibt, dem Benutzer eine `1` oder einen anderen primitiven Typ
 anzuzeigen. Bei Strukturen ist dagegen weniger klar, wie `println!` die Ausgabe
@@ -214,7 +216,7 @@ Wenn wir die Fehlerausgabe weiterlesen, werden wir diesen hilfreichen Hinweis
 finden:
 
 ```text
-   = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
 ```
 
 Lass es uns versuchen! Der Makroaufruf `println!` wird geändert in
@@ -270,9 +272,9 @@ folgende Ausgabe sehen:
 
 ```console
 $ cargo run
-   Compiling structs v0.1.0 (file:///projects/structs)
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
-     Running `target/debug/structs`
+     Running `target/debug/rectangles`
 rect1 ist Rectangle { width: 30, height: 50 }
 ```
 
@@ -285,9 +287,9 @@ In diesen Fällen können wir `{:#?}` anstelle von `{:?}` in der
 
 ```console
 $ cargo run
-   Compiling structs v0.1.0 (file:///projects/structs)
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
-     Running `target/debug/structs`
+     Running `target/debug/rectangles`
 rect1 ist Rectangle {
     width: 30,
     height: 50,
@@ -307,8 +309,8 @@ zurückgibt.
 > `stderr` und `stdout` im Abschnitt [„Fehler zur Standardfehlerausgabe
 > umleiten“ in Kapitel 12][err] erfahren.
  
-Hier ist ein Beispiel, bei dem wir am Wert interessiert sind, der dem Feld
-`width` zugewiesen wird, als auch am Wert der gesamten Struktur in `rect1`:
+Hier ist ein Beispiel, bei dem wir sowohl am Wert interessiert sind, der dem
+Feld `width` zugewiesen wird, als auch am Wert der gesamten Struktur in `rect1`:
 
 ```rust
 #[derive(Debug)]
@@ -360,7 +362,7 @@ unseren benutzerdefinierten Typen nützliches Verhalten verleihen können. Diese
 Traits und ihr Verhalten sind in [Anhang C][app-c] aufgeführt. In Kapitel 10
 werden wir behandeln, wie man diese Traits mit benutzerdefiniertem Verhalten
 implementiert und wie man eigene Traits erstellt. Es gibt auch viele andere
-Attribute als `derive`; für weitere Informationen, siehe den [Abschnitt
+Attribute als `derive`; für weitere Informationen siehe den [Abschnitt
 „Attribute“ in der Rust-Referenz][attributes].
 
 Unsere Funktion `area` ist sehr spezifisch: Sie berechnet nur die Fläche von
