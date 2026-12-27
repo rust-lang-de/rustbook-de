@@ -163,8 +163,9 @@
                     <main>
                         <h2 id="strukturen-definieren-und-instanziieren"><a class="header" href="#strukturen-definieren-und-instanziieren">Strukturen definieren und instanziieren</a></h2>
 <p>Strukturen (structs) ähneln Tupeln, die im Abschnitt <a href="ch03-02-data-types.html#der-tupel-typ">„Der Tupel-Typ“</a>
-besprochen wurden. Wie bei Tupeln können die Teile einer Struktur verschiedene
-Typen haben. Anders als bei Tupeln benennst du jedes Teil, so dass klar ist, was
+besprochen wurden. Beide enthalten mehrere zusammenhängende Werte.
+Wie bei Tupeln können die Teile einer Struktur verschiedene Typen haben. Anders
+als bei Tupeln benennst du jedes Teil, so dass klar ist, was
 die Werte bedeuten. Durch diese Namen sind Strukturen flexibler als Tupel: Du
 musst dich nicht auf die Reihenfolge der Daten verlassen, um die Werte einer
 Instanz zu spezifizieren oder auf sie zuzugreifen.</p>
@@ -187,7 +188,7 @@ nennen. Beispielsweise zeigt Listing 5-1 eine Struktur, die Informationen
 <p>Um eine Struktur zu verwenden, nachdem wir sie definiert haben, erstellen wir
 eine <em>Instanz</em> dieser Struktur, indem wir für jedes Feld einen konkreten Wert
 angeben. Wir erzeugen eine Instanz, indem wir den Namen der Struktur angeben
-und dann in geschweiften Klammern die <em>Schlüssel: Wert</em>-Paare angeben, wobei
+und dann in geschweiften Klammern die <em><code>Schlüssel: Wert</code></em>-Paare angeben, wobei
 die Schlüssel die Namen der Felder und die Werte die Daten sind, die wir in
 diesen Feldern speichern wollen. Wir müssen die Felder nicht in der gleichen
 Reihenfolge angeben, in der wir sie in der Struktur deklariert haben. Anders
@@ -306,7 +307,7 @@ wiederholen, siehe Listing 5-5.</p>
 </span><span class="boring">}</span></code></pre>
 <p><span class="caption">Listing 5-5: Funktion <code>build_user</code> mit Kurznotation der
 Feld-Initialisierung, weil die Parameternamen <code>email</code> und <code>username</code> identisch
-mit den Strukturfeldern sind</span></p>
+mit den Feldnamen sind</span></p>
 <p>Hier erzeugen wir eine neue Instanz der Struktur <code>User</code>, die ein Feld namens
 <code>email</code> hat. Wir wollen den Wert des Feldes <code>email</code> auf den Wert des Parameters
 <code>email</code> der Funktion <code>build_user</code> setzen. Da das Feld <code>email</code> und der Parameter
@@ -347,7 +348,7 @@ in Listing 5-2 erstellt haben.</p>
     };
 }</code></pre>
 <p><span class="caption">Listing 5-6: Erstellen einer neuen <code>User</code>-Instanz unter
-Verwendung aller Werte von <code>user1</code> bis auf einen.</span></p>
+Verwendung aller Werte von <code>user1</code> bis auf einen</span></p>
 <p>Durch Verwenden der Strukturaktualisierungssyntax können wir dasselbe Ergebnis
 mit weniger Code erreichen, wie Listing 5-7 zeigt. Die Syntax <code>..</code> gibt an,
 dass die restlichen Felder, die nicht explizit gesetzt wurden, den gleichen
@@ -393,8 +394,8 @@ Zusammenspiel mit Move“</a> gesehen haben. In diesem Beispiel können wir
 <code>String</code> im Feld <code>username</code> von <code>user1</code> in <code>user2</code> verschoben wurde. Hätten wir
 <code>user2</code> neue <code>String</code>-Werte für beide Felder <code>email</code> und <code>username</code> gegeben und
 somit nur die Werte <code>active</code> und <code>sign_in_count</code> von <code>user1</code> verwendet, wäre
-<code>user1</code> auch nach dem Erstellen von <code>user2</code> noch gültig. Die Typen <code>active</code> und
-<code>sign_in_count</code> sind Typen, die das Trait <code>Copy</code> implementieren, sodass das
+<code>user1</code> auch nach dem Erstellen von <code>user2</code> noch gültig. Die Felder <code>active</code>
+und <code>sign_in_count</code> haben Typen, die das Trait <code>Copy</code> implementieren, sodass das
 Verhalten, das wir im Abschnitt <a href="ch04-01-what-is-ownership.html#reine-stack-daten-copy">„Reine Stack-Daten: Copy“</a> besprochen
 haben, zutreffen würde. Wir können in diesem Beispiel immer noch <code>user1.email</code>
 verwenden, da sein Wert <em>nicht</em> aus <code>user1</code> verschoben wurde.</p>
@@ -423,7 +424,7 @@ Struktur ist ein eigenständiger Typ, auch wenn die Felder innerhalb der
 Struktur die gleichen Typen haben könnten. Zum Beispiel kann eine Funktion, die
 einen Parameter vom Typ <code>Color</code> hat, keinen <code>Point</code> als Argument nehmen, obwohl
 beide Typen aus drei <code>i32</code>-Werten bestehen. Ansonsten ähneln
-Tupel-Struktur-Instanzen den Tupeln insofern, als dass sie in ihre einzelnen
+Tupel-Struktur-Instanzen den Tupeln darin, dass sie in ihre einzelnen
 Teile zerlegt werden können, und du kannst ein <code>.</code> gefolgt vom Index verwenden,
 um auf einen einzelnen Wert zuzugreifen. Im Unterschied zu Tupeln musst du bei
 Tupel-Strukturen den Typ der Struktur angeben, wenn du sie destrukturierst. Wir
@@ -431,9 +432,10 @@ würden zum Beispiel <code>let Point(x, y, z) = origin;</code> schreiben, um die
 <code>origin</code> in die Variablen <code>x</code>, <code>y</code> und <code>z</code> zu destrukturieren.</p>
 <h3 id="einheitstyp-ähnliche-strukturen-definieren"><a class="header" href="#einheitstyp-ähnliche-strukturen-definieren">Einheitstyp-ähnliche Strukturen definieren</a></h3>
 <p>Du kannst auch Strukturen definieren, die gar keine Felder haben! Diese werden
-<em>Einheitstyp</em> (unit-like structs) genannt, weil sie sich ähnlich zum leeren
-Tupel <code>()</code> verhalten, das wir im Abschnitt <a href="ch03-02-data-types.html#der-tupel-typ">„Der Tupel-Typ“</a> erwähnt
-haben. Einheitstypen können in Situationen nützlich sein, in denen du ein Trait
+<em>Einheitstyp-ähnliche Strukturen</em> (unit-like structs) genannt, weil sie sich
+ähnlich zum leeren Tupel <code>()</code> verhalten, das wir im Abschnitt
+<a href="ch03-02-data-types.html#der-tupel-typ">„Der Tupel-Typ“</a> erwähnt haben. Einheitstyp-ähnliche Strukturen
+können in Situationen nützlich sein, in denen du ein Trait
 zu einem Typ implementieren musst, du aber keine Daten hast, die im Typ
 gespeichert werden sollen. Wir werden Traits in Kapitel 10 besprechen. Hier ist
 ein Beispiel für die Deklaration und Instanziierung einer Unit-Struktur namens
@@ -453,10 +455,11 @@ für diesen Typ implementieren, bei dem jede Instanz von <code>AlwaysEqual</code
 gleich jeder Instanz eines beliebigen anderen Typs ist – vielleicht, um
 für Tests ein bekanntes Ergebnis zu haben. Dafür bräuchten wir keine Daten! In
 Kapitel 10 wirst du sehen, wie man Traits definiert und sie für beliebige Typen
-implementiert, einschließlich unit-artiker Strukturen.</p>
+implementiert, einschließlich Einheitstyp-ähnlicher Strukturen.</p>
 <h3 id="eigentümerschaft-von-strukturdaten"><a class="header" href="#eigentümerschaft-von-strukturdaten">Eigentümerschaft von Strukturdaten</a></h3>
-<p>In der Strukturdefinition <code>User</code> in Listing 5-1 haben wir den Typ <code>String</code>
-anstelle von <code>&amp;str</code> verwendet. Dies ist eine bewusste Entscheidung, denn wir
+<p>In der Strukturdefinition <code>User</code> in Listing 5-1 haben wir den besitzenden Typ
+<code>String</code> anstelle des String-Slice-Typs <code>&amp;str</code> verwendet. Dies ist eine bewusste
+Entscheidung, denn wir
 wollen, dass Instanzen dieser Struktur all ihre Daten besitzen und diese Daten
 so lange gültig sind, wie die gesamte Struktur gültig ist.</p>
 <p>Bei Strukturen ist es möglich, Referenzen auf Daten zu speichern, die im Besitz
@@ -517,8 +520,8 @@ error: could not compile `structs` (bin "structs") due to 2 previous errors
 </code></pre>
 <p>In Kapitel 10 werden wir klären, wie man diese Fehler behebt und Referenzen in
 Strukturen speichern kann. Aber für den Moment werden wir Fehler wie diese
-vermeiden, indem wir Typen wie <code>String</code> anstelle von Referenzen wie <code>&amp;str</code>
-verwenden.</p>
+vermeiden, indem wir besitzende Typen wie <code>String</code> anstelle von Referenzen wie
+<code>&amp;str</code> verwenden.</p>
 
                     </main>
 

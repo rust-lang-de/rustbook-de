@@ -4825,8 +4825,9 @@ ausschöpfen kannst.</p>
 <h1 id="strukturen-definieren-und-instanziieren-1"><a href="#strukturen-definieren-und-instanziieren-1" class="header">Strukturen definieren und instanziieren</a></h1>
 <h2 id="strukturen-definieren-und-instanziieren"><a class="header" href="#strukturen-definieren-und-instanziieren">Strukturen definieren und instanziieren</a></h2>
 <p>Strukturen (structs) ähneln Tupeln, die im Abschnitt <a href="#der-tupel-typ">„Der Tupel-Typ“</a>
-besprochen wurden. Wie bei Tupeln können die Teile einer Struktur verschiedene
-Typen haben. Anders als bei Tupeln benennst du jedes Teil, so dass klar ist, was
+besprochen wurden. Beide enthalten mehrere zusammenhängende Werte.
+Wie bei Tupeln können die Teile einer Struktur verschiedene Typen haben. Anders
+als bei Tupeln benennst du jedes Teil, so dass klar ist, was
 die Werte bedeuten. Durch diese Namen sind Strukturen flexibler als Tupel: Du
 musst dich nicht auf die Reihenfolge der Daten verlassen, um die Werte einer
 Instanz zu spezifizieren oder auf sie zuzugreifen.</p>
@@ -4849,7 +4850,7 @@ nennen. Beispielsweise zeigt Listing 5-1 eine Struktur, die Informationen
 <p>Um eine Struktur zu verwenden, nachdem wir sie definiert haben, erstellen wir
 eine <em>Instanz</em> dieser Struktur, indem wir für jedes Feld einen konkreten Wert
 angeben. Wir erzeugen eine Instanz, indem wir den Namen der Struktur angeben
-und dann in geschweiften Klammern die <em>Schlüssel: Wert</em>-Paare angeben, wobei
+und dann in geschweiften Klammern die <em><code>Schlüssel: Wert</code></em>-Paare angeben, wobei
 die Schlüssel die Namen der Felder und die Werte die Daten sind, die wir in
 diesen Feldern speichern wollen. Wir müssen die Felder nicht in der gleichen
 Reihenfolge angeben, in der wir sie in der Struktur deklariert haben. Anders
@@ -4968,7 +4969,7 @@ wiederholen, siehe Listing 5-5.</p>
 </span><span class="boring">}</span></code></pre>
 <p><span class="caption">Listing 5-5: Funktion <code>build_user</code> mit Kurznotation der
 Feld-Initialisierung, weil die Parameternamen <code>email</code> und <code>username</code> identisch
-mit den Strukturfeldern sind</span></p>
+mit den Feldnamen sind</span></p>
 <p>Hier erzeugen wir eine neue Instanz der Struktur <code>User</code>, die ein Feld namens
 <code>email</code> hat. Wir wollen den Wert des Feldes <code>email</code> auf den Wert des Parameters
 <code>email</code> der Funktion <code>build_user</code> setzen. Da das Feld <code>email</code> und der Parameter
@@ -5009,7 +5010,7 @@ in Listing 5-2 erstellt haben.</p>
     };
 }</code></pre>
 <p><span class="caption">Listing 5-6: Erstellen einer neuen <code>User</code>-Instanz unter
-Verwendung aller Werte von <code>user1</code> bis auf einen.</span></p>
+Verwendung aller Werte von <code>user1</code> bis auf einen</span></p>
 <p>Durch Verwenden der Strukturaktualisierungssyntax können wir dasselbe Ergebnis
 mit weniger Code erreichen, wie Listing 5-7 zeigt. Die Syntax <code>..</code> gibt an,
 dass die restlichen Felder, die nicht explizit gesetzt wurden, den gleichen
@@ -5055,8 +5056,8 @@ Zusammenspiel mit Move“</a> gesehen haben. In diesem Beispiel können wir
 <code>String</code> im Feld <code>username</code> von <code>user1</code> in <code>user2</code> verschoben wurde. Hätten wir
 <code>user2</code> neue <code>String</code>-Werte für beide Felder <code>email</code> und <code>username</code> gegeben und
 somit nur die Werte <code>active</code> und <code>sign_in_count</code> von <code>user1</code> verwendet, wäre
-<code>user1</code> auch nach dem Erstellen von <code>user2</code> noch gültig. Die Typen <code>active</code> und
-<code>sign_in_count</code> sind Typen, die das Trait <code>Copy</code> implementieren, sodass das
+<code>user1</code> auch nach dem Erstellen von <code>user2</code> noch gültig. Die Felder <code>active</code>
+und <code>sign_in_count</code> haben Typen, die das Trait <code>Copy</code> implementieren, sodass das
 Verhalten, das wir im Abschnitt <a href="#reine-stack-daten-copy">„Reine Stack-Daten: Copy“</a> besprochen
 haben, zutreffen würde. Wir können in diesem Beispiel immer noch <code>user1.email</code>
 verwenden, da sein Wert <em>nicht</em> aus <code>user1</code> verschoben wurde.</p>
@@ -5085,7 +5086,7 @@ Struktur ist ein eigenständiger Typ, auch wenn die Felder innerhalb der
 Struktur die gleichen Typen haben könnten. Zum Beispiel kann eine Funktion, die
 einen Parameter vom Typ <code>Color</code> hat, keinen <code>Point</code> als Argument nehmen, obwohl
 beide Typen aus drei <code>i32</code>-Werten bestehen. Ansonsten ähneln
-Tupel-Struktur-Instanzen den Tupeln insofern, als dass sie in ihre einzelnen
+Tupel-Struktur-Instanzen den Tupeln darin, dass sie in ihre einzelnen
 Teile zerlegt werden können, und du kannst ein <code>.</code> gefolgt vom Index verwenden,
 um auf einen einzelnen Wert zuzugreifen. Im Unterschied zu Tupeln musst du bei
 Tupel-Strukturen den Typ der Struktur angeben, wenn du sie destrukturierst. Wir
@@ -5093,9 +5094,10 @@ würden zum Beispiel <code>let Point(x, y, z) = origin;</code> schreiben, um die
 <code>origin</code> in die Variablen <code>x</code>, <code>y</code> und <code>z</code> zu destrukturieren.</p>
 <h3 id="einheitstyp-ähnliche-strukturen-definieren"><a class="header" href="#einheitstyp-ähnliche-strukturen-definieren">Einheitstyp-ähnliche Strukturen definieren</a></h3>
 <p>Du kannst auch Strukturen definieren, die gar keine Felder haben! Diese werden
-<em>Einheitstyp</em> (unit-like structs) genannt, weil sie sich ähnlich zum leeren
-Tupel <code>()</code> verhalten, das wir im Abschnitt <a href="#der-tupel-typ">„Der Tupel-Typ“</a> erwähnt
-haben. Einheitstypen können in Situationen nützlich sein, in denen du ein Trait
+<em>Einheitstyp-ähnliche Strukturen</em> (unit-like structs) genannt, weil sie sich
+ähnlich zum leeren Tupel <code>()</code> verhalten, das wir im Abschnitt
+<a href="#der-tupel-typ">„Der Tupel-Typ“</a> erwähnt haben. Einheitstyp-ähnliche Strukturen
+können in Situationen nützlich sein, in denen du ein Trait
 zu einem Typ implementieren musst, du aber keine Daten hast, die im Typ
 gespeichert werden sollen. Wir werden Traits in Kapitel 10 besprechen. Hier ist
 ein Beispiel für die Deklaration und Instanziierung einer Unit-Struktur namens
@@ -5115,10 +5117,11 @@ für diesen Typ implementieren, bei dem jede Instanz von <code>AlwaysEqual</code
 gleich jeder Instanz eines beliebigen anderen Typs ist – vielleicht, um
 für Tests ein bekanntes Ergebnis zu haben. Dafür bräuchten wir keine Daten! In
 Kapitel 10 wirst du sehen, wie man Traits definiert und sie für beliebige Typen
-implementiert, einschließlich unit-artiker Strukturen.</p>
+implementiert, einschließlich Einheitstyp-ähnlicher Strukturen.</p>
 <h3 id="eigentümerschaft-von-strukturdaten"><a class="header" href="#eigentümerschaft-von-strukturdaten">Eigentümerschaft von Strukturdaten</a></h3>
-<p>In der Strukturdefinition <code>User</code> in Listing 5-1 haben wir den Typ <code>String</code>
-anstelle von <code>&amp;str</code> verwendet. Dies ist eine bewusste Entscheidung, denn wir
+<p>In der Strukturdefinition <code>User</code> in Listing 5-1 haben wir den besitzenden Typ
+<code>String</code> anstelle des String-Slice-Typs <code>&amp;str</code> verwendet. Dies ist eine bewusste
+Entscheidung, denn wir
 wollen, dass Instanzen dieser Struktur all ihre Daten besitzen und diese Daten
 so lange gültig sind, wie die gesamte Struktur gültig ist.</p>
 <p>Bei Strukturen ist es möglich, Referenzen auf Daten zu speichern, die im Besitz
@@ -5179,8 +5182,8 @@ error: could not compile `structs` (bin "structs") due to 2 previous errors
 </code></pre>
 <p>In Kapitel 10 werden wir klären, wie man diese Fehler behebt und Referenzen in
 Strukturen speichern kann. Aber für den Moment werden wir Fehler wie diese
-vermeiden, indem wir Typen wie <code>String</code> anstelle von Referenzen wie <code>&amp;str</code>
-verwenden.</p>
+vermeiden, indem wir besitzende Typen wie <code>String</code> anstelle von Referenzen wie
+<code>&amp;str</code> verwenden.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="beispielprogramm-mit-strukturen-1"><a href="#beispielprogramm-mit-strukturen-1" class="header">Beispielprogramm mit Strukturen</a></h1>
 <h2 id="beispielprogramm-mit-strukturen"><a class="header" href="#beispielprogramm-mit-strukturen">Beispielprogramm mit Strukturen</a></h2>
@@ -5210,9 +5213,9 @@ fn area(width: u32, height: u32) -&gt; u32 {
 durch separate Breiten- und Höhenvariablen beschrieben wird</span></p>
 <p>Nun führe dieses Programm mit <code>cargo run</code> aus:</p>
 <pre><code class="language-console">$ cargo run
-   Compiling structs v0.1.0 (file:///projects/structs)
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
-     Running `target/debug/structs`
+     Running `target/debug/rectangles`
 Die Fläche des Rechtecks ist 1500 Quadratpixel.
 </code></pre>
 <p>Mit diesem Code gelingt es, die Fläche des Rechtecks zu ermitteln, indem die
@@ -5237,7 +5240,7 @@ geschriebene Funktion hat zwei Parameter und es geht in unserem Programm
 nirgendwo klar hervor, dass die Parameter zusammenhängen. Es wäre besser lesbar
 und überschaubarer, Breite und Höhe zusammenzufassen. Eine Möglichkeit dazu
 haben wir bereits im Abschnitt <a href="#der-tupel-typ">„Der Tupel-Typ“</a> in Kapitel 3
-vorgestellt: Der Einsatz von Tupeln.</p>
+vorgestellt: der Einsatz von Tupeln.</p>
 <h3 id="refactoring-mit-tupeln"><a class="header" href="#refactoring-mit-tupeln">Refactoring mit Tupeln</a></h3>
 <p>Listing 5-9 zeigt eine weitere Version unseres Programms, die Tupel verwendet.</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
@@ -5336,9 +5339,11 @@ auszugeben</span></p>
 <p>Wenn wir diesen Code kompilieren, erhalten wir folgende Fehlermeldung:</p>
 <pre><code class="language-text">error[E0277]: `Rectangle` doesn't implement `std::fmt::Display`
 </code></pre>
-<p>Das Makro <code>println!</code> kann viele Arten von Formatierung. Die geschweiften
-Klammern weisen <code>println!</code> an, die Formatierung <code>Display</code> zu verwenden, bei der
-die Ausgabe direkt für den Endbenutzer bestimmt ist. Die primitiven Typen, die
+<p>Das Makro <code>println!</code> beherrscht viele Arten
+der Formatierung. Standardmäßig weisen die
+geschweiften Klammern <code>println!</code> an, die Formatierung <code>Display</code> zu verwenden,
+bei der die Ausgabe direkt für den Endbenutzer bestimmt ist. Die primitiven
+Typen, die
 wir bisher gesehen haben, implementieren standardmäßig <code>Display</code>, weil es nur
 eine sinnvolle Art gibt, dem Benutzer eine <code>1</code> oder einen anderen primitiven Typ
 anzuzeigen. Bei Strukturen ist dagegen weniger klar, wie <code>println!</code> die Ausgabe
@@ -5350,7 +5355,7 @@ Standardimplementierung von <code>Display</code>, die man mit <code>println!</co
 Platzhalter <code>{}</code> verwenden könnte.</p>
 <p>Wenn wir die Fehlerausgabe weiterlesen, werden wir diesen hilfreichen Hinweis
 finden:</p>
-<pre><code class="language-text">   = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+<pre><code class="language-text">   = note: in format strings you may be able to use `{:?}` (or `{:#?}` for pretty-print) instead
 </code></pre>
 <p>Lass es uns versuchen! Der Makroaufruf <code>println!</code> wird geändert in
 <code>println!("rect1 ist {rect1:?}");</code>. Wenn wir den Bezeichner <code>:?</code> innerhalb der
@@ -5390,9 +5395,9 @@ und Ausgeben der Instanz <code>Rectangle</code> mittels Debug-Formatierung</span
 <p>Wenn wir das Programm nun ausführen, werden wir keinen Fehler mehr erhalten und
 folgende Ausgabe sehen:</p>
 <pre><code class="language-console">$ cargo run
-   Compiling structs v0.1.0 (file:///projects/structs)
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
-     Running `target/debug/structs`
+     Running `target/debug/rectangles`
 rect1 ist Rectangle { width: 30, height: 50 }
 </code></pre>
 <p>Toll! Es ist nicht die schönste Ausgabe, aber sie zeigt die Werte aller Felder
@@ -5402,9 +5407,9 @@ In diesen Fällen können wir <code>{:#?}</code> anstelle von <code>{:?}</code> 
 <code>println!</code>-Meldung verwenden. In diesem Beispiel wird bei Verwendung von
 <code>{:#?}</code> Folgendes ausgegeben:</p>
 <pre><code class="language-console">$ cargo run
-   Compiling structs v0.1.0 (file:///projects/structs)
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
-     Running `target/debug/structs`
+     Running `target/debug/rectangles`
 rect1 ist Rectangle {
     width: 30,
     height: 50,
@@ -5423,8 +5428,8 @@ die Standardausgabe (<code>stdout</code>) schreibt. Wir werden mehr über
 <code>stderr</code> und <code>stdout</code> im Abschnitt <a href="#fehler-zur-standardfehlerausgabe-umleiten-1">„Fehler zur Standardfehlerausgabe
 umleiten“ in Kapitel 12</a> erfahren.</p>
 </blockquote>
-<p>Hier ist ein Beispiel, bei dem wir am Wert interessiert sind, der dem Feld
-<code>width</code> zugewiesen wird, als auch am Wert der gesamten Struktur in <code>rect1</code>:</p>
+<p>Hier ist ein Beispiel, bei dem wir sowohl am Wert interessiert sind, der dem
+Feld <code>width</code> zugewiesen wird, als auch am Wert der gesamten Struktur in <code>rect1</code>:</p>
 <pre class="playground"><code class="language-rust edition2024">#[derive(Debug)]
 struct Rectangle {
     width: u32,
@@ -5468,7 +5473,7 @@ unseren benutzerdefinierten Typen nützliches Verhalten verleihen können. Diese
 Traits und ihr Verhalten sind in <a href="#c---ableitbare-traits">Anhang C</a> aufgeführt. In Kapitel 10
 werden wir behandeln, wie man diese Traits mit benutzerdefiniertem Verhalten
 implementiert und wie man eigene Traits erstellt. Es gibt auch viele andere
-Attribute als <code>derive</code>; für weitere Informationen, siehe den <a href="https://doc.rust-lang.org/reference/attributes.html">Abschnitt
+Attribute als <code>derive</code>; für weitere Informationen siehe den <a href="https://doc.rust-lang.org/reference/attributes.html">Abschnitt
 „Attribute“ in der Rust-Referenz</a>.</p>
 <p>Unsere Funktion <code>area</code> ist sehr spezifisch: Sie berechnet nur die Fläche von
 Rechtecken. Es wäre hilfreich, dieses Verhalten enger mit unserer Struktur
@@ -5522,14 +5527,15 @@ geschweiften Klammern von <code>impl</code>, ändern den ersten (und in diesem F
 einzigen) Parameter zu <code>self</code> und passen den Methodenrumpf entsprechend an. In
 <code>main</code>, wo wir die Funktion <code>area</code> aufrufen und <code>rect1</code> als Argument übergeben,
 können wir stattdessen die <em>Methodensyntax</em> verwenden, um die Methode <code>area</code>
-auf unserer <code>Rectangle</code>-Instanz aufzurufen. Die Methodensyntax bezieht sich auf
-eine Instanz: Wir ergänzen einen Punkt, gefolgt vom Methodennamen, Klammern und
+auf unserer <code>Rectangle</code>-Instanz aufzurufen. Bei der
+Methodensyntax steht die Instanz an erster Stelle: Wir
+ergänzen einen Punkt, gefolgt vom Methodennamen, Klammern und
 Argumenten.</p>
 <p>In der Signatur von <code>area</code> verwenden wir <code>&amp;self</code> anstelle von <code>rectangle: &amp;Rectangle</code>. Das <code>&amp;self</code> ist eigentlich die Abkürzung für <code>self: &amp;Self</code>.
 Innerhalb eines <code>impl</code>-Blocks ist der Typ <code>Self</code> ein Alias für den Typ, für den
-der <code>impl</code>-Block steht. Methoden müssen einen Parameter mit dem Namen <code>self</code> vom
-Typ <code>Self</code> als ihren ersten Parameter haben, Rust lässt dich dies abkürzen,
-indem du nur den Namen <code>self</code> an der Stelle des ersten Parameters angibst.
+der <code>impl</code>-Block steht. Der erste Parameter einer Methode heißt <code>self</code>.
+Wenn die Methode das Eigentum an der Instanz übernimmt, kannst du
+<code>self: Self</code> zu <code>self</code> abkürzen.
 Beachte, dass wir immer noch das <code>&amp;</code> vor der Abkürzung <code>self</code> verwenden müssen,
 um anzuzeigen, dass diese Methode die Instanz <code>Self</code> ausleiht, genau wie in
 <code>rectangle: &amp;Rectangle</code>. Methoden können das Eigentum an <code>self</code> übernehmen,
@@ -5543,10 +5549,10 @@ dass eine Methode das Eigentum an der Instanz übernimmt, indem sie <code>self</
 ersten Parameter verwendet. Diese Technik wird typischerweise dann verwendet,
 wenn die Methode <code>self</code> in etwas anderes transformiert und man verhindern will,
 dass der Aufrufer nach der Transformation die ursprüngliche Instanz verwendet.</p>
-<p>Der Hauptgrund für Methoden gegenüber Funktionen liegt abgesehen davon, dass
-bei jeder Methodendeklaration der Typ von <code>self</code> nicht ständig wiederholt
-werden muss, in der Organisation. Wir haben alle Dinge, die wir mit einer
-Instanz eines Typs tun können, in einen einzigen <code>impl</code> Block gepackt.
+<p>Der Hauptgrund, Methoden statt Funktionen zu verwenden, liegt neben der
+Bereitstellung der Methodensyntax und dem Wegfall der wiederholten Typangabe
+für <code>self</code> in der Organisation. Wir haben alle Dinge, die wir mit einer Instanz
+eines Typs tun können, in einen einzigen <code>impl</code>-Block gepackt.
 Zukünftige Nutzer unseres Codes müssen so nicht an verschiedenen Stellen in der
 von uns bereitgestellten Bibliothek nach Fähigkeiten von <code>Rectangle</code> suchen.</p>
 <p>Beachte, dass wir einer Methode denselben Namen geben können wie einem der
@@ -5582,7 +5588,7 @@ Methode für jeden Zweck verwenden. Wenn wir in <code>main</code> nach <code>rec
 Klammer setzen, weiß Rust, dass wir die Methode <code>width</code> meinen. Wenn wir keine
 Klammern verwenden, weiß Rust, dass wir das Feld <code>width</code> meinen.</p>
 <p>Oft, aber nicht immer, wird eine Methode mit demselben Namen wie ein Feld so
-definiert, dass sie nur den Wert des Feldes zurückgeben und nichts anderes tun.
+definiert, dass sie nur den Wert des Feldes zurückgibt und nichts anderes tut.
 Methoden wie diese werden <em>getters</em> genannt, und Rust implementiert sie nicht
 automatisch für Strukturfelder, wie es einige andere Sprachen tun. Getter sind
 nützlich, weil man das Feld als privat, die Methode aber als öffentlich
@@ -5600,8 +5606,8 @@ aufrufst und den Zeiger zuerst dereferenzieren musst. Mit anderen Worten: Wenn
 <code>(*object).something()</code>.</p>
 <p>Rust hat kein Äquivalent zum Operator <code>-&gt;</code>. Stattdessen hat Rust eine
 Funktionalität namens <em>automatische Referenzierung und Dereferenzierung</em>
-(automatic referencing and dereferencing). Der Aufruf von Methoden ist einer
-der wenigen Orte in Rust, der dieses Verhalten aufweist.</p>
+(automatic referencing and dereferencing). Der Aufruf von Methoden
+ist eine der wenigen Stellen in Rust, die dieses Verhalten aufweisen.</p>
 <p>Und so funktioniert es: Wenn du eine Methode mit <code>object.something()</code>
 aufrufst, fügt Rust automatisch <code>&amp;</code>, <code>&amp;mut</code> oder <code>*</code> hinzu, sodass <code>object</code>
 zur Signatur der Methode passt. Mit anderen Worten sind folgende Aufrufe
@@ -5631,15 +5637,15 @@ gleich:</p>
 funktioniert, weil Methoden einen eindeutigen Empfänger haben – den
 Typ von <code>self</code>. Wenn man den Empfänger und den Namen einer Methode angibt,
 kann Rust eindeutig herausfinden, ob die Methode lesend (<code>&amp;self</code>),
-veränderbar (<code>&amp;mut self</code>) oder konsumierend (<code>self</code>) ist. Die Tatsache, dass
+verändernd (<code>&amp;mut self</code>) oder konsumierend (<code>self</code>) ist. Die Tatsache, dass
 Rust das Borrowing für die Methodenempfänger implizit macht, ist ein großer
 Beitrag zur Ergonomie der Eigentümerschaft in der Praxis.</p>
 </blockquote>
 <h3 id="methoden-mit-mehreren-parametern"><a class="header" href="#methoden-mit-mehreren-parametern">Methoden mit mehreren Parametern</a></h3>
 <p>Lass uns den Umgang mit Methoden üben, indem wir eine zweite Methode zur
 Struktur <code>Rectangle</code> implementieren. Diesmal soll eine zweite Instanz von
-<code>Rectangle</code> entgegengenommen und <code>true</code> zurückgeben werden, wenn das zweite
-<code>Rectangle</code> vollständig in <code>self</code> (dem ersten <code>Rectangle</code>) hineinpasst;
+<code>Rectangle</code> entgegengenommen und <code>true</code> zurückgegeben werden, wenn das zweite
+<code>Rectangle</code> vollständig in <code>self</code> (das erste <code>Rectangle</code>) hineinpasst;
 andernfalls soll <code>false</code> zurückgegeben werden. Das heißt, sobald wir die
 Methode <code>can_hold</code> definiert haben, wollen wir in der Lage sein, das in
 Listing 5-14 gezeigte Programm zu schreiben.</p>
@@ -5676,12 +5682,12 @@ den Typ des Parameters erkennen, indem wir uns den Code ansehen, der die Methode
 aufruft: <code>rect1.can_hold(&amp;rect2)</code> nimmt <code>&amp;rect2</code> entgegen, also eine
 unveränderbare Borrow von <code>rect2</code> vom Typ <code>Rectangle</code>. Das macht Sinn, da wir
 <code>rect2</code> nur lesen müssen (anstatt zu schreiben, wofür wir eine veränderbare
-Borrow bräuchten) und <code>main</code> das Eigentum an <code>rect2</code> zurückerhalten soll, sodass
-wir es nach dem Aufruf der Methode <code>can_hold</code> weiter verwenden können. Der
+Borrow bräuchten) und <code>main</code> das Eigentum an <code>rect2</code> behalten soll, sodass wir
+es nach dem Aufruf der Methode <code>can_hold</code> weiter verwenden können. Der
 Rückgabewert von <code>can_hold</code> ist ein boolescher Wert und die Implementierung
-prüft, ob Breite und Höhe von <code>self</code> jeweils größer als von <code>Rectangle</code> sind.
-Fügen wir die neue Methode <code>can_hold</code> zum Block <code>impl</code> aus Listing 5-13 hinzu,
-wie in Listing 5-15 gezeigt.</p>
+prüft, ob Breite und Höhe von <code>self</code> jeweils größer als die des
+anderen <code>Rectangle</code> sind. Fügen wir die neue Methode <code>can_hold</code> zum Block <code>impl</code>
+aus Listing 5-13 hinzu, wie in Listing 5-15 gezeigt.</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">struct Rectangle {
@@ -5728,14 +5734,14 @@ funktionieren genau wie Parameter in Funktionen.</p>
 nach dem <code>impl</code> benannt ist. Wir können assoziierte Funktionen definieren, die
 nicht <code>self</code> als ihren ersten Parameter haben (und somit keine Methoden sind),
 weil sie keine Instanz des Typs benötigen, um damit zu arbeiten. Wir haben
-bereits eine solche Funktion verwendet: Die Funktion <code>String::from</code>, die für
+bereits eine solche Funktion verwendet: die Funktion <code>String::from</code>, die für
 den Typ <code>String</code> definiert ist.</p>
 <p>Assoziierte Funktionen, die keine Methoden sind, werden oft als Konstruktoren
 verwendet, die eine neue Instanz der Struktur zurückgeben. Diese werden oft als
 <code>new</code> bezeichnet, aber <code>new</code> ist kein spezieller Name und ist nicht in die
 Sprache eingebaut. Wir könnten zum Beispiel eine assoziierte Funktion mit dem
-Namen <code>square</code> bereitstellen, die einen eindimensionalen Parameter hat und
-diesen sowohl für die Breite als auch für die Höhe verwendet, sodass es
+Namen <code>square</code> bereitstellen, die einen Parameter für die Seitenlänge
+hat und diesen sowohl für die Breite als auch für die Höhe verwendet, sodass es
 einfacher ist, ein quadratisches <code>Rectangle</code> zu erstellen, anstatt denselben
 Wert zweimal angeben zu müssen:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>

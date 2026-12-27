@@ -206,14 +206,15 @@ geschweiften Klammern von <code>impl</code>, ändern den ersten (und in diesem F
 einzigen) Parameter zu <code>self</code> und passen den Methodenrumpf entsprechend an. In
 <code>main</code>, wo wir die Funktion <code>area</code> aufrufen und <code>rect1</code> als Argument übergeben,
 können wir stattdessen die <em>Methodensyntax</em> verwenden, um die Methode <code>area</code>
-auf unserer <code>Rectangle</code>-Instanz aufzurufen. Die Methodensyntax bezieht sich auf
-eine Instanz: Wir ergänzen einen Punkt, gefolgt vom Methodennamen, Klammern und
+auf unserer <code>Rectangle</code>-Instanz aufzurufen. Bei der
+Methodensyntax steht die Instanz an erster Stelle: Wir
+ergänzen einen Punkt, gefolgt vom Methodennamen, Klammern und
 Argumenten.</p>
 <p>In der Signatur von <code>area</code> verwenden wir <code>&amp;self</code> anstelle von <code>rectangle: &amp;Rectangle</code>. Das <code>&amp;self</code> ist eigentlich die Abkürzung für <code>self: &amp;Self</code>.
 Innerhalb eines <code>impl</code>-Blocks ist der Typ <code>Self</code> ein Alias für den Typ, für den
-der <code>impl</code>-Block steht. Methoden müssen einen Parameter mit dem Namen <code>self</code> vom
-Typ <code>Self</code> als ihren ersten Parameter haben, Rust lässt dich dies abkürzen,
-indem du nur den Namen <code>self</code> an der Stelle des ersten Parameters angibst.
+der <code>impl</code>-Block steht. Der erste Parameter einer Methode heißt <code>self</code>.
+Wenn die Methode das Eigentum an der Instanz übernimmt, kannst du
+<code>self: Self</code> zu <code>self</code> abkürzen.
 Beachte, dass wir immer noch das <code>&amp;</code> vor der Abkürzung <code>self</code> verwenden müssen,
 um anzuzeigen, dass diese Methode die Instanz <code>Self</code> ausleiht, genau wie in
 <code>rectangle: &amp;Rectangle</code>. Methoden können das Eigentum an <code>self</code> übernehmen,
@@ -227,10 +228,10 @@ dass eine Methode das Eigentum an der Instanz übernimmt, indem sie <code>self</
 ersten Parameter verwendet. Diese Technik wird typischerweise dann verwendet,
 wenn die Methode <code>self</code> in etwas anderes transformiert und man verhindern will,
 dass der Aufrufer nach der Transformation die ursprüngliche Instanz verwendet.</p>
-<p>Der Hauptgrund für Methoden gegenüber Funktionen liegt abgesehen davon, dass
-bei jeder Methodendeklaration der Typ von <code>self</code> nicht ständig wiederholt
-werden muss, in der Organisation. Wir haben alle Dinge, die wir mit einer
-Instanz eines Typs tun können, in einen einzigen <code>impl</code> Block gepackt.
+<p>Der Hauptgrund, Methoden statt Funktionen zu verwenden, liegt neben der
+Bereitstellung der Methodensyntax und dem Wegfall der wiederholten Typangabe
+für <code>self</code> in der Organisation. Wir haben alle Dinge, die wir mit einer Instanz
+eines Typs tun können, in einen einzigen <code>impl</code>-Block gepackt.
 Zukünftige Nutzer unseres Codes müssen so nicht an verschiedenen Stellen in der
 von uns bereitgestellten Bibliothek nach Fähigkeiten von <code>Rectangle</code> suchen.</p>
 <p>Beachte, dass wir einer Methode denselben Namen geben können wie einem der
@@ -266,7 +267,7 @@ Methode für jeden Zweck verwenden. Wenn wir in <code>main</code> nach <code>rec
 Klammer setzen, weiß Rust, dass wir die Methode <code>width</code> meinen. Wenn wir keine
 Klammern verwenden, weiß Rust, dass wir das Feld <code>width</code> meinen.</p>
 <p>Oft, aber nicht immer, wird eine Methode mit demselben Namen wie ein Feld so
-definiert, dass sie nur den Wert des Feldes zurückgeben und nichts anderes tun.
+definiert, dass sie nur den Wert des Feldes zurückgibt und nichts anderes tut.
 Methoden wie diese werden <em>getters</em> genannt, und Rust implementiert sie nicht
 automatisch für Strukturfelder, wie es einige andere Sprachen tun. Getter sind
 nützlich, weil man das Feld als privat, die Methode aber als öffentlich
@@ -284,8 +285,8 @@ aufrufst und den Zeiger zuerst dereferenzieren musst. Mit anderen Worten: Wenn
 <code>(*object).something()</code>.</p>
 <p>Rust hat kein Äquivalent zum Operator <code>-&gt;</code>. Stattdessen hat Rust eine
 Funktionalität namens <em>automatische Referenzierung und Dereferenzierung</em>
-(automatic referencing and dereferencing). Der Aufruf von Methoden ist einer
-der wenigen Orte in Rust, der dieses Verhalten aufweist.</p>
+(automatic referencing and dereferencing). Der Aufruf von Methoden
+ist eine der wenigen Stellen in Rust, die dieses Verhalten aufweisen.</p>
 <p>Und so funktioniert es: Wenn du eine Methode mit <code>object.something()</code>
 aufrufst, fügt Rust automatisch <code>&amp;</code>, <code>&amp;mut</code> oder <code>*</code> hinzu, sodass <code>object</code>
 zur Signatur der Methode passt. Mit anderen Worten sind folgende Aufrufe
@@ -315,15 +316,15 @@ gleich:</p>
 funktioniert, weil Methoden einen eindeutigen Empfänger haben – den
 Typ von <code>self</code>. Wenn man den Empfänger und den Namen einer Methode angibt,
 kann Rust eindeutig herausfinden, ob die Methode lesend (<code>&amp;self</code>),
-veränderbar (<code>&amp;mut self</code>) oder konsumierend (<code>self</code>) ist. Die Tatsache, dass
+verändernd (<code>&amp;mut self</code>) oder konsumierend (<code>self</code>) ist. Die Tatsache, dass
 Rust das Borrowing für die Methodenempfänger implizit macht, ist ein großer
 Beitrag zur Ergonomie der Eigentümerschaft in der Praxis.</p>
 </blockquote>
 <h3 id="methoden-mit-mehreren-parametern"><a class="header" href="#methoden-mit-mehreren-parametern">Methoden mit mehreren Parametern</a></h3>
 <p>Lass uns den Umgang mit Methoden üben, indem wir eine zweite Methode zur
 Struktur <code>Rectangle</code> implementieren. Diesmal soll eine zweite Instanz von
-<code>Rectangle</code> entgegengenommen und <code>true</code> zurückgeben werden, wenn das zweite
-<code>Rectangle</code> vollständig in <code>self</code> (dem ersten <code>Rectangle</code>) hineinpasst;
+<code>Rectangle</code> entgegengenommen und <code>true</code> zurückgegeben werden, wenn das zweite
+<code>Rectangle</code> vollständig in <code>self</code> (das erste <code>Rectangle</code>) hineinpasst;
 andernfalls soll <code>false</code> zurückgegeben werden. Das heißt, sobald wir die
 Methode <code>can_hold</code> definiert haben, wollen wir in der Lage sein, das in
 Listing 5-14 gezeigte Programm zu schreiben.</p>
@@ -360,12 +361,12 @@ den Typ des Parameters erkennen, indem wir uns den Code ansehen, der die Methode
 aufruft: <code>rect1.can_hold(&amp;rect2)</code> nimmt <code>&amp;rect2</code> entgegen, also eine
 unveränderbare Borrow von <code>rect2</code> vom Typ <code>Rectangle</code>. Das macht Sinn, da wir
 <code>rect2</code> nur lesen müssen (anstatt zu schreiben, wofür wir eine veränderbare
-Borrow bräuchten) und <code>main</code> das Eigentum an <code>rect2</code> zurückerhalten soll, sodass
-wir es nach dem Aufruf der Methode <code>can_hold</code> weiter verwenden können. Der
+Borrow bräuchten) und <code>main</code> das Eigentum an <code>rect2</code> behalten soll, sodass wir
+es nach dem Aufruf der Methode <code>can_hold</code> weiter verwenden können. Der
 Rückgabewert von <code>can_hold</code> ist ein boolescher Wert und die Implementierung
-prüft, ob Breite und Höhe von <code>self</code> jeweils größer als von <code>Rectangle</code> sind.
-Fügen wir die neue Methode <code>can_hold</code> zum Block <code>impl</code> aus Listing 5-13 hinzu,
-wie in Listing 5-15 gezeigt.</p>
+prüft, ob Breite und Höhe von <code>self</code> jeweils größer als die des
+anderen <code>Rectangle</code> sind. Fügen wir die neue Methode <code>can_hold</code> zum Block <code>impl</code>
+aus Listing 5-13 hinzu, wie in Listing 5-15 gezeigt.</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">struct Rectangle {
@@ -412,14 +413,14 @@ funktionieren genau wie Parameter in Funktionen.</p>
 nach dem <code>impl</code> benannt ist. Wir können assoziierte Funktionen definieren, die
 nicht <code>self</code> als ihren ersten Parameter haben (und somit keine Methoden sind),
 weil sie keine Instanz des Typs benötigen, um damit zu arbeiten. Wir haben
-bereits eine solche Funktion verwendet: Die Funktion <code>String::from</code>, die für
+bereits eine solche Funktion verwendet: die Funktion <code>String::from</code>, die für
 den Typ <code>String</code> definiert ist.</p>
 <p>Assoziierte Funktionen, die keine Methoden sind, werden oft als Konstruktoren
 verwendet, die eine neue Instanz der Struktur zurückgeben. Diese werden oft als
 <code>new</code> bezeichnet, aber <code>new</code> ist kein spezieller Name und ist nicht in die
 Sprache eingebaut. Wir könnten zum Beispiel eine assoziierte Funktion mit dem
-Namen <code>square</code> bereitstellen, die einen eindimensionalen Parameter hat und
-diesen sowohl für die Breite als auch für die Höhe verwendet, sodass es
+Namen <code>square</code> bereitstellen, die einen Parameter für die Seitenlänge
+hat und diesen sowohl für die Breite als auch für die Höhe verwendet, sodass es
 einfacher ist, ein quadratisches <code>Rectangle</code> zu erstellen, anstatt denselben
 Wert zweimal angeben zu müssen:</p>
 <p><span class="filename">Dateiname: src/main.rs</span></p>
