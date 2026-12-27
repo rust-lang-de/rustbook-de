@@ -52,16 +52,17 @@ geschweiften Klammern von `impl`, ändern den ersten (und in diesem Fall
 einzigen) Parameter zu `self` und passen den Methodenrumpf entsprechend an. In
 `main`, wo wir die Funktion `area` aufrufen und `rect1` als Argument übergeben,
 können wir stattdessen die _Methodensyntax_ verwenden, um die Methode `area`
-auf unserer `Rectangle`-Instanz aufzurufen. Die Methodensyntax bezieht sich auf
-eine Instanz: Wir ergänzen einen Punkt, gefolgt vom Methodennamen, Klammern und
+auf unserer `Rectangle`-Instanz aufzurufen. Bei der
+Methodensyntax steht die Instanz an erster Stelle: Wir
+ergänzen einen Punkt, gefolgt vom Methodennamen, Klammern und
 Argumenten.
 
 In der Signatur von `area` verwenden wir `&self` anstelle von `rectangle:
 &Rectangle`. Das `&self` ist eigentlich die Abkürzung für `self: &Self`.
 Innerhalb eines `impl`-Blocks ist der Typ `Self` ein Alias für den Typ, für den
-der `impl`-Block steht. Methoden müssen einen Parameter mit dem Namen `self` vom
-Typ `Self` als ihren ersten Parameter haben, Rust lässt dich dies abkürzen,
-indem du nur den Namen `self` an der Stelle des ersten Parameters angibst.
+der `impl`-Block steht. Der erste Parameter einer Methode heißt `self`.
+Wenn die Methode das Eigentum an der Instanz übernimmt, kannst du
+`self: Self` zu `self` abkürzen.
 Beachte, dass wir immer noch das `&` vor der Abkürzung `self` verwenden müssen,
 um anzuzeigen, dass diese Methode die Instanz `Self` ausleiht, genau wie in
 `rectangle: &Rectangle`. Methoden können das Eigentum an `self` übernehmen,
@@ -77,10 +78,10 @@ ersten Parameter verwendet. Diese Technik wird typischerweise dann verwendet,
 wenn die Methode `self` in etwas anderes transformiert und man verhindern will,
 dass der Aufrufer nach der Transformation die ursprüngliche Instanz verwendet.
 
-Der Hauptgrund für Methoden gegenüber Funktionen liegt abgesehen davon, dass
-bei jeder Methodendeklaration der Typ von `self` nicht ständig wiederholt
-werden muss, in der Organisation. Wir haben alle Dinge, die wir mit einer
-Instanz eines Typs tun können, in einen einzigen `impl` Block gepackt.
+Der Hauptgrund, Methoden statt Funktionen zu verwenden, liegt neben der
+Bereitstellung der Methodensyntax und dem Wegfall der wiederholten Typangabe
+für `self` in der Organisation. Wir haben alle Dinge, die wir mit einer Instanz
+eines Typs tun können, in einen einzigen `impl`-Block gepackt.
 Zukünftige Nutzer unseres Codes müssen so nicht an verschiedenen Stellen in der
 von uns bereitgestellten Bibliothek nach Fähigkeiten von `Rectangle` suchen.
 
@@ -176,7 +177,7 @@ wir in [Kapitel 7][public] behandeln.
 > funktioniert, weil Methoden einen eindeutigen Empfänger haben &ndash; den
 > Typ von `self`. Wenn man den Empfänger und den Namen einer Methode angibt,
 > kann Rust eindeutig herausfinden, ob die Methode lesend (`&self`),
-> veränderbar (`&mut self`) oder konsumierend (`self`) ist. Die Tatsache, dass
+> verändernd (`&mut self`) oder konsumierend (`self`) ist. Die Tatsache, dass
 > Rust das Borrowing für die Methodenempfänger implizit macht, ist ein großer
 > Beitrag zur Ergonomie der Eigentümerschaft in der Praxis.
 
@@ -231,12 +232,12 @@ den Typ des Parameters erkennen, indem wir uns den Code ansehen, der die Methode
 aufruft: `rect1.can_hold(&rect2)` nimmt `&rect2` entgegen, also eine
 unveränderbare Borrow von `rect2` vom Typ `Rectangle`. Das macht Sinn, da wir
 `rect2` nur lesen müssen (anstatt zu schreiben, wofür wir eine veränderbare
-Borrow bräuchten) und `main` das Eigentum an `rect2` zurückerhalten soll, sodass
-wir es nach dem Aufruf der Methode `can_hold` weiter verwenden können. Der
+Borrow bräuchten) und `main` das Eigentum an `rect2` behalten soll, sodass wir
+es nach dem Aufruf der Methode `can_hold` weiter verwenden können. Der
 Rückgabewert von `can_hold` ist ein boolescher Wert und die Implementierung
-prüft, ob Breite und Höhe von `self` jeweils größer als von `Rectangle` sind.
-Fügen wir die neue Methode `can_hold` zum Block `impl` aus Listing 5-13 hinzu,
-wie in Listing 5-15 gezeigt.
+prüft, ob Breite und Höhe von `self` jeweils größer als die des
+anderen `Rectangle` sind. Fügen wir die neue Methode `can_hold` zum Block `impl`
+aus Listing 5-13 hinzu, wie in Listing 5-15 gezeigt.
 
 <span class="filename">Dateiname: src/main.rs</span>
 
@@ -298,8 +299,8 @@ Assoziierte Funktionen, die keine Methoden sind, werden oft als Konstruktoren
 verwendet, die eine neue Instanz der Struktur zurückgeben. Diese werden oft als
 `new` bezeichnet, aber `new` ist kein spezieller Name und ist nicht in die
 Sprache eingebaut. Wir könnten zum Beispiel eine assoziierte Funktion mit dem
-Namen `square` bereitstellen, die einen eindimensionalen Parameter hat und
-diesen sowohl für die Breite als auch für die Höhe verwendet, sodass es
+Namen `square` bereitstellen, die einen Parameter für die Seitenlänge
+hat und diesen sowohl für die Breite als auch für die Höhe verwendet, sodass es
 einfacher ist, ein quadratisches `Rectangle` zu erstellen, anstatt denselben
 Wert zweimal angeben zu müssen:
 
