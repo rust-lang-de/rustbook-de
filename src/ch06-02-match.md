@@ -18,7 +18,7 @@ werden soll.
 
 Apropos Münzen, nehmen wir sie als Beispiel für die Verwendung von `match`! Wir
 können eine Funktion schreiben, die eine unbekannte US-Münze nimmt und, ähnlich
-wie die Zählmaschine, bestimmt, um welche Münze es sich handelt und ihren Wert
+wie die Zählmaschine, bestimmt, um welche Münze es sich handelt, und ihren Wert
 in Cent zurückgibt, wie in Listing 6-3 gezeigt.
 
 ```rust
@@ -138,8 +138,8 @@ enum Coin {
 
 Stellen wir uns vor, dass ein Freund versucht, 25-Cent-Münzen aller 50
 Staaten zu sammeln. Während wir unser Kleingeld nach Münzsorten sortieren,
-geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass es unser
-Freund in seine Sammlung aufnehmen kann, falls er es nicht hat. Im
+geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass unser
+Freund sie in seine Sammlung aufnehmen kann, falls er sie nicht hat. Im
 `match`-Ausdruck für diesen Code fügen wir zum Muster der Variante
 `Coin::Quarter` eine Variable `state` hinzu. Wenn der Zweig für `Coin::Quarter`
 passt, wird die Variable `state` an den Wert für den Bundesstaat dieser 25-Cent-Münze
@@ -346,7 +346,7 @@ unmöglich.
 Mit Aufzählungen können wir auch spezielle Aktionen für ausgewählte Werte
 durchführen und für alle anderen Werte eine Standardaktion. Stell dir vor, wir
 implementieren ein Spiel, bei dem ein Spieler bei einem Würfelwurf von 3 einen
-schicken Hut bekommt anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
+schicken Hut bekommt, anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
 dein Spieler einen schicken Hut. Bei allen anderen Werten zieht der Spieler die
 entsprechende Anzahl an Feldern auf dem Spielfeld. Hier ist ein `match`, das
 diese Logik implementiert, wobei das Ergebnis des Würfelwurfs anstelle eines
@@ -375,7 +375,7 @@ Variable, die wir als `other` bezeichnet haben. Der Code, der für den
 
 Dieser Code lässt sich kompilieren, auch wenn wir nicht alle möglichen Werte
 aufgelistet haben, die ein `u8` haben kann, weil das letzte Muster zu allen
-nicht explizit aufgeführten Werte passt. Dieses Auffangmuster (catch-all
+nicht explizit aufgeführten Werten passt. Dieses Auffangmuster (catch-all
 pattern) erfüllt die Anforderung, dass `match` vollständig sein muss. Beachte,
 dass wir den Auffangzweig an letzter Stelle angeben müssen, da die Muster der
 Reihe nach ausgewertet werden. Wenn wir den Auffangzweig früher einfügen

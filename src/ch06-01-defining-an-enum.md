@@ -402,7 +402,7 @@ nicht allein anhand eines `None`-Wertes ableiten. Hier sagen wir Rust, dass
 Wenn wir einen Wert `Some` haben, wissen wir, dass ein Wert vorhanden ist und
 der Wert innerhalb von `Some` gehalten wird. Wenn wir einen Wert `None` haben,
 bedeutet das in gewisser Weise dasselbe wie Null: Wir haben keinen gültigen
-Wert. Warum ist nun besser `Option<T>` anstelle von Null zu verwenden?
+Wert. Warum ist nun besser, `Option<T>` anstelle von Null zu verwenden?
 
 Kurz gesagt, weil `Option<T>` und `T` (wobei `T` ein beliebiger Typ sein kann)
 unterschiedliche Typen sind, erlaubt es der Compiler nicht, `Option<T>` so zu
