@@ -75,7 +75,7 @@ kurz ist, so wie in Listing 6-3, wo jeder Zweig nur einen Wert zurückgibt.
 Wenn du mehrere Codezeilen in einem Zweig ausführen möchtest, musst du
 geschweifte Klammern verwenden, und das Komma nach dem Zweig ist dann optional.
 Zum Beispiel gibt der folgende Code jedes Mal „Glückspfennig!“ aus, wenn die
-Methode mit `Coin::Penny` aufgerufen wird, er gibt aber immer noch den letzten
+Funktion mit `Coin::Penny` aufgerufen wird, er gibt aber immer noch den letzten
 Wert `1` des Blocks zurück:
 
 ```rust
@@ -116,6 +116,7 @@ Aufzählung unterbringen, indem wir die Variante `Quarter` so ändern, dass sie
 einen `UsState`-Wert enthält, wie in Listing 6-4 umgesetzt.
 
 ```rust
+#[derive(Debug)] // Damit wir uns den Bundesstaat gleich anschauen können
 enum UsState {
     Alabama,
     Alaska,
@@ -141,7 +142,7 @@ geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass es unser
 Freund in seine Sammlung aufnehmen kann, falls er es nicht hat. Im
 `match`-Ausdruck für diesen Code fügen wir zum Muster der Variante
 `Coin::Quarter` eine Variable `state` hinzu. Wenn der Zweig für `Coin::Quarter`
-passt, wird die Variable `state` an den Wert der Eigenschaft der 25-Cent-Münze
+passt, wird die Variable `state` an den Wert für den Bundesstaat dieser 25-Cent-Münze
 gebunden. Dann können wir `state` im Code für diesen Zweig etwa so verwenden:
 
 ```rust
@@ -181,7 +182,7 @@ hätte `coin` den Wert `Coin::Quarter(UsState::Alaska)`. Gleichen wir den Wert
 mit jedem der `match`-Zweige ab, passt keiner von ihnen, bis wir
 `Coin::Quarter(state)` erreichen. An diesem Punkt wird `state` an den Wert
 `UsState::Alaska` gebunden. Wir können dann diese Bindung im
-`println!`-Ausdruck verwenden und so den inneren Zustandswert aus der
+`println!`-Ausdruck verwenden und so den inneren `UsState`-Wert aus der
 `Coin`-Aufzählungsvariante für `Quarter` herausholen.
 
 ### Das Muster `Option<T>` `match`
@@ -272,7 +273,7 @@ ersten Zweig:
 # let none = plus_one(None);
 ```
 
-Er passt! Es gibt keinen Wert zum Hinzufügen, also stoppt das Programm und gibt
+Er passt! Es gibt keinen Wert, zu dem wir 1 addieren können, also gibt `plus_one`
 den Wert `None` auf der rechten Seite von `=>` zurück. Da der erste Zweig
 passt, werden keine anderen Zweige abgeglichen.
 
@@ -303,8 +304,8 @@ fn plus_one(x: Option<i32>) -> Option<i32> {
 ```
 
 Wir haben den Fall `None` nicht behandelt, daher wird dieser Code einen Fehler
-verursachen. Glücklicherweise ist es ein Fehler, von dem Rust weiß, wie er
-zu lösen ist. Wenn wir versuchen, diesen Code zu kompilieren, werden wir
+verursachen. Glücklicherweise ist es ein Fehler, den Rust abzufangen weiß.
+Wenn wir versuchen, diesen Code zu kompilieren, werden wir
 diese Fehlermeldung bekommen:
 
 ```console
@@ -411,7 +412,7 @@ vergessen.
 
 Zum Schluss ändern wir die Spielregeln noch einmal, sodass bei einem Zug nichts
 anderes passiert, wenn etwas anderes als eine 3 oder eine 7 gewürfelt wird. Wir
-können das ausdrücken, indem wir den Einheitswert (den leeren Tupel-Typ, den
+können das ausdrücken, indem wir den Einheitswert (das leere Tupel, das
 wir im Abschnitt [„Der Tupel-Typ“][tuples] erwähnt haben) als Code im `_`-Zweig
 angeben:
 

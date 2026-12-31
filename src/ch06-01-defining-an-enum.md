@@ -171,10 +171,10 @@ let loopback = IpAddr::V6(String::from("::1"));
 
 Wir hängen die Daten direkt an jede Variante der Aufzählung an, so dass keine
 zusätzliche Struktur erforderlich ist. Hier ist es auch einfacher, ein weiteres
-Detail der Funktionsweise von Aufzählungen zu betrachten: Der Name jeder
-Aufzählungs-Variante, die wir definieren, wird auch zu einer Funktion, die eine
-Instanz der Aufzählung konstruiert. Das heißt, `IpAddr::V4()` ist ein
-Funktionsaufruf der ein `String`-Argument entgegennimmt und eine Instanz des
+Detail der Funktionsweise von Aufzählungen zu betrachten: Jede
+Aufzählungsvariante definiert einen Konstruktor für die Aufzählung. In diesem
+Beispiel sind beide Konstruktoren Funktionen. Das heißt, dass `IpAddr::V4`
+ein `String`-Argument entgegennimmt und eine Instanz des
 Typs `IpAddr` zurückgibt. Diese Konstruktorfunktion wird automatisch definiert
 als Ergebnis der Definition der Aufzählung.
 
@@ -263,7 +263,7 @@ dem Typ `Message` zusammengefasst sind. Die folgenden Strukturen könnten die
 gleichen Daten aufnehmen wie die vorhergehenden Aufzählungsvarianten:
 
 ```rust
-struct QuitMessage; // leere Struktur
+struct QuitMessage; // Einheitsstruktur
 struct MoveMessage {
     x: i32,
     y: i32,
@@ -277,7 +277,7 @@ struct ChangeColorMessage(i32, i32, i32); // Tupelstruktur
 Aber wenn wir die verschiedenen Strukturen verwenden würden, die jeweils ein
 eigener Typ sind, könnten wir nicht so einfach eine Funktion definieren, die
 eine dieser Nachrichtenarten entgegennimmt, wie wir es mit der in Listing 6-2
-definierten Aufzählung `Message` gemacht haben, bei der es sich um einen
+definierten Aufzählung `Message` tun könnten, bei der es sich um einen
 einzigen Typ handelt.
 
 Es gibt noch eine weitere Ähnlichkeit zwischen Aufzählungen und Strukturen: So
@@ -307,8 +307,8 @@ wir für unsere Aufzählung `Message` definieren könnten:
 
 Der Methodenrumpf würde `self` verwenden, um den Wert zu erhalten, für den die
 Methode aufgerufen wurde. In diesem Beispiel haben wir eine Variable `m` mit dem
-Wert `Message::Write(String::from("hallo"))` angelegt. Genau diesen Wert wird
-`self` im Rumpf der Methode `call` haben, wenn `m.call()` ausgeführt wird.
+Wert `Message::Write(String::from("hallo"))` angelegt. Auf genau diesen Wert
+verweist `self` im Rumpf der Methode `call`, wenn `m.call()` ausgeführt wird.
 
 Sehen wir uns eine weitere Aufzählung in der Standardbibliothek an, die sehr
 verbreitet und hilfreich ist: `Option`
@@ -394,9 +394,9 @@ let absent_number: Option<i32> = None;
 Der Typ von `some_number` ist `Option<i32>`. Der Typ von `some_char` ist
 `Option<char>`, was ein anderer Typ ist. Rust kann diese Typen ableiten, weil
 wir einen Wert innerhalb der `Some`-Variante angegeben haben. Für
-`absent_number` verlangt Rust den gesamten Typ `Option` zu annotieren: Der
-Compiler kann den Typ, den die entsprechende `Some`-Variante haben wird, nicht
-ableiten, wenn sie nur einen `None`-Wert enthält. Hier sagen wir Rust, dass
+`absent_number` verlangt Rust, den gesamten Typ `Option` zu annotieren: Der
+Compiler kann den Typ, den die entsprechende `Some`-Variante enthalten wird,
+nicht allein anhand eines `None`-Wertes ableiten. Hier sagen wir Rust, dass
 `absent_number` vom Typ `Option<i32>` sein soll.
 
 Wenn wir einen Wert `Some` haben, wissen wir, dass ein Wert vorhanden ist und
