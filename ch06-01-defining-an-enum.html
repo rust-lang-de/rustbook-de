@@ -308,10 +308,10 @@ let loopback = IpAddr::V6(String::from("::1"));
 <span class="boring">}</span></code></pre>
 <p>Wir hängen die Daten direkt an jede Variante der Aufzählung an, so dass keine
 zusätzliche Struktur erforderlich ist. Hier ist es auch einfacher, ein weiteres
-Detail der Funktionsweise von Aufzählungen zu betrachten: Der Name jeder
-Aufzählungs-Variante, die wir definieren, wird auch zu einer Funktion, die eine
-Instanz der Aufzählung konstruiert. Das heißt, <code>IpAddr::V4()</code> ist ein
-Funktionsaufruf der ein <code>String</code>-Argument entgegennimmt und eine Instanz des
+Detail der Funktionsweise von Aufzählungen zu betrachten: Jede
+Aufzählungsvariante definiert einen Konstruktor für die Aufzählung. In diesem
+Beispiel sind beide Konstruktoren Funktionen. Das heißt, dass <code>IpAddr::V4</code>
+ein <code>String</code>-Argument entgegennimmt und eine Instanz des
 Typs <code>IpAddr</code> zurückgibt. Diese Konstruktorfunktion wird automatisch definiert
 als Ergebnis der Definition der Aufzählung.</p>
 <p>Es gibt noch einen weiteren Vorteil, eine Aufzählung anstelle einer Struktur zu
@@ -389,7 +389,7 @@ zur Definition verschiedener Arten von Strukturdefinitionen, außer dass die
 Aufzählung nicht das Schlüsselwort <code>struct</code> verwendet und alle Varianten unter
 dem Typ <code>Message</code> zusammengefasst sind. Die folgenden Strukturen könnten die
 gleichen Daten aufnehmen wie die vorhergehenden Aufzählungsvarianten:</p>
-<pre class="playground"><code class="language-rust edition2024">struct QuitMessage; // leere Struktur
+<pre class="playground"><code class="language-rust edition2024">struct QuitMessage; // Einheitsstruktur
 struct MoveMessage {
     x: i32,
     y: i32,
@@ -401,7 +401,7 @@ struct ChangeColorMessage(i32, i32, i32); // Tupelstruktur
 <p>Aber wenn wir die verschiedenen Strukturen verwenden würden, die jeweils ein
 eigener Typ sind, könnten wir nicht so einfach eine Funktion definieren, die
 eine dieser Nachrichtenarten entgegennimmt, wie wir es mit der in Listing 6-2
-definierten Aufzählung <code>Message</code> gemacht haben, bei der es sich um einen
+definierten Aufzählung <code>Message</code> tun könnten, bei der es sich um einen
 einzigen Typ handelt.</p>
 <p>Es gibt noch eine weitere Ähnlichkeit zwischen Aufzählungen und Strukturen: So
 wie wir Methoden für Strukturen mit <code>impl</code> definieren können, können wir auch
@@ -426,8 +426,8 @@ wir für unsere Aufzählung <code>Message</code> definieren könnten:</p>
 <span class="boring">}</span></code></pre>
 <p>Der Methodenrumpf würde <code>self</code> verwenden, um den Wert zu erhalten, für den die
 Methode aufgerufen wurde. In diesem Beispiel haben wir eine Variable <code>m</code> mit dem
-Wert <code>Message::Write(String::from("hallo"))</code> angelegt. Genau diesen Wert wird
-<code>self</code> im Rumpf der Methode <code>call</code> haben, wenn <code>m.call()</code> ausgeführt wird.</p>
+Wert <code>Message::Write(String::from("hallo"))</code> angelegt. Auf genau diesen Wert
+verweist <code>self</code> im Rumpf der Methode <code>call</code>, wenn <code>m.call()</code> ausgeführt wird.</p>
 <p>Sehen wir uns eine weitere Aufzählung in der Standardbibliothek an, die sehr
 verbreitet und hilfreich ist: <code>Option</code></p>
 <h3 id="die-aufzählung-option"><a class="header" href="#die-aufzählung-option">Die Aufzählung <code>Option</code></a></h3>
@@ -502,14 +502,14 @@ let absent_number: Option&lt;i32&gt; = None;
 <p>Der Typ von <code>some_number</code> ist <code>Option&lt;i32&gt;</code>. Der Typ von <code>some_char</code> ist
 <code>Option&lt;char&gt;</code>, was ein anderer Typ ist. Rust kann diese Typen ableiten, weil
 wir einen Wert innerhalb der <code>Some</code>-Variante angegeben haben. Für
-<code>absent_number</code> verlangt Rust den gesamten Typ <code>Option</code> zu annotieren: Der
-Compiler kann den Typ, den die entsprechende <code>Some</code>-Variante haben wird, nicht
-ableiten, wenn sie nur einen <code>None</code>-Wert enthält. Hier sagen wir Rust, dass
+<code>absent_number</code> verlangt Rust, den gesamten Typ <code>Option</code> zu annotieren: Der
+Compiler kann den Typ, den die entsprechende <code>Some</code>-Variante enthalten wird,
+nicht allein anhand eines <code>None</code>-Wertes ableiten. Hier sagen wir Rust, dass
 <code>absent_number</code> vom Typ <code>Option&lt;i32&gt;</code> sein soll.</p>
 <p>Wenn wir einen Wert <code>Some</code> haben, wissen wir, dass ein Wert vorhanden ist und
 der Wert innerhalb von <code>Some</code> gehalten wird. Wenn wir einen Wert <code>None</code> haben,
 bedeutet das in gewisser Weise dasselbe wie Null: Wir haben keinen gültigen
-Wert. Warum ist nun besser <code>Option&lt;T&gt;</code> anstelle von Null zu verwenden?</p>
+Wert. Warum ist nun besser, <code>Option&lt;T&gt;</code> anstelle von Null zu verwenden?</p>
 <p>Kurz gesagt, weil <code>Option&lt;T&gt;</code> und <code>T</code> (wobei <code>T</code> ein beliebiger Typ sein kann)
 unterschiedliche Typen sind, erlaubt es der Compiler nicht, <code>Option&lt;T&gt;</code> so zu
 verwenden, als ob es definitiv ein gültiger Wert wäre. Beispielsweise lässt sich

@@ -178,7 +178,7 @@ durchlaufen die Werte die Muster in einem <code>match</code>-Ausdruck und beim e
 werden soll.</p>
 <p>Apropos Münzen, nehmen wir sie als Beispiel für die Verwendung von <code>match</code>! Wir
 können eine Funktion schreiben, die eine unbekannte US-Münze nimmt und, ähnlich
-wie die Zählmaschine, bestimmt, um welche Münze es sich handelt und ihren Wert
+wie die Zählmaschine, bestimmt, um welche Münze es sich handelt, und ihren Wert
 in Cent zurückgibt, wie in Listing 6-3 gezeigt.</p>
 <pre class="playground"><code class="language-rust edition2024">enum Coin {
     Penny,
@@ -226,7 +226,7 @@ kurz ist, so wie in Listing 6-3, wo jeder Zweig nur einen Wert zurückgibt.
 Wenn du mehrere Codezeilen in einem Zweig ausführen möchtest, musst du
 geschweifte Klammern verwenden, und das Komma nach dem Zweig ist dann optional.
 Zum Beispiel gibt der folgende Code jedes Mal „Glückspfennig!“ aus, wenn die
-Methode mit <code>Coin::Penny</code> aufgerufen wird, er gibt aber immer noch den letzten
+Funktion mit <code>Coin::Penny</code> aufgerufen wird, er gibt aber immer noch den letzten
 Wert <code>1</code> des Blocks zurück:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">enum Coin {
 </span><span class="boring">    Penny,
@@ -259,7 +259,8 @@ andere Münze hatte ein Staaten-spezifisches Aussehen, sodass nur 25-Cent-Münze
 diese zusätzliche Eigenschaft haben. Wir können diese Information in unserer
 Aufzählung unterbringen, indem wir die Variante <code>Quarter</code> so ändern, dass sie
 einen <code>UsState</code>-Wert enthält, wie in Listing 6-4 umgesetzt.</p>
-<pre class="playground"><code class="language-rust edition2024">enum UsState {
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)] // Damit wir uns den Bundesstaat gleich anschauen können
+enum UsState {
     Alabama,
     Alaska,
     // --abschneiden--
@@ -277,11 +278,11 @@ enum Coin {
 <code>Quarter</code> zusätzlich einen <code>UsState</code>-Wert enthält</span></p>
 <p>Stellen wir uns vor, dass ein Freund versucht, 25-Cent-Münzen aller 50
 Staaten zu sammeln. Während wir unser Kleingeld nach Münzsorten sortieren,
-geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass es unser
-Freund in seine Sammlung aufnehmen kann, falls er es nicht hat. Im
+geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass unser
+Freund sie in seine Sammlung aufnehmen kann, falls er sie nicht hat. Im
 <code>match</code>-Ausdruck für diesen Code fügen wir zum Muster der Variante
 <code>Coin::Quarter</code> eine Variable <code>state</code> hinzu. Wenn der Zweig für <code>Coin::Quarter</code>
-passt, wird die Variable <code>state</code> an den Wert der Eigenschaft der 25-Cent-Münze
+passt, wird die Variable <code>state</code> an den Wert für den Bundesstaat dieser 25-Cent-Münze
 gebunden. Dann können wir <code>state</code> im Code für diesen Zweig etwa so verwenden:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">enum UsState {
@@ -317,7 +318,7 @@ hätte <code>coin</code> den Wert <code>Coin::Quarter(UsState::Alaska)</code>. G
 mit jedem der <code>match</code>-Zweige ab, passt keiner von ihnen, bis wir
 <code>Coin::Quarter(state)</code> erreichen. An diesem Punkt wird <code>state</code> an den Wert
 <code>UsState::Alaska</code> gebunden. Wir können dann diese Bindung im
-<code>println!</code>-Ausdruck verwenden und so den inneren Zustandswert aus der
+<code>println!</code>-Ausdruck verwenden und so den inneren <code>UsState</code>-Wert aus der
 <code>Coin</code>-Aufzählungsvariante für <code>Quarter</code> herausholen.</p>
 <h3 id="das-muster-optiont-match"><a class="header" href="#das-muster-optiont-match">Das Muster <code>Option&lt;T&gt;</code> <code>match</code></a></h3>
 <p>Im vorigen Abschnitt wollten wir den inneren <code>T</code>-Wert aus dem Fall <code>Some</code>
@@ -389,7 +390,7 @@ ersten Zweig:</p>
 </span><span class="boring">let five = Some(5);
 </span><span class="boring">let six = plus_one(five);
 </span><span class="boring">let none = plus_one(None);</span></code></pre>
-<p>Er passt! Es gibt keinen Wert zum Hinzufügen, also stoppt das Programm und gibt
+<p>Er passt! Es gibt keinen Wert, zu dem wir 1 addieren können, also gibt <code>plus_one</code>
 den Wert <code>None</code> auf der rechten Seite von <code>=&gt;</code> zurück. Da der erste Zweig
 passt, werden keine anderen Zweige abgeglichen.</p>
 <p>Die Kombination von <code>match</code> und Aufzählungen ist in vielen Situationen nützlich.
@@ -416,8 +417,8 @@ kompilieren lässt:</p>
 </span><span class="boring">let none = plus_one(None);
 </span><span class="boring">}</span></code></pre>
 <p>Wir haben den Fall <code>None</code> nicht behandelt, daher wird dieser Code einen Fehler
-verursachen. Glücklicherweise ist es ein Fehler, von dem Rust weiß, wie er
-zu lösen ist. Wenn wir versuchen, diesen Code zu kompilieren, werden wir
+verursachen. Glücklicherweise ist es ein Fehler, den Rust abzufangen weiß.
+Wenn wir versuchen, diesen Code zu kompilieren, werden wir
 diese Fehlermeldung bekommen:</p>
 <pre><code class="language-console">$ cargo run
    Compiling enums v0.1.0 (file:///projects/enums)
@@ -453,7 +454,7 @@ unmöglich.</p>
 <p>Mit Aufzählungen können wir auch spezielle Aktionen für ausgewählte Werte
 durchführen und für alle anderen Werte eine Standardaktion. Stell dir vor, wir
 implementieren ein Spiel, bei dem ein Spieler bei einem Würfelwurf von 3 einen
-schicken Hut bekommt anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
+schicken Hut bekommt, anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
 dein Spieler einen schicken Hut. Bei allen anderen Werten zieht der Spieler die
 entsprechende Anzahl an Feldern auf dem Spielfeld. Hier ist ein <code>match</code>, das
 diese Logik implementiert, wobei das Ergebnis des Würfelwurfs anstelle eines
@@ -480,7 +481,7 @@ Variable, die wir als <code>other</code> bezeichnet haben. Der Code, der für de
 <code>move_player</code> übergibt.</p>
 <p>Dieser Code lässt sich kompilieren, auch wenn wir nicht alle möglichen Werte
 aufgelistet haben, die ein <code>u8</code> haben kann, weil das letzte Muster zu allen
-nicht explizit aufgeführten Werte passt. Dieses Auffangmuster (catch-all
+nicht explizit aufgeführten Werten passt. Dieses Auffangmuster (catch-all
 pattern) erfüllt die Anforderung, dass <code>match</code> vollständig sein muss. Beachte,
 dass wir den Auffangzweig an letzter Stelle angeben müssen, da die Muster der
 Reihe nach ausgewertet werden. Wenn wir den Auffangzweig früher einfügen
@@ -513,7 +514,7 @@ ausdrücklich alle anderen Werte im letzten Zweig ignorieren; wir haben nichts
 vergessen.</p>
 <p>Zum Schluss ändern wir die Spielregeln noch einmal, sodass bei einem Zug nichts
 anderes passiert, wenn etwas anderes als eine 3 oder eine 7 gewürfelt wird. Wir
-können das ausdrücken, indem wir den Einheitswert (den leeren Tupel-Typ, den
+können das ausdrücken, indem wir den Einheitswert (das leere Tupel, das
 wir im Abschnitt <a href="ch03-02-data-types.html#der-tupel-typ">„Der Tupel-Typ“</a> erwähnt haben) als Code im <code>_</code>-Zweig
 angeben:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]

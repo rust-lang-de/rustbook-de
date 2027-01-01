@@ -5837,7 +5837,7 @@ kodieren kann. Als Nächstes werden wir eine besonders nützliche Aufzählung
 untersuchen, die <code>Option</code> genannt wird und zum Ausdruck bringt, dass ein Wert
 entweder etwas oder nichts sein kann. Dann sehen wir uns an, wie man mit Pattern
 Matching (Musterabgleich) im Ausdruck <code>match</code> auf einfache Weise
-unterschiedlichen Code für verschiedene Werte einer Aufzählung auszuführen kann.
+unterschiedlichen Code für verschiedene Werte einer Aufzählung ausführen kann.
 Schließlich werden wir uns mit dem Konstrukt <code>if let</code> befassen, einem weiteren
 bequemen und prägnanten Idiom, um mit Aufzählungen in deinem Code umzugehen.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -5989,10 +5989,10 @@ let loopback = IpAddr::V6(String::from("::1"));
 <span class="boring">}</span></code></pre>
 <p>Wir hängen die Daten direkt an jede Variante der Aufzählung an, so dass keine
 zusätzliche Struktur erforderlich ist. Hier ist es auch einfacher, ein weiteres
-Detail der Funktionsweise von Aufzählungen zu betrachten: Der Name jeder
-Aufzählungs-Variante, die wir definieren, wird auch zu einer Funktion, die eine
-Instanz der Aufzählung konstruiert. Das heißt, <code>IpAddr::V4()</code> ist ein
-Funktionsaufruf der ein <code>String</code>-Argument entgegennimmt und eine Instanz des
+Detail der Funktionsweise von Aufzählungen zu betrachten: Jede
+Aufzählungsvariante definiert einen Konstruktor für die Aufzählung. In diesem
+Beispiel sind beide Konstruktoren Funktionen. Das heißt, dass <code>IpAddr::V4</code>
+ein <code>String</code>-Argument entgegennimmt und eine Instanz des
 Typs <code>IpAddr</code> zurückgibt. Diese Konstruktorfunktion wird automatisch definiert
 als Ergebnis der Definition der Aufzählung.</p>
 <p>Es gibt noch einen weiteren Vorteil, eine Aufzählung anstelle einer Struktur zu
@@ -6070,7 +6070,7 @@ zur Definition verschiedener Arten von Strukturdefinitionen, außer dass die
 Aufzählung nicht das Schlüsselwort <code>struct</code> verwendet und alle Varianten unter
 dem Typ <code>Message</code> zusammengefasst sind. Die folgenden Strukturen könnten die
 gleichen Daten aufnehmen wie die vorhergehenden Aufzählungsvarianten:</p>
-<pre class="playground"><code class="language-rust edition2024">struct QuitMessage; // leere Struktur
+<pre class="playground"><code class="language-rust edition2024">struct QuitMessage; // Einheitsstruktur
 struct MoveMessage {
     x: i32,
     y: i32,
@@ -6082,7 +6082,7 @@ struct ChangeColorMessage(i32, i32, i32); // Tupelstruktur
 <p>Aber wenn wir die verschiedenen Strukturen verwenden würden, die jeweils ein
 eigener Typ sind, könnten wir nicht so einfach eine Funktion definieren, die
 eine dieser Nachrichtenarten entgegennimmt, wie wir es mit der in Listing 6-2
-definierten Aufzählung <code>Message</code> gemacht haben, bei der es sich um einen
+definierten Aufzählung <code>Message</code> tun könnten, bei der es sich um einen
 einzigen Typ handelt.</p>
 <p>Es gibt noch eine weitere Ähnlichkeit zwischen Aufzählungen und Strukturen: So
 wie wir Methoden für Strukturen mit <code>impl</code> definieren können, können wir auch
@@ -6107,8 +6107,8 @@ wir für unsere Aufzählung <code>Message</code> definieren könnten:</p>
 <span class="boring">}</span></code></pre>
 <p>Der Methodenrumpf würde <code>self</code> verwenden, um den Wert zu erhalten, für den die
 Methode aufgerufen wurde. In diesem Beispiel haben wir eine Variable <code>m</code> mit dem
-Wert <code>Message::Write(String::from("hallo"))</code> angelegt. Genau diesen Wert wird
-<code>self</code> im Rumpf der Methode <code>call</code> haben, wenn <code>m.call()</code> ausgeführt wird.</p>
+Wert <code>Message::Write(String::from("hallo"))</code> angelegt. Auf genau diesen Wert
+verweist <code>self</code> im Rumpf der Methode <code>call</code>, wenn <code>m.call()</code> ausgeführt wird.</p>
 <p>Sehen wir uns eine weitere Aufzählung in der Standardbibliothek an, die sehr
 verbreitet und hilfreich ist: <code>Option</code></p>
 <h3 id="die-aufzählung-option"><a class="header" href="#die-aufzählung-option">Die Aufzählung <code>Option</code></a></h3>
@@ -6183,14 +6183,14 @@ let absent_number: Option&lt;i32&gt; = None;
 <p>Der Typ von <code>some_number</code> ist <code>Option&lt;i32&gt;</code>. Der Typ von <code>some_char</code> ist
 <code>Option&lt;char&gt;</code>, was ein anderer Typ ist. Rust kann diese Typen ableiten, weil
 wir einen Wert innerhalb der <code>Some</code>-Variante angegeben haben. Für
-<code>absent_number</code> verlangt Rust den gesamten Typ <code>Option</code> zu annotieren: Der
-Compiler kann den Typ, den die entsprechende <code>Some</code>-Variante haben wird, nicht
-ableiten, wenn sie nur einen <code>None</code>-Wert enthält. Hier sagen wir Rust, dass
+<code>absent_number</code> verlangt Rust, den gesamten Typ <code>Option</code> zu annotieren: Der
+Compiler kann den Typ, den die entsprechende <code>Some</code>-Variante enthalten wird,
+nicht allein anhand eines <code>None</code>-Wertes ableiten. Hier sagen wir Rust, dass
 <code>absent_number</code> vom Typ <code>Option&lt;i32&gt;</code> sein soll.</p>
 <p>Wenn wir einen Wert <code>Some</code> haben, wissen wir, dass ein Wert vorhanden ist und
 der Wert innerhalb von <code>Some</code> gehalten wird. Wenn wir einen Wert <code>None</code> haben,
 bedeutet das in gewisser Weise dasselbe wie Null: Wir haben keinen gültigen
-Wert. Warum ist nun besser <code>Option&lt;T&gt;</code> anstelle von Null zu verwenden?</p>
+Wert. Warum ist nun besser, <code>Option&lt;T&gt;</code> anstelle von Null zu verwenden?</p>
 <p>Kurz gesagt, weil <code>Option&lt;T&gt;</code> und <code>T</code> (wobei <code>T</code> ein beliebiger Typ sein kann)
 unterschiedliche Typen sind, erlaubt es der Compiler nicht, <code>Option&lt;T&gt;</code> so zu
 verwenden, als ob es definitiv ein gültiger Wert wäre. Beispielsweise lässt sich
@@ -6275,7 +6275,7 @@ durchlaufen die Werte die Muster in einem <code>match</code>-Ausdruck und beim e
 werden soll.</p>
 <p>Apropos Münzen, nehmen wir sie als Beispiel für die Verwendung von <code>match</code>! Wir
 können eine Funktion schreiben, die eine unbekannte US-Münze nimmt und, ähnlich
-wie die Zählmaschine, bestimmt, um welche Münze es sich handelt und ihren Wert
+wie die Zählmaschine, bestimmt, um welche Münze es sich handelt, und ihren Wert
 in Cent zurückgibt, wie in Listing 6-3 gezeigt.</p>
 <pre class="playground"><code class="language-rust edition2024">enum Coin {
     Penny,
@@ -6323,7 +6323,7 @@ kurz ist, so wie in Listing 6-3, wo jeder Zweig nur einen Wert zurückgibt.
 Wenn du mehrere Codezeilen in einem Zweig ausführen möchtest, musst du
 geschweifte Klammern verwenden, und das Komma nach dem Zweig ist dann optional.
 Zum Beispiel gibt der folgende Code jedes Mal „Glückspfennig!“ aus, wenn die
-Methode mit <code>Coin::Penny</code> aufgerufen wird, er gibt aber immer noch den letzten
+Funktion mit <code>Coin::Penny</code> aufgerufen wird, er gibt aber immer noch den letzten
 Wert <code>1</code> des Blocks zurück:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">enum Coin {
 </span><span class="boring">    Penny,
@@ -6356,7 +6356,8 @@ andere Münze hatte ein Staaten-spezifisches Aussehen, sodass nur 25-Cent-Münze
 diese zusätzliche Eigenschaft haben. Wir können diese Information in unserer
 Aufzählung unterbringen, indem wir die Variante <code>Quarter</code> so ändern, dass sie
 einen <code>UsState</code>-Wert enthält, wie in Listing 6-4 umgesetzt.</p>
-<pre class="playground"><code class="language-rust edition2024">enum UsState {
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)] // Damit wir uns den Bundesstaat gleich anschauen können
+enum UsState {
     Alabama,
     Alaska,
     // --abschneiden--
@@ -6374,11 +6375,11 @@ enum Coin {
 <code>Quarter</code> zusätzlich einen <code>UsState</code>-Wert enthält</span></p>
 <p>Stellen wir uns vor, dass ein Freund versucht, 25-Cent-Münzen aller 50
 Staaten zu sammeln. Während wir unser Kleingeld nach Münzsorten sortieren,
-geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass es unser
-Freund in seine Sammlung aufnehmen kann, falls er es nicht hat. Im
+geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass unser
+Freund sie in seine Sammlung aufnehmen kann, falls er sie nicht hat. Im
 <code>match</code>-Ausdruck für diesen Code fügen wir zum Muster der Variante
 <code>Coin::Quarter</code> eine Variable <code>state</code> hinzu. Wenn der Zweig für <code>Coin::Quarter</code>
-passt, wird die Variable <code>state</code> an den Wert der Eigenschaft der 25-Cent-Münze
+passt, wird die Variable <code>state</code> an den Wert für den Bundesstaat dieser 25-Cent-Münze
 gebunden. Dann können wir <code>state</code> im Code für diesen Zweig etwa so verwenden:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">enum UsState {
@@ -6414,7 +6415,7 @@ hätte <code>coin</code> den Wert <code>Coin::Quarter(UsState::Alaska)</code>. G
 mit jedem der <code>match</code>-Zweige ab, passt keiner von ihnen, bis wir
 <code>Coin::Quarter(state)</code> erreichen. An diesem Punkt wird <code>state</code> an den Wert
 <code>UsState::Alaska</code> gebunden. Wir können dann diese Bindung im
-<code>println!</code>-Ausdruck verwenden und so den inneren Zustandswert aus der
+<code>println!</code>-Ausdruck verwenden und so den inneren <code>UsState</code>-Wert aus der
 <code>Coin</code>-Aufzählungsvariante für <code>Quarter</code> herausholen.</p>
 <h3 id="das-muster-optiont-match"><a class="header" href="#das-muster-optiont-match">Das Muster <code>Option&lt;T&gt;</code> <code>match</code></a></h3>
 <p>Im vorigen Abschnitt wollten wir den inneren <code>T</code>-Wert aus dem Fall <code>Some</code>
@@ -6486,7 +6487,7 @@ ersten Zweig:</p>
 </span><span class="boring">let five = Some(5);
 </span><span class="boring">let six = plus_one(five);
 </span><span class="boring">let none = plus_one(None);</span></code></pre>
-<p>Er passt! Es gibt keinen Wert zum Hinzufügen, also stoppt das Programm und gibt
+<p>Er passt! Es gibt keinen Wert, zu dem wir 1 addieren können, also gibt <code>plus_one</code>
 den Wert <code>None</code> auf der rechten Seite von <code>=&gt;</code> zurück. Da der erste Zweig
 passt, werden keine anderen Zweige abgeglichen.</p>
 <p>Die Kombination von <code>match</code> und Aufzählungen ist in vielen Situationen nützlich.
@@ -6513,8 +6514,8 @@ kompilieren lässt:</p>
 </span><span class="boring">let none = plus_one(None);
 </span><span class="boring">}</span></code></pre>
 <p>Wir haben den Fall <code>None</code> nicht behandelt, daher wird dieser Code einen Fehler
-verursachen. Glücklicherweise ist es ein Fehler, von dem Rust weiß, wie er
-zu lösen ist. Wenn wir versuchen, diesen Code zu kompilieren, werden wir
+verursachen. Glücklicherweise ist es ein Fehler, den Rust abzufangen weiß.
+Wenn wir versuchen, diesen Code zu kompilieren, werden wir
 diese Fehlermeldung bekommen:</p>
 <pre><code class="language-console">$ cargo run
    Compiling enums v0.1.0 (file:///projects/enums)
@@ -6550,7 +6551,7 @@ unmöglich.</p>
 <p>Mit Aufzählungen können wir auch spezielle Aktionen für ausgewählte Werte
 durchführen und für alle anderen Werte eine Standardaktion. Stell dir vor, wir
 implementieren ein Spiel, bei dem ein Spieler bei einem Würfelwurf von 3 einen
-schicken Hut bekommt anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
+schicken Hut bekommt, anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
 dein Spieler einen schicken Hut. Bei allen anderen Werten zieht der Spieler die
 entsprechende Anzahl an Feldern auf dem Spielfeld. Hier ist ein <code>match</code>, das
 diese Logik implementiert, wobei das Ergebnis des Würfelwurfs anstelle eines
@@ -6577,7 +6578,7 @@ Variable, die wir als <code>other</code> bezeichnet haben. Der Code, der für de
 <code>move_player</code> übergibt.</p>
 <p>Dieser Code lässt sich kompilieren, auch wenn wir nicht alle möglichen Werte
 aufgelistet haben, die ein <code>u8</code> haben kann, weil das letzte Muster zu allen
-nicht explizit aufgeführten Werte passt. Dieses Auffangmuster (catch-all
+nicht explizit aufgeführten Werten passt. Dieses Auffangmuster (catch-all
 pattern) erfüllt die Anforderung, dass <code>match</code> vollständig sein muss. Beachte,
 dass wir den Auffangzweig an letzter Stelle angeben müssen, da die Muster der
 Reihe nach ausgewertet werden. Wenn wir den Auffangzweig früher einfügen
@@ -6610,7 +6611,7 @@ ausdrücklich alle anderen Werte im letzten Zweig ignorieren; wir haben nichts
 vergessen.</p>
 <p>Zum Schluss ändern wir die Spielregeln noch einmal, sodass bei einem Zug nichts
 anderes passiert, wenn etwas anderes als eine 3 oder eine 7 gewürfelt wird. Wir
-können das ausdrücken, indem wir den Einheitswert (den leeren Tupel-Typ, den
+können das ausdrücken, indem wir den Einheitswert (das leere Tupel, das
 wir im Abschnitt <a href="#der-tupel-typ">„Der Tupel-Typ“</a> erwähnt haben) als Code im <code>_</code>-Zweig
 angeben:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
@@ -6638,7 +6639,7 @@ etwas wortreich ist.</p>
 <p>Mit der Syntax <code>if let</code> kannst du <code>if</code> und <code>let</code> in einer weniger wortreichen
 Weise kombinieren, um mit Werten umzugehen, die einem Muster entsprechen,
 während der Rest ignoriert wird. Betrachte das Programm in Listing 6-6, das
-auf einen <code>Option&lt;u8&gt;</code>-Wert in der Variable <code>config_max</code> passt, aber nur dann
+einen <code>Option&lt;u8&gt;</code>-Wert in der Variable <code>config_max</code> abgleicht, aber nur dann
 Code ausführen soll, wenn der Wert die <code>Some</code>-Variante ist.</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -6685,7 +6686,7 @@ ausführt und alle anderen Werte ignoriert.</p>
 gehört, ist der gleiche wie der Code-Block, der zum <code>_</code>-Zweig im
 <code>match</code>-Ausdruck gehören würde. Erinnere dich an die Aufzählung <code>Coin</code> in
 Listing 6-4, wo die Variante <code>Quarter</code> auch einen <code>UsState</code>-Wert enthielt.
-Wenn wir alle Nicht-25-Cent-Münzen zählen wollten, während wir die Eigenschaft
+Wenn wir alle Nicht-25-Cent-Münzen zählen wollten, während wir den Bundesstaat
 der 25-Cent-Münzen ausgeben, könnten wir das mit einem <code>match</code>-Ausdruck wie
 diesem tun:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
@@ -6738,7 +6739,7 @@ diesem tun:</p>
 <p>Ein gängiges Muster besteht darin, eine Berechnung durchzuführen, wenn ein Wert
 vorhanden ist, und andernfalls einen Standardwert zurückzugeben. Um bei unserem
 Beispiel der Münzen mit einem <code>UsState</code>-Wert zu bleiben: Wenn wir etwas
-Lustiges sagen wollten, je nachdem, wie alt der Zustand des Vierteldollars ist,
+Lustiges sagen wollten, je nachdem, wie alt der Bundesstaat auf dem Vierteldollar ist,
 könnten wir eine Methode für <code>UsState</code> einführen, um das Alter eines
 Bundesstaates zu prüfen, etwa so:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
@@ -6785,7 +6786,7 @@ Bundesstaates zu prüfen, etwa so:</p>
 <p>Dann könnten wir <code>if let</code> verwenden, um die Art der Münze zu bestimmen, und
 eine Variable <code>state</code> in den Rumpf der Bedingung einfügen, wie in Listing
 6-7.</p>
-<p>Dateiname: src/main.rs</p>
+<p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)] // so we can inspect the state in a minute
 </span><span class="boring">enum UsState {
 </span><span class="boring">    Alabama,
@@ -6835,7 +6836,7 @@ ist, könnte es schwierig sein, genau zu verfolgen, wie die Verzweigungen der
 obersten Ebene zusammenhängen. Wir könnten uns auch die Tatsache zunutze
 machen, dass Ausdrücke einen Wert erzeugen, um entweder <code>state</code> aus der <code>if let</code>-Anweisung zu setzen oder um früh zurückzukehren, wie in Listing 6-8.
 (Ähnliches könnte man auch mit einem <code>match</code> machen.)</p>
-<p>Dateiname: src/main.rs</p>
+<p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">enum UsState {
 </span><span class="boring">    Alabama,
@@ -6887,10 +6888,10 @@ setzen oder frühzeitig zurückzukehren.</span></p>
 auf der rechten Seite, sehr ähnlich zu <code>if let</code>, aber sie hat keinen
 <code>if</code>-Zweig, nur einen <code>else</code>-Zweig. Wenn das Muster passt, wird der Wert des
 Musters im äußeren Gültigkeitsbereich gebunden. Wenn das Muster <em>nicht</em> passt,
-wird das Programm im <code>else</code>-Zweig fortgesetzt, der die Funktion beendet.</p>
+wird das Programm im <code>else</code>-Zweig fortgesetzt, der hier die Funktion beendet.</p>
 <p>In Listing 6-9 kannst du sehen, wie Listing 6-8 aussieht, wenn du
 <code>let...else</code> anstelle von <code>if let</code> verwendest.</p>
-<p>Dateiname: src/main.rs</p>
+<p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">enum UsState {
 </span><span class="boring">    Alabama,

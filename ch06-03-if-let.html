@@ -165,7 +165,7 @@
 <p>Mit der Syntax <code>if let</code> kannst du <code>if</code> und <code>let</code> in einer weniger wortreichen
 Weise kombinieren, um mit Werten umzugehen, die einem Muster entsprechen,
 während der Rest ignoriert wird. Betrachte das Programm in Listing 6-6, das
-auf einen <code>Option&lt;u8&gt;</code>-Wert in der Variable <code>config_max</code> passt, aber nur dann
+einen <code>Option&lt;u8&gt;</code>-Wert in der Variable <code>config_max</code> abgleicht, aber nur dann
 Code ausführen soll, wenn der Wert die <code>Some</code>-Variante ist.</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -212,7 +212,7 @@ ausführt und alle anderen Werte ignoriert.</p>
 gehört, ist der gleiche wie der Code-Block, der zum <code>_</code>-Zweig im
 <code>match</code>-Ausdruck gehören würde. Erinnere dich an die Aufzählung <code>Coin</code> in
 Listing 6-4, wo die Variante <code>Quarter</code> auch einen <code>UsState</code>-Wert enthielt.
-Wenn wir alle Nicht-25-Cent-Münzen zählen wollten, während wir die Eigenschaft
+Wenn wir alle Nicht-25-Cent-Münzen zählen wollten, während wir den Bundesstaat
 der 25-Cent-Münzen ausgeben, könnten wir das mit einem <code>match</code>-Ausdruck wie
 diesem tun:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
@@ -265,7 +265,7 @@ diesem tun:</p>
 <p>Ein gängiges Muster besteht darin, eine Berechnung durchzuführen, wenn ein Wert
 vorhanden ist, und andernfalls einen Standardwert zurückzugeben. Um bei unserem
 Beispiel der Münzen mit einem <code>UsState</code>-Wert zu bleiben: Wenn wir etwas
-Lustiges sagen wollten, je nachdem, wie alt der Zustand des Vierteldollars ist,
+Lustiges sagen wollten, je nachdem, wie alt der Bundesstaat auf dem Vierteldollar ist,
 könnten wir eine Methode für <code>UsState</code> einführen, um das Alter eines
 Bundesstaates zu prüfen, etwa so:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
@@ -312,7 +312,7 @@ Bundesstaates zu prüfen, etwa so:</p>
 <p>Dann könnten wir <code>if let</code> verwenden, um die Art der Münze zu bestimmen, und
 eine Variable <code>state</code> in den Rumpf der Bedingung einfügen, wie in Listing
 6-7.</p>
-<p>Dateiname: src/main.rs</p>
+<p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)] // so we can inspect the state in a minute
 </span><span class="boring">enum UsState {
 </span><span class="boring">    Alabama,
@@ -362,7 +362,7 @@ ist, könnte es schwierig sein, genau zu verfolgen, wie die Verzweigungen der
 obersten Ebene zusammenhängen. Wir könnten uns auch die Tatsache zunutze
 machen, dass Ausdrücke einen Wert erzeugen, um entweder <code>state</code> aus der <code>if let</code>-Anweisung zu setzen oder um früh zurückzukehren, wie in Listing 6-8.
 (Ähnliches könnte man auch mit einem <code>match</code> machen.)</p>
-<p>Dateiname: src/main.rs</p>
+<p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">enum UsState {
 </span><span class="boring">    Alabama,
@@ -414,10 +414,10 @@ setzen oder frühzeitig zurückzukehren.</span></p>
 auf der rechten Seite, sehr ähnlich zu <code>if let</code>, aber sie hat keinen
 <code>if</code>-Zweig, nur einen <code>else</code>-Zweig. Wenn das Muster passt, wird der Wert des
 Musters im äußeren Gültigkeitsbereich gebunden. Wenn das Muster <em>nicht</em> passt,
-wird das Programm im <code>else</code>-Zweig fortgesetzt, der die Funktion beendet.</p>
+wird das Programm im <code>else</code>-Zweig fortgesetzt, der hier die Funktion beendet.</p>
 <p>In Listing 6-9 kannst du sehen, wie Listing 6-8 aussieht, wenn du
 <code>let...else</code> anstelle von <code>if let</code> verwendest.</p>
-<p>Dateiname: src/main.rs</p>
+<p><span class="filename">Dateiname: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
 </span><span class="boring">enum UsState {
 </span><span class="boring">    Alabama,
