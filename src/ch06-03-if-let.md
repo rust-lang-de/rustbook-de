@@ -3,7 +3,7 @@
 Mit der Syntax `if let` kannst du `if` und `let` in einer weniger wortreichen
 Weise kombinieren, um mit Werten umzugehen, die einem Muster entsprechen,
 während der Rest ignoriert wird. Betrachte das Programm in Listing 6-6, das
-auf einen `Option<u8>`-Wert in der Variable `config_max` passt, aber nur dann
+einen `Option<u8>`-Wert in der Variable `config_max` abgleicht, aber nur dann
 Code ausführen soll, wenn der Wert die `Some`-Variante ist.
 
 ```rust
@@ -57,7 +57,7 @@ Wir können ein `else` an ein `if let` anhängen. Der Code-Block, der zum `else`
 gehört, ist der gleiche wie der Code-Block, der zum `_`-Zweig im
 `match`-Ausdruck gehören würde. Erinnere dich an die Aufzählung `Coin` in
 Listing 6-4, wo die Variante `Quarter` auch einen `UsState`-Wert enthielt.
-Wenn wir alle Nicht-25-Cent-Münzen zählen wollten, während wir die Eigenschaft
+Wenn wir alle Nicht-25-Cent-Münzen zählen wollten, während wir den Bundesstaat
 der 25-Cent-Münzen ausgeben, könnten wir das mit einem `match`-Ausdruck wie
 diesem tun:
 
@@ -119,7 +119,7 @@ Oder wir könnten einen Ausdruck mit `if let` und `else` wie diesen verwenden:
 Ein gängiges Muster besteht darin, eine Berechnung durchzuführen, wenn ein Wert
 vorhanden ist, und andernfalls einen Standardwert zurückzugeben. Um bei unserem
 Beispiel der Münzen mit einem `UsState`-Wert zu bleiben: Wenn wir etwas
-Lustiges sagen wollten, je nachdem, wie alt der Zustand des Vierteldollars ist,
+Lustiges sagen wollten, je nachdem, wie alt der Bundesstaat auf dem Vierteldollar ist,
 könnten wir eine Methode für `UsState` einführen, um das Alter eines
 Bundesstaates zu prüfen, etwa so:
 
@@ -171,7 +171,7 @@ Dann könnten wir `if let` verwenden, um die Art der Münze zu bestimmen, und
 eine Variable `state` in den Rumpf der Bedingung einfügen, wie in Listing
 6-7.
 
-Dateiname: src/main.rs
+<span class="filename">Dateiname: src/main.rs</span>
 
 ```rust
 # #[derive(Debug)] // so we can inspect the state in a minute
@@ -229,7 +229,7 @@ machen, dass Ausdrücke einen Wert erzeugen, um entweder `state` aus der `if
 let`-Anweisung zu setzen oder um früh zurückzukehren, wie in Listing 6-8.
 (Ähnliches könnte man auch mit einem `match` machen.)
 
-Dateiname: src/main.rs
+<span class="filename">Dateiname: src/main.rs</span>
 
 ```rust
 # #[derive(Debug)]
@@ -288,12 +288,12 @@ Um dieses gängige Muster besser auszudrücken, gibt es in Rust `let...else`. Di
 auf der rechten Seite, sehr ähnlich zu `if let`, aber sie hat keinen
 `if`-Zweig, nur einen `else`-Zweig. Wenn das Muster passt, wird der Wert des
 Musters im äußeren Gültigkeitsbereich gebunden. Wenn das Muster _nicht_ passt,
-wird das Programm im `else`-Zweig fortgesetzt, der die Funktion beendet.
+wird das Programm im `else`-Zweig fortgesetzt, der hier die Funktion beendet.
 
 In Listing 6-9 kannst du sehen, wie Listing 6-8 aussieht, wenn du
 `let...else` anstelle von `if let` verwendest.
 
-Dateiname: src/main.rs
+<span class="filename">Dateiname: src/main.rs</span>
 
 ```rust
 # #[derive(Debug)]

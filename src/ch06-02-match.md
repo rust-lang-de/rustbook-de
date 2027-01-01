@@ -18,7 +18,7 @@ werden soll.
 
 Apropos Münzen, nehmen wir sie als Beispiel für die Verwendung von `match`! Wir
 können eine Funktion schreiben, die eine unbekannte US-Münze nimmt und, ähnlich
-wie die Zählmaschine, bestimmt, um welche Münze es sich handelt und ihren Wert
+wie die Zählmaschine, bestimmt, um welche Münze es sich handelt, und ihren Wert
 in Cent zurückgibt, wie in Listing 6-3 gezeigt.
 
 ```rust
@@ -75,7 +75,7 @@ kurz ist, so wie in Listing 6-3, wo jeder Zweig nur einen Wert zurückgibt.
 Wenn du mehrere Codezeilen in einem Zweig ausführen möchtest, musst du
 geschweifte Klammern verwenden, und das Komma nach dem Zweig ist dann optional.
 Zum Beispiel gibt der folgende Code jedes Mal „Glückspfennig!“ aus, wenn die
-Methode mit `Coin::Penny` aufgerufen wird, er gibt aber immer noch den letzten
+Funktion mit `Coin::Penny` aufgerufen wird, er gibt aber immer noch den letzten
 Wert `1` des Blocks zurück:
 
 ```rust
@@ -116,6 +116,7 @@ Aufzählung unterbringen, indem wir die Variante `Quarter` so ändern, dass sie
 einen `UsState`-Wert enthält, wie in Listing 6-4 umgesetzt.
 
 ```rust
+#[derive(Debug)] // Damit wir uns den Bundesstaat gleich anschauen können
 enum UsState {
     Alabama,
     Alaska,
@@ -137,11 +138,11 @@ enum Coin {
 
 Stellen wir uns vor, dass ein Freund versucht, 25-Cent-Münzen aller 50
 Staaten zu sammeln. Während wir unser Kleingeld nach Münzsorten sortieren,
-geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass es unser
-Freund in seine Sammlung aufnehmen kann, falls er es nicht hat. Im
+geben wir auch den Namen des Staates der 25-Cent-Münze aus, sodass unser
+Freund sie in seine Sammlung aufnehmen kann, falls er sie nicht hat. Im
 `match`-Ausdruck für diesen Code fügen wir zum Muster der Variante
 `Coin::Quarter` eine Variable `state` hinzu. Wenn der Zweig für `Coin::Quarter`
-passt, wird die Variable `state` an den Wert der Eigenschaft der 25-Cent-Münze
+passt, wird die Variable `state` an den Wert für den Bundesstaat dieser 25-Cent-Münze
 gebunden. Dann können wir `state` im Code für diesen Zweig etwa so verwenden:
 
 ```rust
@@ -181,7 +182,7 @@ hätte `coin` den Wert `Coin::Quarter(UsState::Alaska)`. Gleichen wir den Wert
 mit jedem der `match`-Zweige ab, passt keiner von ihnen, bis wir
 `Coin::Quarter(state)` erreichen. An diesem Punkt wird `state` an den Wert
 `UsState::Alaska` gebunden. Wir können dann diese Bindung im
-`println!`-Ausdruck verwenden und so den inneren Zustandswert aus der
+`println!`-Ausdruck verwenden und so den inneren `UsState`-Wert aus der
 `Coin`-Aufzählungsvariante für `Quarter` herausholen.
 
 ### Das Muster `Option<T>` `match`
@@ -272,7 +273,7 @@ ersten Zweig:
 # let none = plus_one(None);
 ```
 
-Er passt! Es gibt keinen Wert zum Hinzufügen, also stoppt das Programm und gibt
+Er passt! Es gibt keinen Wert, zu dem wir 1 addieren können, also gibt `plus_one`
 den Wert `None` auf der rechten Seite von `=>` zurück. Da der erste Zweig
 passt, werden keine anderen Zweige abgeglichen.
 
@@ -303,8 +304,8 @@ fn plus_one(x: Option<i32>) -> Option<i32> {
 ```
 
 Wir haben den Fall `None` nicht behandelt, daher wird dieser Code einen Fehler
-verursachen. Glücklicherweise ist es ein Fehler, von dem Rust weiß, wie er
-zu lösen ist. Wenn wir versuchen, diesen Code zu kompilieren, werden wir
+verursachen. Glücklicherweise ist es ein Fehler, den Rust abzufangen weiß.
+Wenn wir versuchen, diesen Code zu kompilieren, werden wir
 diese Fehlermeldung bekommen:
 
 ```console
@@ -345,7 +346,7 @@ unmöglich.
 Mit Aufzählungen können wir auch spezielle Aktionen für ausgewählte Werte
 durchführen und für alle anderen Werte eine Standardaktion. Stell dir vor, wir
 implementieren ein Spiel, bei dem ein Spieler bei einem Würfelwurf von 3 einen
-schicken Hut bekommt anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
+schicken Hut bekommt, anstatt sich zu bewegen. Wenn du eine 7 würfelst, verliert
 dein Spieler einen schicken Hut. Bei allen anderen Werten zieht der Spieler die
 entsprechende Anzahl an Feldern auf dem Spielfeld. Hier ist ein `match`, das
 diese Logik implementiert, wobei das Ergebnis des Würfelwurfs anstelle eines
@@ -374,7 +375,7 @@ Variable, die wir als `other` bezeichnet haben. Der Code, der für den
 
 Dieser Code lässt sich kompilieren, auch wenn wir nicht alle möglichen Werte
 aufgelistet haben, die ein `u8` haben kann, weil das letzte Muster zu allen
-nicht explizit aufgeführten Werte passt. Dieses Auffangmuster (catch-all
+nicht explizit aufgeführten Werten passt. Dieses Auffangmuster (catch-all
 pattern) erfüllt die Anforderung, dass `match` vollständig sein muss. Beachte,
 dass wir den Auffangzweig an letzter Stelle angeben müssen, da die Muster der
 Reihe nach ausgewertet werden. Wenn wir den Auffangzweig früher einfügen
@@ -411,7 +412,7 @@ vergessen.
 
 Zum Schluss ändern wir die Spielregeln noch einmal, sodass bei einem Zug nichts
 anderes passiert, wenn etwas anderes als eine 3 oder eine 7 gewürfelt wird. Wir
-können das ausdrücken, indem wir den Einheitswert (den leeren Tupel-Typ, den
+können das ausdrücken, indem wir den Einheitswert (das leere Tupel, das
 wir im Abschnitt [„Der Tupel-Typ“][tuples] erwähnt haben) als Code im `_`-Zweig
 angeben:
 
